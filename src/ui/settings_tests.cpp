@@ -46,17 +46,30 @@ int main(int argc, char** argv) try {
     {
         const auto root = make_readme_root(false, {});
         SettingsReadmeScreen missing(root, true);
-        check(!missing.file_available() && missing.displayed_bytes() == 0 &&
-              !missing.close_requested(), "missing Original readme starts in the no-file page");
-        const auto first = missing.render().pixels;
-        (void)missing.render();
-        check(missing.page_index() == 0 && missing.render().pixels == first,
-              "rendering the missing-file view does not advance or alter its page");
-        check(missing.pointer_down(true) && missing.close_requested() &&
-              !missing.pointer_down(true), "left input closes the missing-file view exactly once");
-        SettingsReadmeScreen right_close(root, true);
-        check(right_close.pointer_down(true) && right_close.close_requested(),
-              "right input closes the missing-file view");
+        check(!missing.file_available() && missing.topic()==-1, "built-in help without an external file");
+        const auto first=missing.render().pixels;
+        for(int topic=0;topic<6;++topic) {
+            check(missing.pointer_down(40,34+25*topic,false) && missing.topic()==topic &&
+                  missing.render().pixels!=first, "help chapter opens");
+            if(topic==0) {
+                for(int group=0;group<10;++group) {
+                    check(missing.pointer_down(40,34+18*group,false) && missing.group()==group,
+                          "switch group opens");
+                    const auto frame=missing.render().pixels;
+                    if(group!=7 && group!=9) {
+                        check(missing.pointer_down(270,222,false) && missing.page_index()==1 &&
+                              missing.render().pixels!=frame,"next help page");
+                        check(missing.pointer_down(270,222,false) && missing.render().pixels==frame,
+                              "previous help page");
+                    }
+                    check(missing.pointer_down(20,222,false) && missing.group()==-1,"group back");
+                }
+            }
+            check(missing.pointer_down(0,0,true) && missing.render().pixels==first,"back to help index");
+        }
+        check(missing.pointer_down(20,222,false) && missing.close_requested(),"close help");
+        SettingsReadmeScreen right_close(root,true);
+        check(right_close.pointer_down(0,0,true) && right_close.close_requested(),"right-click closes help");
         std::error_code ignored;
         std::filesystem::remove_all(root, ignored);
     }
@@ -68,22 +81,24 @@ int main(int argc, char** argv) try {
               "external Original readme overlay loads without bundling the document");
         size_t page_count = 1;
         size_t presses = 0;
-        while (!pages.close_requested()) {
+        check(pages.pointer_down(30,184,false) && pages.topic()==6,"open original appendix");
+        while (pages.topic()==6) {
             check(++presses < 100, "Original readme paging terminates within the bounded fixture");
             const size_t before = pages.page_index();
             const auto frame = pages.render().pixels;
             (void)pages.render();
             check(pages.page_index() == before && pages.render().pixels == frame,
                   "rendering the current Original readme page does not advance it");
-            check(pages.pointer_down(true), "left input advances or closes the Original readme");
-            if (pages.close_requested()) {
-                check(pages.page_index() == before, "final readme input closes without a phantom page");
+            check(pages.pointer_down(40,80,false), "left input advances or closes the Original readme");
+            if (pages.topic()!=6) {
+                check(pages.page_index()==0 && pages.topic()==-1, "final appendix page resets to help index");
             } else {
                 check(pages.page_index() == before + 1, "each readme input advances exactly one page");
                 page_count = pages.page_index() + 1;
             }
         }
-        check(!pages.pointer_down(true), "closed Original readme ignores additional input");
+        check(pages.topic()==-1 && pages.pointer_down(0,0,true) && pages.close_requested(),
+              "appendix returns to help before closing");
         std::cout << "Original readme pages: " << page_count << '\n';
         std::error_code ignored;
         std::filesystem::remove_all(root, ignored);
@@ -220,6 +235,7 @@ int main(int argc, char** argv) try {
     g.memory.set8(::bmh::layout::LeaguePresentationOptions + 0x60, 0); // format field selects the mode-III FNT3 shade path.
     g.memory.set8(::bmh::layout::FixtureSettingsBlankNumericalCell, 200); // A valid blank numerical cell.
     auto state = settings_from_game(g, 0, 14, exe);
+    check(state.button_labels[0]=="HILFE","settings show help button");
     SettingsScreen screen(data, state);
     g.memory.set8(::bmh::layout::LeaguePresentationOptions, 1);
     state.cells.fill(1);

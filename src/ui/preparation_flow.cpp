@@ -1212,7 +1212,7 @@ FlowResult StartupFlow::pointer_down(int x,int y,bool right) {
         return {changed};
     }
     if (settings_readme_) {
-        if (!settings_readme_->pointer_down(true)) return {};
+        if (!settings_readme_->pointer_down(x,y,right)) return {};
         if (settings_readme_->close_requested()) {
             settings_readme_.reset();
             settings_readme_release_barrier_ = true;

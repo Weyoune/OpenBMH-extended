@@ -132,20 +132,25 @@ private:
               uint8_t color, int right = 320) const;
 };
 
-// SettingsReadmeScreen's in-settings LIESMICH.TXT viewer. It reads at most the
-// Original 20,000-byte buffer, interprets #0/#1 emphasis controls and returns
-// only on the Original left/right mouse wait (or application quit).
+// Built-in help with an optional original LIESMICH.TXT appendix.
 class SettingsReadmeScreen {
 public:
-    SettingsReadmeScreen(const std::filesystem::path& data, bool decorated_background);
-    SettingsReadmeScreen(const std::filesystem::path& data, bool decorated_background, const LeImage& reference);
+    SettingsReadmeScreen(const std::filesystem::path& data, bool decorated_background,
+                         const SettingsState& settings = {});
+    SettingsReadmeScreen(const std::filesystem::path& data, bool decorated_background,
+                         const SettingsState& settings, const LeImage& reference);
     Image render() const;
-    bool pointer_down(bool left_or_right);
+    bool pointer_down(int x, int y, bool right);
+    int topic() const { return topic_; }
+    int group() const { return group_; }
     bool close_requested() const { return close_requested_; }
     bool file_available() const { return file_available_; }
     size_t displayed_bytes() const { return content_.size(); }
     size_t page_index() const { return page_index_; }
 private:
+    SettingsState settings_;
+    int topic_ = -1, group_ = -1;
+    Image render_help() const;
     struct Glyph { int x = 0, baseline = 0; uint8_t character = 0; bool emphasized = false; };
     Image background_;
     Font font_;

@@ -2770,7 +2770,7 @@ int main(int argc, char** argv) {
                     if(input.type==SDL_QUIT){running=false;break;}
                     if(readme){
                         if(input.type==SDL_MOUSEBUTTONDOWN&&(input.button.button==SDL_BUTTON_LEFT||input.button.button==SDL_BUTTON_RIGHT)){
-                            down=input.button;readme->pointer_down(true);if(readme->close_requested()){readme.reset();readme_release=true;}changed=true;
+                            down=input.button;readme->pointer_down(input.button.x,input.button.y,input.button.button==SDL_BUTTON_RIGHT);if(readme->close_requested()){readme.reset();readme_release=true;}changed=true;
                         }
                     }else if(input.type==SDL_KEYDOWN&&input.key.keysym.sym==SDLK_ESCAPE)changed|=screen.key("ESC");
                     else if(input.type==SDL_MOUSEBUTTONDOWN&&(input.button.button==SDL_BUTTON_LEFT||input.button.button==SDL_BUTTON_RIGHT)){
@@ -2781,7 +2781,7 @@ int main(int argc, char** argv) {
                         else if(input.button.x==down->x&&input.button.y==down->y&&input.button.button==SDL_BUTTON_LEFT&&input.button.x>=1&&input.button.x<55&&input.button.y>=188&&input.button.y<224)changed|=screen.click(input.button.x,input.button.y);
                         down.reset();
                     }
-                    if(screen.readme_requested()){screen.consume_readme_request();readme=std::make_unique<ui::SettingsReadmeScreen>(data,scope.view().decorated_background,season_exe);changed=true;}
+                    if(screen.readme_requested()){screen.consume_readme_request();readme=std::make_unique<ui::SettingsReadmeScreen>(data,scope.view().decorated_background,screen.state(),season_exe);changed=true;}
                     if(screen.pending_file()){files();changed=true;}
                     if(const auto* pending=screen.pending()){
                         const auto request=*pending;
@@ -4114,15 +4114,14 @@ int main(int argc, char** argv) {
                                         (input.button.button == SDL_BUTTON_LEFT ||
                                          input.button.button == SDL_BUTTON_RIGHT)) {
                                         settings_down = input.button;
-                                        readme->pointer_down(true);
+                                        readme->pointer_down(input.button.x, input.button.y, input.button.button == SDL_BUTTON_RIGHT);
                                         if (readme->close_requested()) {
                                             readme.reset();
                                             readme_release_barrier = true;
                                         }
                                         render_settings();
                                     }
-                                    // SDLFlushEvents2 waits for a mouse press; keys and
-                                    // motion do not close the Source readme viewer.
+                                    // Keep keyboard and mouse release events inside the help view.
                                     continue;
                                 }
                                 if (input.type == SDL_KEYDOWN && !input.key.repeat &&
@@ -4157,7 +4156,7 @@ int main(int argc, char** argv) {
                                 if (screen.readme_requested()) {
                                     screen.consume_readme_request();
                                     readme = std::make_unique<ui::SettingsReadmeScreen>(
-                                        data, screen.state().decorated_background);
+                                        data, screen.state().decorated_background, screen.state());
                                     changed = true;
                                 }
                                 if (screen.pending_file()) {

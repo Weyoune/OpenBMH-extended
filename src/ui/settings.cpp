@@ -265,6 +265,7 @@ SettingsState settings_from_game(const GameState& g, int manager, uint64_t revis
     state.version = original_to_utf8(message_text(g, ::bmh::layout::Settings_FormatError_TextPointer5) + exe.string_at_pointer(::bmh::layout::Settings_FormatError_TextPointer));
     for (size_t i = 0; i < 3; ++i)
         state.button_labels[i] = original_to_utf8(message_text(g, ::bmh::layout::Settings_FormatError_TextPointer2 + uint32_t(i) * 4));
+    state.button_labels[0] = "HILFE";
     return state;
 }
 
@@ -490,11 +491,13 @@ bool SettingsScreen::click(int x, int y, bool right) {
 }
 
 SettingsReadmeScreen::SettingsReadmeScreen(const std::filesystem::path& data,
-                                           bool decorated_background)
-    : SettingsReadmeScreen(data,decorated_background,load_le(asset_path(data,"BMH.exe"))) {}
+                                           bool decorated_background,
+                                           const SettingsState& settings)
+    : SettingsReadmeScreen(data,decorated_background,settings,load_le(asset_path(data,"BMH.exe"))) {}
 
-SettingsReadmeScreen::SettingsReadmeScreen(const std::filesystem::path& data, bool decorated_background, const LeImage& reference)
-    : background_(decorated_background ? load_vga(asset_path(data / "KB", "129.VGA")) : Image(320, 240)),
+SettingsReadmeScreen::SettingsReadmeScreen(const std::filesystem::path& data, bool decorated_background,
+                                           const SettingsState& settings, const LeImage& reference)
+    : settings_(settings), background_(decorated_background ? load_vga(asset_path(data / "KB", "129.VGA")) : Image(320, 240)),
       font_(load_font(asset_path(data / "F", "BMH3.FNT"))),
       exe_(reference),
       texts_(load_textd(asset_path(data, "TEXTD.BLK"))),
@@ -577,7 +580,115 @@ SettingsReadmeScreen::SettingsReadmeScreen(const std::filesystem::path& data, bo
     if (pages_.empty()) pages_.emplace_back();
 }
 
+namespace {
+constexpr int help_rows = 7;
+constexpr int appendix = 6;
+const char* const topics[] = {"Einstellungen erklärt", "Maus und Tastatur",
+    "Tipps zur Vereinsführung", "Neue Funktionen", "Versionshistorie",
+    "Credits und Danksagungen", "Originale LIESMICH.TXT"};
+
+struct Tip { const char* heading; const char* body; };
+const std::vector<std::vector<Tip>> articles = {
+    {},
+    {{"Linksklick", "Wähle ein Symbol oder klicke auf eine Schalterzeile."},
+     {"Rechtsklick", "Gehe eine Ebene zurück. Auf der Startseite beginnt die Auswahl."},
+     {"Zahlen ändern", "Klicke links auf Minus oder rechts auf Plus."},
+     {"Schalter lesen", "Grün ist an, Rot ist aus. Schraffierte Felder sind gesperrt."},
+     {"Pause im Live-Spiel", "Drücke P zum Pausieren und erneut P zum Fortsetzen."},
+     {"Live-Anzeige überspringen", "Esc überspringt die laufende Übertragung."},
+     {"Einstellungen sichern", "Laden und Speichern hier betreffen nur die Einstellungen."}},
+    {{"Vor dem ersten Anstoß", "Prüfe Aufstellung und Taktik. Setze fitte Spieler ein."},
+     {"Werbung", "Vergleiche Laufzeit und Ertrag, bevor du ein Angebot annimmst."},
+     {"Verträge", "Die Zahl in Klammern nach dem Gehalt nennt die Restmonate."},
+     {"Finanzen", "Lass genug Geld für Gehälter und laufende Kosten übrig."},
+     {"Stadion", "Baue zuerst Blöcke aus, die regelmäßig ausverkauft sind."},
+     {"Spielstände", "Sichere die Karriere am Schreibtisch vor großen Investitionen."}},
+    {{"Geldbeträge", "Das Eurozeichen ersetzt EU. Alle Beträge bleiben gleich."},
+     {"Vertragsliste", "Ein Leerzeichen trennt Gehalt und Restlaufzeit."},
+     {"Schalter mit Namen", "Die häufigen Optionen findest du unter Allgemein."},
+     {"Weitere Einstellungen", "Ein Klick öffnet die Gruppen, ein weiterer schließt sie."},
+     {"Hilfe im Spiel", "Wähle Einstellungen erklärt und dann das gewünschte Thema."}},
+    {{"Extended Beta 6 (Ralf) auf Basis von Beta 5", "Die Hilfe ist eingebaut und braucht keine externe Textdatei."},
+     {"Lokale Änderungen", "Eurozeichen, Vertragsabstände und beschriftete Schalter."},
+     {"OpenBMH 1.1 Beta 2", "Beim Stadionbau bleibt der Hintergrund der Dialoge sichtbar."},
+     {"OpenBMH 1.1 Beta 1", "Die Community-Daten lassen sich aus COMMUNITY.OBD laden."}},
+    {{"Bundesliga Manager Hattrick", "Danke an Werner Krahe, Jens Onnen und das Originalteam."},
+     {"OpenBMH", "Danke an Weyoune und alle Mitwirkenden der freien Umsetzung."},
+     {"Community", "Danke an die Fans, Tester und Ersteller der Vereinsdaten."},
+     {"Diese Fassung", "Ideen und Spieltests von Ralf Magin. Umsetzung mit Codex."},
+     {"Technik", "SDL, miniz, LZMA SDK, nativefiledialog-extended und Nuked OPL3."},
+     {"Lizenz", "OpenBMH steht unter GPL-3.0-only. Siehe auch LICENSE."}}
+};
+
+const char* group_hint(int group) {
+    switch (group) {
+        case 4: return "Zeigt die Tabelle dieser Liga nach dem Spieltag.";
+        case 5: return "Zeigt die Zwischenstände dieser Liga zur Pause.";
+        case 6: return "Zeigt die Endergebnisse dieser Liga nach Abpfiff.";
+        case 7: return "Nimmt diese Liga in die Auswahl der Sportschau auf.";
+        case 8: return "Stufen 0 bis 9. Die Fußzeile zeigt die Dauer in ms.";
+        case 9: return "Zeigt die Ziehung. Der Wettbewerb bleibt aktiv.";
+        default: return "";
+    }
+}
+}
+
+Image SettingsReadmeScreen::render_help() const {
+    Image out(320,240,0x40);
+    auto panel=[&](int x,int y,int w,int h,uint8_t color) {
+        for(int j=y;j<y+h;++j) for(int i=x;i<x+w;++i) out.at(i,j)=color;
+    };
+    auto write=[&](int x,int y,const std::string& str,int width=300) {
+        auto bytes=utf8_to_original(str);
+        while (!bytes.empty() && font_.text_width(bytes)>width) bytes.pop_back();
+        font_.draw(out,x+1,y+1,bytes,0x40);
+        font_.draw(out,x,y,bytes,0x5f);
+    };
+    const bool index=topic_==0 && group_<0;
+    const bool home=topic_<0;
+    const std::string title=home ? "HILFE" : group_>=0 ? pages()[group_].name : topics[topic_];
+    panel(2,3,316,18,0x39);
+    write(9,9,"OpenBMH   /   "+title);
+    if (home || index) {
+        const int count=home ? appendix+int(file_available_) : int(pages().size());
+        const int pitch=home ? 25 : 18;
+        for(int i=0;i<count;++i) {
+            const int y=27+i*pitch;
+            panel(6,y,308,pitch-2,0x44);
+            panel(6,y,4,pitch-2,0x39);
+            write(17,y+pitch/2-4,home ? topics[i] : pages()[i].name,272);
+            write(297,y+pitch/2-4,">",14);
+        }
+    } else {
+        const int first=int(page_index_)*help_rows;
+        const int count=group_<0 ? int(articles[topic_].size()) : int(pages()[group_].options.size());
+        for(int i=first;i<count && i<first+help_rows;++i) {
+            const int y=26+(i-first)*26;
+            panel(5,y,310,24,0x44);
+            panel(5,y,3,24,0x39);
+            if(group_>=0) {
+                const auto& opt=pages()[group_].options[i];
+                write(12,y+3,option_title(opt,settings_));
+                write(17,y+14,opt.hint ? opt.hint : group_hint(group_),294);
+            } else {
+                write(12,y+3,articles[topic_][i].heading);
+                write(17,y+14,articles[topic_][i].body,294);
+            }
+        }
+        if(count>help_rows) {
+            write(145,9,std::to_string(page_index_+1)+" / 2");
+            panel(215,214,99,21,0x39);
+            write(228,221,page_index_ ? "Vorherige" : "Weiter");
+        }
+    }
+    panel(5,214,102,21,0x39);
+    write(14,221,home ? "Schließen" : "Zurück");
+    write(116,221,"Rechtsklick",95);
+    return out;
+}
+
 Image SettingsReadmeScreen::render() const {
+    if (topic_!=appendix) return render_help();
     Image out = background_;
     if (!decorated_background_) {
         // PlainWindowFrameUsedBy's plain-window frame used by Fill4.
@@ -593,10 +704,7 @@ Image SettingsReadmeScreen::render() const {
     auto draw = [&](int x, int baseline, std::string_view value, uint8_t color) {
         font_.draw(out, x, baseline - font_.baseline, value, color);
     };
-    if (!file_available_) {
-        const std::string missing = exe_.u8(::bmh::layout::LeagueSizes) == 20 ? "No readme file is available." : exe_.cstring(::bmh::layout::MissingInfofileText);
-        draw((out.width - font_.text_width(missing)) / 2, 100, missing, 0x5f);
-    } else {
+    {
         // TEXTD#840 (`SettingsRuntimeField3`) is the complete source title. SettingsReadmeScreen
         // centers it in DrawnFirstBy's 0..0x13f horizontal bounds, then draws
         // a one-pixel separator.
@@ -612,11 +720,39 @@ Image SettingsReadmeScreen::render() const {
     return out;
 }
 
-bool SettingsReadmeScreen::pointer_down(bool left_or_right) {
-    if (close_requested_ || !left_or_right) return false;
-    if (file_available_ && page_index_ + 1 < pages_.size()) ++page_index_;
-    else close_requested_ = true;
-    return true;
+bool SettingsReadmeScreen::pointer_down(int x,int y,bool right) {
+    if(close_requested_) return false;
+    if(topic_==appendix && !right && page_index_+1<pages_.size()) {
+        ++page_index_;
+        return true;
+    }
+    if(right || topic_==appendix || (y>=214 && y<235 && x>=5 && x<107)) {
+        page_index_=0;
+        if(group_>=0) group_=-1;
+        else if(topic_>=0) topic_=-1;
+        else close_requested_=true;
+        return true;
+    }
+    if(topic_<0 || (topic_==0 && group_<0)) {
+        const int pitch=topic_<0 ? 25 : 18;
+        if(x<6 || x>=314 || y<27 || (y-27)%pitch>=pitch-2) return false;
+        const int item=(y-27)/pitch;
+        if(topic_<0) {
+            if(item>=appendix+int(file_available_)) return false;
+            topic_=item;
+        } else {
+            if(item>=int(pages().size())) return false;
+            group_=item;
+        }
+        page_index_=0;
+        return true;
+    }
+    if(group_>=0 && pages()[group_].options.size()>help_rows &&
+       x>=215 && x<314 && y>=214 && y<235) {
+        page_index_=1-page_index_;
+        return true;
+    }
+    return false;
 }
 
 bool SettingsScreen::pointer_down(int x, int y, bool right) {

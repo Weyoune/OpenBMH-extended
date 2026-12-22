@@ -734,7 +734,7 @@ FlowResult StartupFlow::finish_settings_input(bool changed) {
     if (!settings_) return {changed};
     if (settings_->readme_requested()) {
         settings_->consume_readme_request();
-        settings_readme_ = std::make_unique<SettingsReadmeScreen>(data_, settings_->state().decorated_background,render_reference());
+        settings_readme_ = std::make_unique<SettingsReadmeScreen>(data_, settings_->state().decorated_background, settings_->state(),render_reference());
         return {true};
     }
     if (settings_->close_requested()) {
@@ -1207,9 +1207,12 @@ std::string StartupFlow::state_json() const {
         std::to_string(achievements_->state().selected_season)+"}";
     if (settings_readme_) {
         return "{\"screen\":\"settings_readme\",\"available\":" +
-            std::string(settings_readme_->file_available() ? "true" : "false") +
+            std::string("true") + ",\"topic\":" + std::to_string(settings_readme_->topic()) +
+            ",\"group\":" + std::to_string(settings_readme_->group()) +
+            ",\"page\":" + std::to_string(settings_readme_->page_index()) +
+            ",\"original_available\":" + (settings_readme_->file_available() ? "true" : "false") +
             ",\"displayed_bytes\":" + std::to_string(settings_readme_->displayed_bytes()) +
-            ",\"close_input\":\"left_or_right_mouse_down\"}";
+            ",\"close_input\":\"back_button_or_right_click\"}";
     }
     if (joining_) {
         std::ostringstream out;
