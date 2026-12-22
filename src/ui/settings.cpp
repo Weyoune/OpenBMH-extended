@@ -4,6 +4,8 @@
 // Raw bytes are preserved; availability bits and the value 2 are not treated as booleans.
 #include "formats/executable_layout.hpp"
 #include "ui/settings.hpp"
+#include "ui/live_timing.hpp"
+#include "app/scene_timing.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -12,6 +14,7 @@
 #include <sstream>
 
 #include "game/messages.hpp"
+#include "game/season.hpp"
 #include "ui/manager.hpp"
 #include "ui/setup.hpp"
 #include "game/state.hpp"
@@ -46,12 +49,112 @@ void blit_button_strip(Image& out, const Image& atlas, int x, int y) {
     copy(25, 94, 20, x + 33);
 }
 
-std::string number(int value) {
-    // Replace(..., 2): the Original percent glyph pads a two-digit field.
-    auto s = std::to_string(value);
-    if (s.size() < 2) s.insert(s.begin(), '%');
-    return s;
+// The labels map to the existing EIN block; never reorder the stored cells.
+// Only expose actions accepted by CareerSession::dispatch_settings.
+struct Option { int row, col; const char* label; const char* hint = nullptr; };
+struct NumberField {
+    bool minus, plus;
+    std::string text, hint;
+};
+
+NumberField number_field(const Option& opt, uint8_t raw, const LeImage& exe) {
+    const bool delay = opt.col == 8;
+    const int limit = delay ? 198 : exe.u8(::bmh::layout::CareerSession_DispatchSettings_RuntimeField + opt.row);
+    NumberField field{raw > (delay ? 1 : 0), raw < limit, std::to_string(raw), opt.hint ? opt.hint : ""};
+    if (delay || (opt.row >= 3 && opt.row <= 5)) {
+        int ms = delay ? int(live_delay_milliseconds(raw)) : raw*1000/kOriginalRefreshHz;
+        if (!delay || (opt.row != 0 && opt.row != 8)) ms = app::scene_frame_delay(ms);
+        if (delay && opt.row == 7) ms = (ms+19)/20*20;
+        int level = raw;
+        bool custom = false;
+        if (delay) {
+            level = 0;
+            while (level < 9 && delay_presets[level+1] <= (raw & 0xfe)) ++level;
+            custom = delay_presets[level] != (raw & 0xfe);
+        }
+        field.text = custom ? std::to_string(level)+"+" : level == 0 ? (ms ? "MIN" : "AUS") :
+                     level == 9 ? "MAX" : std::to_string(level);
+        field.hint = std::string(custom ? "Zwischenwert" : "Stufe "+std::to_string(level)+" von 9") +
+                     " - ca. "+std::to_string(ms)+" ms"+(delay ? " je Pause" : " je Bild");
+    } else if (opt.row == 6) {
+        constexpr const char* colors[]{"S/W","ROT","GELB","ORANGE"};
+        if (raw < 4) field.text = colors[raw];
+    } else {
+        const bool count = opt.row == 0 || opt.row == 8 || opt.row == 9;
+        if (!raw) field.text = count ? "KEINE" : "AUS";
+        if (count || opt.row == 7 || opt.row == 10) {
+            const char* unit = opt.row == 0 ? "Spiele" : opt.row == 8 ? "Wechsel ohne Torwart" :
+                opt.row == 9 ? "Spielausfälle" : opt.row == 7 ? "Minuten pro Mitspieler" : "Monate bis zur Speicherung";
+            field.hint = std::string(unit)+" - "+field.text+" (MAX "+std::to_string(limit)+")";
+        }
+    }
+    return field;
 }
+
+struct Page { const char* name; std::vector<Option> options; };
+const std::vector<Page>& pages() {
+    static const auto list = [] {
+        std::vector<Page> result{
+            {"Allgemein", {
+                {0,5,"Musik","Spielt die Hintergrundmusik, sofern Ton verfügbar ist."}, {0,6,"Klick- und Fehlertöne","Bestätigt Eingaben und meldet Fehler akustisch."}, {0,4,"Ton im Spiel und in der Sportschau","Schaltet den Ton beider Übertragungen gemeinsam."},
+                {1,4,"Live-Szenen (Reality-Modus)","Zeigt berechnete Spielszenen bei aktiver Kamera."}, {2,4,"Rückennummern in Live-Szenen","Kennzeichnet die Spieler auf dem Feld mit Nummern."},
+                {0,8,"Wartezeit je Spielminute","Stufen 0 bis 9. AUS lässt die Spieluhr ohne Pause laufen."},
+                {10,7,"Autospeichern (Monate)","0 schaltet Autospeichern aus. 3 bedeutet alle 3 Monate."}, {4,5,"Symbolleiste immer sichtbar","Hält die Leiste auf dem Schreibtisch offen."},
+                {10,6,"Farbverlauf der Schrift","Färbt die Pixel einer Textzeile in mehreren Stufen."}, {11,6,"Fenster schattieren","Schattiert den Hintergrund überlagerter Fenster."},
+                {12,6,"Hintergrundbilder","Zeigt das Motiv hinter den Menüs."}, {0,7,"Spiele in der Sportschau","Begrenzt die Auswahl auf bis zu neun Partien."}}},
+            {"Spieltag", {
+                {8,7,"Spieler Ein/Auswechseln","Wechsel pro Spiel ohne Torwart. KEINE sperrt Wechsel."},
+                {5,5,"Nur an eigenen Spieltagen planen","Öffnet den Tisch nur, wenn ein Manager spielt."}, {13,6,"Anstoßbild mit Wettbewerben","Zeigt die anstehenden Wettbewerbe vor dem Anpfiff."},
+                {10,4,"Live-Spiel - Gelbe Karten","Meldet Verwarnungen im Live-Spiel."}, {11,4,"Live-Ticker - Gelbe Karten","Meldet Verwarnungen im Ticker."},
+                {12,4,"Live-Ticker - Rot und Verletzungen","Meldet Platzverweise und Verletzungen im Ticker."}, {13,4,"Live-Ticker - Vergebene Chancen","Zeigt im Ticker auch vergebene Chancen."},
+                {1,7,"Animation bei Standards","0 aus, 1 bis 2 live, ab 3 auch im Ticker."}, {2,7,"Torwartanimation","0 aus, 1 Standards, 2 alle Chancen, 3 und 4 mit Ticker."},
+                {3,7,"Verzögerung der Live-Szenen","Größere Werte bremsen die Bewegung auf dem Feld."}, {4,7,"Verzögerung der Torwartanimation","Regelt die Pause zwischen den Bildern beim Schuss."},
+                {5,7,"Verzögerung der Großanimation","Regelt den Bildwechsel auf der Anzeigetafel."}, {6,7,"Ballfarbe in Live-Szenen","0 schwarz-weiß, 1 rot, 2 gelb, 3 orange."},
+                {7,7,"Zeitlimit pro Mitspieler (Min.)","Minuten pro Mitspieler. AUS hebt das Zeitlimit auf."}}},
+            {"Saison", {
+                {5,0,"DFB-Pokalauslosung zeigen","Zeigt die Ziehung. Der Pokal findet in jedem Fall statt."}, {8,6,"Siegerbilder zeigen","Blendet nach dem Finale den Sieger ein."},
+                {9,6,"Deutsche Europapokalteilnehmer","Stellt die deutschen Vereine zum Saisonstart vor."}, {15,4,"Spielausfälle im Winter","Erlaubt wetterbedingte Spielverlegungen."},
+                {9,7,"Ausfälle pro Liga und Spieltag","Begrenzt die Zahl der gleichzeitig verlegten Spiele."}, {16,4,"Hallenturniere","Erlaubt Hallenfußball. Im Winter ist die Wahl gesperrt."},
+                {17,4,"Europäische Ligen","Führt zusätzliche Ligen. Früh in der Saison wählen."}, {6,5,"Blinken bei Verhandlungen","Verzögert die Anzeige der Transferentscheidung."},
+                {7,5,"Alle Transfers in der Zeitung","Meldet auch Wechsel ohne eigene Beteiligung."}, {8,5,"Transfers von Tabellennachbarn","Meldet Wechsel im Umkreis von fünf Tabellenplätzen."},
+                {2,5,"Symbole und Fenster verschieben","Erlaubt das Verschieben auf dem Schreibtisch."}, {3,5,"Symbole am Raster ausrichten","Lässt Symbole an festen Positionen einrasten."}}},
+            {"Sportschau", {
+                {1,6,"Sportschau zeigen","Öffnet die Zusammenfassung des Spieltags."}, {2,6,"Titelbild der Sportschau","Blendet das Einstiegsbild vor den Berichten ein."},
+                {3,6,"Zeitleiste im Spielbericht","Zeigt den zeitlichen Ablauf der Partie."}, {4,6,"Szenen in der Sportschau","Zeigt Chancen im Rückblick als Animation."},
+                {5,6,"Ergebnistafeln","Zeigt die Resultate der unter TV-Ligen gewählten Ligen."}, {6,6,"Elf des Tages","Zeigt die Auswahl der besten Spieler des Spieltags."},
+                {7,6,"Spieltagsübersicht","Fasst die Wettbewerbe des Tages zusammen."}, {16,6,"Eigenen Verein bevorzugen","Gibt Spielen mit Managern Vorrang bei der Auswahl."},
+                {7,8,"Pause je Berichtsminute","Regelt die Geschwindigkeit der Zeitleiste."}}},
+            {"Tabellen",{}}, {"Halbzeit",{}}, {"Endstand",{}}, {"TV-Ligen",{}},
+            {"Pausen", {
+                {1,8,"Nach einem Tor"}, {2,8,"Nach einer Chance"},
+                {3,8,"Bei Gelb"}, {4,8,"Bei Rot oder Verletzung"},
+                {5,8,"Zwischen Ballpositionen"}, {6,8,"Nach der Ballbewegung"},
+                {8,8,"Bei der Pokalauslosung"},
+                {10,8,"Live-Kommentare"},
+                {12,8,"Ankündigung einer Chance"}, {15,8,"Nach der Torwartanimation"}}},
+            {"Auslosung", {{9,0,"Weltmeisterschaft"}, {10,0,"WM-Qualifikation"},
+                           {11,0,"Europameisterschaft"}, {12,0,"EM-Qualifikation"}}}
+        };
+        const char* leagues[] = {"Bundesliga","2. Bundesliga","3. Liga A",
+            "3. Liga B","Regionalliga","Erste Auslandsliga","Zweite Auslandsliga","Weitere Auslandsligen"};
+        for (int col = 0; col < 4; ++col)
+            for (int i = 0; i < (col == 3 ? 5 : 8); ++i)
+                result[4+col].options.push_back({i < 5 ? i : i+12, col, leagues[i]});
+        return result;
+    }();
+    return list;
+}
+std::string option_title(const Option& opt,const SettingsState& state) {
+    if (opt.col==0 && opt.row>=9 && opt.row<=12 && !state.draws[opt.row-9].empty())
+        return state.draws[opt.row-9];
+    const int league=opt.row>=17 ? opt.row-12 : opt.row;
+    if (opt.col<4 && (opt.row<5 || opt.row>=17) && !state.leagues[league].empty())
+        return state.leagues[league];
+    return opt.label;
+}
+constexpr int top = 44, step = 13;
+constexpr int nav_top = 44, nav_step = 14;
+constexpr int switch_x = 282;
 }
 
 namespace {
@@ -144,6 +247,19 @@ SettingsState settings_from_game(const GameState& g, int manager, uint64_t revis
         state.display_cells = std::move(display);
     }
     state.decorated_background = !g.memory.has(::bmh::layout::PlainBackground) || g.memory.u8(::bmh::layout::PlainBackground) == 0;
+    if (g.texts) {
+        for (int i=0; i<5; ++i) state.leagues[i]=original_to_utf8(league_name(g,i));
+        // league_screen_shown maps foreign leagues 5,6,7,8 to rows R,S,T,T.
+        if (g.club_ids.size() > size_t(kNoTeam+4)) {
+            for (int i=1; i<=4; ++i) {
+                auto& label=state.leagues[std::min(7,4+i)];
+                if (!label.empty()) label+=" / ";
+                label+=original_to_utf8(g.club_name(kNoTeam+i));
+            }
+        }
+        for (int i=0; i<4; ++i) state.draws[i]=original_to_utf8(message_text(g,
+            ::bmh::layout::DeskState_FormatError_ExecutableField3 + uint32_t(i+5)*4));
+    }
     state.title = original_to_utf8(message_text(g, ::bmh::layout::Settings_FormatError_TextPointer3));
     state.footer = original_to_utf8(message_text(g, ::bmh::layout::Settings_FormatError_TextPointer4));
     state.version = original_to_utf8(message_text(g, ::bmh::layout::Settings_FormatError_TextPointer5) + exe.string_at_pointer(::bmh::layout::Settings_FormatError_TextPointer));
@@ -220,42 +336,82 @@ Image SettingsScreen::render() const {
         for (int y = 229; y <= 236; ++y) for (int x = 1; x < 319; ++x) out.at(x, y) = 0x39;
     }
     sprite_font_.draw(out, SpriteFont::centered_title_x(sprite_font_.text_width(state_.title)), 13, state_.title);
-    sprite_font_.draw(out, 5, 235, state_.footer);
-    // OpenBMH deviates from the original: the settings page names the product and its build version instead of the original's version text.
-    if (product_version().empty()) {
-        text(out, 2, 41, utf8_to_original(state_.version), 0x5f, 58);
+    const auto& page = pages().at(page_);
+    auto fill = [&](int x, int y, int w, int h, uint8_t c) {
+        for (int j=0; j<h; ++j) for (int i=0; i<w; ++i) out.at(x+i,y+j)=c;
+    };
+    auto label = [&](int x,int y,const std::string& value,int end,uint8_t color=0x5f) {
+        const auto bytes=utf8_to_original(value);
+        text(out,x+1,y+1,bytes,0x40,end+1);
+        text(out,x,y,bytes,color,end);
+    };
+    // Keep the original file controls at their desktop and live-match coordinates.
+    fill(0,18,320,208,0x40);
+    fill(2,20,316,19,0x39);
+    label(8,32,expanded_ ? "-  Weitere Einstellungen" : "+  Weitere Einstellungen",176);
+    label(198,32,page.name,315);
+    if (expanded_) {
+        for (int i=0; i<int(pages().size()); ++i) {
+            const int y=nav_top+i*nav_step;
+            fill(2,y,77,13,i==page_ ? 0x39 : 0x44);
+            label(6,y+9,pages()[i].name,78);
+        }
     } else {
-        text(out, 2, 41, "OpenBMH", 0x5f, 58);
-        text(out, 2, 49, utf8_to_original(product_version()), 0x5f, 58);
+        fill(2,44,77,138,0x44);
+        label(7,56,"OpenBMH",78);
+        label(7,67,product_version().empty() ? "Extended" : product_version(),78);
+        label(7,94,"Klick zum",78);
+        label(7,105,"Umschalten",78);
+        label(7,131,"Rechtsklick",78);
+        label(7,142,"zurück",78);
     }
-    for (int col = 0; col < 9; ++col) {
-        const auto label = std::to_string(col + 1);
-        // DrawnFirstBy uses x directly when right=-1 and shadow=0x40.
-        text(out, 78 + col * 24, 24, label, 0x40);
-        text(out, 76 + col * 24, 22, label, 0x5f);
-        for (int row = 0; row < 20; ++row) {
-            const int x = 67 + col * 24, y = 24 + row * 10;
-            if (col == 0) {
-                const std::string letter(1, char('A' + row));
-                text(out, 61, y + 9, letter, 0x40);
-                text(out, 59, y + 7, letter, 0x5f);
+    const auto& cells=state_.display_cells ? *state_.display_cells : state_.cells;
+    for (int i=0; i<int(page.options.size()); ++i) {
+        const auto& opt=page.options[i];
+        const int y=top+i*step;
+        const auto raw=cells[opt.row*9+opt.col];
+        const bool binary=opt.col<7;
+        const bool empty=binary ? (raw&63)==2 : raw>=200;
+        const bool locked=binary && (raw&0xc0);
+        fill(82,y,236,step-1,i%2 ? 0x44 : 0x39);
+        const auto title=option_title(opt,state_);
+        label(87,y+8,title,binary ? 257 : 249);
+        if (empty) {
+            label(285,y+8,"-",310);
+        } else if (binary) {
+            blit_cell(out,atlas_,(raw&63)==1 ? 46 : 115,0,switch_x,y+1);
+            if (locked) blit_cell(out,atlas_,0,9,switch_x,y+1,true);
+        } else {
+            const auto field=number_field(opt,raw,exe_);
+            if (field.minus) {
+                fill(251,y+1,14,10,0x40);
+                label(255,y+8,"-",265);
             }
-            const uint8_t raw = state_.display_cells ? (*state_.display_cells)[size_t(row * 9 + col)] :
-                                                      state_.cells[size_t(row * 9 + col)];
-            const uint8_t value = col < 7 ? raw & 0x3f : raw;
-            const bool unavailable = col < 7 && (raw & 0xc0) && value != 2;
-            // BlitCell selects KB/15 x=0 blank, x=46 off, x=115 on;
-            // numeric values >=200 denote a blank cell, not malformed input.
-            const int source = col < 7 ? value == 2 ? 0 : value == 1 ? 46 : 115 : raw < 200 ? 23 : 0;
-            blit_cell(out, atlas_, source, 0, x, y);
-            if (unavailable) blit_cell(out, atlas_, 0, 9, x, y, true);
-            if (col >= 7 && raw < 200) {
-                const auto label = number(col == 8 ? raw / 2 : raw);
-                text(out, 74 + col * 24, y + 7, label, exe_.u8(::bmh::layout::Settings_Letter_TextPointer + (raw != 0)), x + 23);
+            if (field.plus) {
+                fill(301,y+1,14,10,0x40);
+                label(305,y+8,"+",315);
             }
+            label(283-font_.text_width(field.text)/2,y+8,field.text,301);
         }
     }
-    blit_cell(out, atlas_, 0, 0, 259, 214);
+    fill(0,227,320,13,0x39);
+    if (feedback_.empty()) {
+        const char* hints[]={"Schalter anklicken oder Zahlen mit + und - ändern.",
+            "Schraffierte Schalter sind derzeit gesperrt.",
+            "Rechtsklick zum Schließen", "Rechtsklick zum Schließen",
+            "Tabellen nach dem Spieltag", "Ergebnisse zur Halbzeit",
+            "Ergebnisse nach Spielende", "Ergebnisse der Ligen in der Sportschau",
+            "Höherer Wert bedeutet längere Wartezeit", "Auslosung der Nationalteams"};
+        std::string hint=hints[page_];
+        if (selected_option_>=0) {
+            const auto& opt=page.options.at(selected_option_);
+            if (opt.col>=7) hint=number_field(opt,cells[opt.row*9+opt.col],exe_).hint;
+            else if (opt.hint) hint=opt.hint;
+            else if (page_==9) hint="Auslosung zeigen - "+option_title(opt,state_);
+            else hint=option_title(opt,state_)+" - "+page.name;
+        }
+        label(5,235,hint,318);
+    }
     for (size_t i = 0; i < 3; ++i) {
         // SettingsSourceRefusal calls FormatError3 at x=1, y=0xbc+i*0xd, w=0x35,
         // h=10. The fill tiles KB/0.VGA; the normal (param8=0) outline is
@@ -284,6 +440,7 @@ bool SettingsScreen::click(int x, int y, bool right) {
     // SettingsSourceRefusal's three Original controls overlay the lower settings rows:
     // Read me (index 0), load EIN (1), save EIN (2).
     if (x >= 1 && x < 55 && y >= 188 && y < 224) {
+        selected_option_=-1;
         const int index = (y - 188) / 13;
         if (index == 1 || index == 2) {
             pending_file_ = SaveLoadRequest{index == 1 ? SaveLoadAction::load : SaveLoadAction::save,
@@ -295,13 +452,38 @@ bool SettingsScreen::click(int x, int y, bool right) {
         feedback_.clear();
         return true;
     }
-    if (x >= 67 && x <= 281 && y >= 26 && y <= 224) {
-        const uint8_t column = uint8_t((x - 67) / 24);
-        const uint8_t row = uint8_t((y - 25) / 10);
-        pending_ = SettingsWriteRequest{state_.manager_slot, state_.revision, state_.cells, row, column,
-            column < 7 ? SettingsEdit::toggle_binary : (x - (67 + int(column) * 24) < 11 ?
-                SettingsEdit::increment : SettingsEdit::decrement)};
+    if (x>=2 && x<318 && y>=20 && y<39) {
+        expanded_=!expanded_;
+        page_=expanded_ ? 1 : 0;
+        selected_option_=-1;
         feedback_.clear();
+        return true;
+    }
+    if (expanded_ && x>=2 && x<79 && y>=nav_top && y<nav_top+int(pages().size())*nav_step) {
+        page_=(y-nav_top)/nav_step;
+        selected_option_=-1;
+        feedback_.clear();
+        return true;
+    }
+    const auto& options=pages().at(page_).options;
+    if (x>=82 && x<318 && y>=top && y<top+int(options.size())*step && (y-top)%step<step-1) {
+        const auto& opt=options[(y-top)/step];
+        const auto row=uint8_t(opt.row), column=uint8_t(opt.col);
+        const auto raw=(state_.display_cells ? *state_.display_cells : state_.cells)[row*9+column];
+        if (column<7 ? (raw&63)==2 : raw>=200) return false;
+        selected_option_=(y-top)/step;
+        feedback_.clear();
+        // Clicking a numeric label shows its hint without changing the value.
+        if (column>=7) {
+            const auto field=number_field(opt,raw,exe_);
+            if (y==top+selected_option_*step || (y-top)%step>10) return true;
+            if (x>=251 && x<265) { if (!field.minus) return false; }
+            else if (x>=301 && x<315) { if (!field.plus) return false; }
+            else return true;
+        }
+        pending_=SettingsWriteRequest{state_.manager_slot,state_.revision,state_.cells,row,column,
+            column<7 ? SettingsEdit::toggle_binary :
+            (x>=301 ? SettingsEdit::increment : SettingsEdit::decrement),column==8};
         return true;
     }
     return false;
@@ -441,7 +623,7 @@ bool SettingsScreen::pointer_down(int x, int y, bool right) {
     if (closed_ || pending_ || pending_file_) return false;
     // SettingsSourceRefusal cell edits and right-click return act on press; its three
     // footer controls are handled on release by ExpireQuestion.
-    if (right || (x >= 67 && x <= 281 && y >= 26 && y <= 224)) {
+    if (right || !(x >= 1 && x < 55 && y >= 188 && y < 224)) {
         const bool changed = click(x, y, right);
         if (changed) release_barrier_ = true;
         return changed;
@@ -498,9 +680,9 @@ void SettingsScreen::acknowledge(SettingsState state) {
         // SettingsSourceRefusal edits the delay column in two raw units. The ACK must
         // validate the same edit as the Session, including odd saved values.
         if (pending_->operation == SettingsEdit::increment && old < 198)
-            expected = uint8_t(old + 2);
+            expected = pending_->use_presets ? step_delay(old, true) : uint8_t(old + 2);
         else if (pending_->operation == SettingsEdit::decrement && old > 1 && old < 200)
-            expected = uint8_t(old - 2);
+            expected = pending_->use_presets ? step_delay(old, false) : uint8_t(old - 2);
     }
     else if (pending_->operation == SettingsEdit::increment && old < 200) expected = uint8_t(old + 1);
     else if (pending_->operation == SettingsEdit::decrement && old > 0 && old < 200) expected = uint8_t(old - 1);

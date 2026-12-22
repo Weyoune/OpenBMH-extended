@@ -950,7 +950,12 @@ void actual_settings(ui::StartupFlow& flow,std::unique_ptr<session_app::Session>
     const auto open=[&]{const auto& items=flow.desktop()->state().items;const auto icon=std::find_if(items.begin(),items.end(),[](const auto& item){return item.kind==19&&!item.disabled;});check(icon!=items.end(),"Original settings icon unavailable");send(flow.click(icon->x+icon->width/2,icon->y+icon->height/2));};
     open();check(flow.screen_name()=="settings"&&session->preparation_open(),"typed settings did not open Original screen");capture("settings-before");
     const auto first_sequence=session->settings_sequence();
-    const auto write=[&](int row,int col){const auto action=flow.click(68+col*24,27+row*10);check(action.request==ui::FlowRequest::settings_action,"settings hitbox did not emit Source write");return action;};
+    send(flow.click(100,29));
+    const auto write=[&](int row,int col){
+        const bool season = col==5 && (row==2 || row==3);
+        send(flow.click(32,season ? 77 : 49));
+        const int index = season ? (row==2 ? 10 : 11) : (col==8 ? 5 : 7);
+        const auto action=flow.click(col==8 ? 306 : 130,49+13*index);check(action.request==ui::FlowRequest::settings_action,"settings hitbox did not emit Source write");return action;};
     ui::FlowResult last;
     for(const auto [row,col]:{std::pair{3,5},std::pair{4,5},std::pair{2,5},std::pair{0,8}}){
         const auto before=session->snapshot();auto p=project_manager_desktop(before,session->reference());const auto revision=session->revision();auto expected_revision=revision;std::string error;
@@ -1019,7 +1024,8 @@ void actual_indoor_settings(const std::filesystem::path& data,const CareerSnapsh
     flow.click(60,215);send(flow.click(240,215));send(flow.send_key("ENTER"));
     const auto& items=flow.desktop()->state().items;const auto icon=std::find_if(items.begin(),items.end(),[](const auto& item){return item.kind==19&&!item.disabled;});check(icon!=items.end(),"indoor settings icon unavailable");send(flow.click(icon->x+icon->width/2,icon->y+icon->height/2));
     capture("before");const auto before=session->snapshot();const auto revision=session->revision();
-    const auto click=[&]{return flow.pointer_down(68+4*24,27+16*10,false);};
+    send(flow.click(100,29));send(flow.click(32,77));
+    const auto click=[&]{return flow.pointer_down(130,49+5*13,false);};
     if(day>=110&&day<=230) {
         int shown=0;const auto notice=[&](const GameState& staged,uint32_t address){
             ++shown;check(staged.season==1&&staged.season_start==365&&staged.season_day()==day&&address==layout::CareerSession_DispatchSettings_TextPointer,"later-season Source refusal used wrong date/text");
@@ -1067,8 +1073,8 @@ void actual_process_timer(const std::filesystem::path& data,const CareerSnapshot
     if(!output.empty()&&size_t(initial.desktop->initial_event->manager_position)+1<initial.desktop->initial_event->manager_order.size()){auto expected=*session;ui::DeskRequest request;request.kind=ui::DeskRequestKind::advance_turn;request.manager_slot=flow.desktop()->state().manager_slot;request.revision=expected.revision();expected.advance_manager(request);write_savegame(output/"native-expected-next.FBM",make_save(expected.snapshot()));}
     now=30;observe();check(clock.sample(now)->remaining_seconds==30,"ordinary desktop failed to consume time");
     open(19);check(flow.process_timer_suspended()&&!clock.sample(3000),"settings did not pause owned process time");
-    send(flow.click(68+7*24,27+7*10));now=1000;observe();check(session->process_timer_context()->minutes==2&&!clock.sample(now),"H8 edit did not remain paused");capture("timer-settings");
-    send(flow.click(20,218));check(flow.process_timer_suspended(),"EIN chooser lost its settings pause");flow.text("Budget");send(flow.send_key("ENTER"));send(flow.click(68+7*24,27+7*10));
+    send(flow.click(100,29));send(flow.click(306,49+13*13));now=1000;observe();check(session->process_timer_context()->minutes==2&&!clock.sample(now),"H8 edit did not remain paused");capture("timer-settings");
+    send(flow.click(20,218));check(flow.process_timer_suspended(),"EIN chooser lost its settings pause");flow.text("Budget");send(flow.send_key("ENTER"));send(flow.click(306,49+13*13));
     send(flow.click(20,205));send(flow.send_key("ENTER"));check(session->process_timer_context()->minutes==2,"EIN did not restore H8");
     now=2000;send(flow.click(0,0,true));observe();check(clock.sample(now)==ui::ProcessTimer::Sample{90,75,false},"settings/file waits restarted time or consumed paused seconds");capture("timer-resumed");
     auto expected=initial;expected.world.economy->presentation_options=session->snapshot().world.economy->presentation_options;check(session->snapshot()==expected,"H8/settings/file changed gameplay or RNG");

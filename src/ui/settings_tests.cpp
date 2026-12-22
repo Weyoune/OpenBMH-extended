@@ -173,11 +173,11 @@ int main(int argc, char** argv) try {
                 for (int y = 0; y < 9; ++y) for (int x = 0; x < 23; ++x) {
                     const auto overlay = atlas.pixels[size_t(y + 9) * atlas.width + x];
                     const auto base = atlas.pixels[size_t(y) * atlas.width + source + x];
-                    check(frame.pixels[size_t(24 + y) * 320 + 67 + cell * 24 + x] ==
+                    check(frame.pixels[size_t(45 + (cell-5)*13 + y) * 320 + 282 + x] ==
                           (!supported && overlay ? overlay : base),
                           "known sound capability controls the actual A6/A7 availability overlay");
                 }
-                check(view.click(70 + cell * 24, 27) && view.pending() &&
+                check(view.click(290, 49 + (cell-5)*13) && view.pending() &&
                       view.pending()->row == 0 && view.pending()->column == cell &&
                       view.pending()->expected_raw == unknown.cells &&
                       view.pending()->operation == SettingsEdit::toggle_binary,
@@ -197,7 +197,7 @@ int main(int argc, char** argv) try {
                     check(!view.pending() && view.state().cells == unknown.cells,
                           "rejected unavailable sound click preserves raw settings");
                     const auto rejected = view.render();
-                    for (int y = 24; y < 33; ++y) for (int x = 187; x < 234; ++x)
+                    for (int y = 44; y < 69; ++y) for (int x = 282; x < 305; ++x)
                         check(rejected.pixels[size_t(y) * 320 + x] == frame.pixels[size_t(y) * 320 + x],
                               "rejected unavailable sound click preserves both rendered sound cells");
                 }
@@ -223,8 +223,16 @@ int main(int argc, char** argv) try {
     SettingsScreen screen(data, state);
     g.memory.set8(::bmh::layout::LeaguePresentationOptions, 1);
     state.cells.fill(1);
+    const auto image = screen.render();
+    check(screen.state().cells[0] == 0 && screen.state().cells[3] == 0x80 &&
+          screen.state().cells[8] == 198, "raw Original settings and ownership preserved");
     for (auto file : {"BMH2.FNT","BMH3.FNT"}) {
         const auto f=load_font(asset_path(data / "F",file));
+        if (std::string_view(file)=="BMH3.FNT") {
+            for (const auto label : {"Live-Spiel - Gelbe Karten","Live-Ticker - Gelbe Karten",
+                                     "Live-Ticker - Rot und Verletzungen","Live-Ticker - Vergebene Chancen"})
+                check(f.text_width(label)<=170,"live label clipped in settings");
+        }
         const auto euro=std::string(1,char(0x80));
         check(f.text_width("1.234 EU.")==f.text_width("1.234 "+euro+".") &&
               f.glyph(0x80).bit_width==5,"both fonts measure the Euro glyph");
@@ -240,83 +248,55 @@ int main(int argc, char** argv) try {
         check(a.pixels==b.pixels && f.text_width("EUROPA")==f.text_width("EU")+f.text_width("ROPA"),
               "currency suffix renders without replacing words");
     }
-    const auto image = screen.render();
-    check(screen.state().cells[0] == 0 && screen.state().cells[3] == 0x80 &&
-          screen.state().cells[8] == 198, "raw Original settings and ownership preserved");
-    int overlay_transparent = 0, overlay_opaque = 0;
-    for (int y = 0; y < 9; ++y) for (int x = 0; x < 23; ++x) {
-        check(image.pixels[size_t(24 + y) * 320 + 67 + x] ==
-              atlas.pixels[size_t(y) * atlas.width + 115 + x], "A1 Original on sprite and position");
-        check(image.pixels[size_t(24 + y) * 320 + 91 + x] ==
-              atlas.pixels[size_t(y) * atlas.width + 46 + x], "A2 Original off sprite and position");
-        check(image.pixels[size_t(24 + y) * 320 + 115 + x] ==
-              atlas.pixels[size_t(y) * atlas.width + x], "A3 Original blank sprite");
-        const auto overlay = atlas.pixels[size_t(9 + y) * atlas.width + x];
-        overlay_transparent += overlay == 0; overlay_opaque += overlay != 0;
-        const auto expected = overlay == 0 ? atlas.pixels[size_t(y) * atlas.width + 115 + x] : overlay;
-        check(image.pixels[size_t(24 + y) * 320 + 139 + x] == expected,
-              "A4 availability overlay keeps the base sprite under source index zero");
-        check(image.pixels[size_t(24 + y) * 320 + 187 + x] ==
-              atlas.pixels[size_t(y) * atlas.width + x], "masked value two remains blank");
-        check(image.pixels[size_t(34 + y) * 320 + 259 + x] ==
-              atlas.pixels[size_t(y) * atlas.width + x], "numeric 200 is blank");
-    }
-    check(overlay_transparent == 147 && overlay_opaque == 60,
-          "capture-verified KB15 overlay has 147 transparent zeros and 60 opaque stipple pixels");
-    check(image.pixels[size_t(24) * 320 + 140] == atlas.pixels[116],
-          "overlay zero preserves the underlying on-sprite pixel");
-    const auto font = load_font(asset_path(data / "F", "BMH3.FNT"));
-    check(screen.state().cells[0x60] == 0 && exe.u8(::bmh::layout::TextGradientMode) == 2,
-          "Original settings cell gradient_disabled=0 and executable a3648=2 select legacy routine's mode-III text path");
-    check(exe.u8(::bmh::layout::Advertising_Text_RuntimeField2 + 28) == 0x5f && exe.u8(::bmh::layout::Advertising_Text_RuntimeField + 28 * 6) == 0x5c &&
-          exe.u8(::bmh::layout::Advertising_Text_RuntimeField + 28 * 6 + 5) == 0x5f,
-          "Original text-color lookup selects the 5c..5f label gradient");
-    check(exe.u8(::bmh::layout::Advertising_Text_RuntimeField2 + 10) == 0xf7 && exe.u8(::bmh::layout::Advertising_Text_RuntimeField + 10 * 6) == 0xf5 &&
-          exe.u8(::bmh::layout::Advertising_Text_RuntimeField + 10 * 6 + 5) == 0xfa && exe.u8(::bmh::layout::Advertising_Text_RuntimeField2 + 2) == 0x75 &&
-          exe.u8(::bmh::layout::Advertising_Text_RuntimeField + 2 * 6) == 0x77 && exe.u8(::bmh::layout::Advertising_Text_RuntimeField + 2 * 6 + 5) == 0x7c,
-          "Original numeric color tokens select the f5..fa and 77..7c gradients");
-    auto check_glyph_gradient = [&](char ch, int x, int baseline, uint8_t token,
-                                    const char* why) {
-        unsigned slot = 0;
-        for (; slot < 32 && exe.u8(::bmh::layout::Advertising_Text_RuntimeField2 + slot) != token; ++slot) {}
-        const auto& glyph = font.glyph(uint8_t(ch));
-        const int top = baseline - font.baseline;
-        for (int row = 0; row < font.height; ++row) {
-            const auto color = exe.u8(::bmh::layout::Advertising_Text_RuntimeField + slot * 6 + row);
-            if (!color) continue;
-            for (int col = 0; col < glyph.bit_width; ++col) {
-                const int bit = glyph.bit_offset + col;
-                if (!(font.bitmap[size_t(row) * font.modulo + bit / 8] & (0x80 >> (bit % 8)))) continue;
-                check(image.pixels[size_t(top + row) * 320 + x + col] == color, why);
-            }
-        }
+    check(screen.click(100,29) && !screen.pending() && screen.render().pixels!=image.pixels,
+          "advanced menu opens without any edit");
+    for(int p=0;p<10;++p)
+        check(screen.click(32,49+p*14) && screen.render().pixels.size()==320*240 && !screen.pending(),
+              "category navigation does not edit settings");
+    check(screen.click(100,29) && screen.render().pixels==image.pixels,
+          "collapsing restores general settings");
+    const auto footer=[](const SettingsScreen& view) {
+        const auto frame=view.render();
+        return std::vector<uint8_t>(frame.pixels.begin()+320*227,frame.pixels.end());
     };
-    for (int row = 0; row < 20; ++row)
-        check_glyph_gradient(char('A' + row), 59, 31 + row * 10, 0x5f,
-                             "row label uses the six-row Original glyph colors");
-    for (int col = 0; col < 9; ++col)
-        check_glyph_gradient(char('1' + col), 76 + col * 24, 22, 0x5f,
-                             "column label uses the six-row Original glyph colors");
-    check_glyph_gradient('9', 74 + 7 * 24 + font.glyph('%').advance, 31, 0x75,
-                         "numeric digit uses the Original 77..7c row colors");
-    check_glyph_gradient('9', 74 + 8 * 24, 31, 0x75,
-                         "numeric first digit uses the Original 77..7c row colors");
-    check_glyph_gradient('9', 74 + 8 * 24 + font.glyph('9').advance, 31, 0x75,
-                         "numeric second digit uses the Original 77..7c row colors");
-    const auto& one = font.glyph('1');
-    auto glyph_ink = [&](int col, int row) {
-        if (col < 0 || row < 0 || col >= one.bit_width || row >= font.height) return false;
-        const int bit = one.bit_offset + col;
-        return (font.bitmap[size_t(row) * font.modulo + bit / 8] & (0x80 >> (bit % 8))) != 0;
-    };
-    bool found_solid_shadow = false;
-    for (int row = 0; row < font.height; ++row) for (int col = 0; col < one.bit_width; ++col) {
-        if (!glyph_ink(col, row) || glyph_ink(col + 2, row + 2)) continue;
-        if (image.pixels[size_t(17 + row + 2) * 320 + 76 + col + 2] == 0x40)
-            found_solid_shadow = true;
+    auto hints=screen;
+    const auto neutral=footer(hints);
+    check(hints.click(130,49+6*13) && !hints.pending(),"autosave label only shows its hint");
+    const auto autosave=footer(hints);
+    check(autosave!=neutral && hints.click(264,49+5*13) && hints.pending(),"decrease minute delay");
+    auto acknowledged=hints.state();
+    acknowledged.cells[8]=120;
+    ++acknowledged.revision;
+    hints.acknowledge(acknowledged);
+    const auto minute=footer(hints);
+    check(minute!=neutral && minute!=autosave,"minute delay hint replaces autosave after acknowledgement");
+    check(hints.click(306,49+5*13) && hints.pending(),"increase minute delay");
+    acknowledged.cells[8]=198;
+    ++acknowledged.revision;
+    hints.acknowledge(acknowledged);
+    check(footer(hints)!=minute,"milliseconds update after each step");
+    check(hints.click(306,49+6*13) && footer(hints)==autosave,"autosave plus restores its hint");
+    hints.reject("Gesperrt.");
+    check(footer(hints)!=autosave && hints.click(100,29) && hints.click(100,29) &&
+          footer(hints)==neutral,"errors take priority and page changes clear selection");
+    auto numeric=screen;
+    check(!numeric.click(306,49+5*13) && !numeric.pending(),"maximum hides plus");
+    for (int i=9;i>0;--i) {
+        check(numeric.click(256,49+5*13) && numeric.pending()->use_presets,"preset minus");
+        auto next=numeric.state();
+        next.cells[8]=delay_presets[i-1];
+        ++next.revision;
+        numeric.acknowledge(next);
+        check(step_delay(delay_presets[i-1]+1,true)==delay_presets[i]+1,"odd delay preserved");
     }
-    check(found_solid_shadow,
-          "legacy routine draws a solid 0x40 shadow at an uncovered glyph pixel");
+    check(!numeric.click(256,49+5*13) && !numeric.pending(),"minimum hides minus");
+    check(numeric.click(100,29) && numeric.click(306,49) && numeric.pending() &&
+          numeric.pending()->row==8 && numeric.pending()->column==7,"substitutions on match day");
+    check(screen.click(100,29) && screen.click(30,105), "select league tables");
+    const auto table=screen.render();
+    for(int y=0;y<9;++y) for(int x=0;x<23;++x)
+        check(table.pixels[size_t(45+y)*320+282+x]==atlas.pixels[size_t(y)*atlas.width+115+x],
+              "Bundesliga switch shows the original enabled sprite");
     for (const int y : {188, 201, 214}) {
         check(image.pixels[size_t(y + 10) * 320 + 3] == 0x40 &&
               image.pixels[size_t(y + 11) * 320 + 55] == 0x40 &&
@@ -328,7 +308,7 @@ int main(int argc, char** argv) try {
                   "normal button body copies the first KB/0.VGA tile outside centered label");
     }
     check(!screen.click(-1, 26) && !screen.click(319, 239), "out-of-control input is inert");
-    check(screen.click(70, 27) && screen.pending() && screen.pending()->row == 0 &&
+    check(screen.click(290, 49) && screen.pending() && screen.pending()->row == 0 &&
           screen.pending()->column == 0 && screen.pending()->operation == SettingsEdit::toggle_binary &&
           screen.state().cells[0] == 0 && g.memory.u8(::bmh::layout::LeaguePresentationOptions) == 1,
           "cell click creates a pending owned action without local state mutation");
@@ -340,10 +320,10 @@ int main(int argc, char** argv) try {
     const auto before_escape = screen.render().pixels;
     check(!screen.key("ESC") && !screen.close_requested() && screen.render().pixels == before_escape,
           "Source settings ignores ESC and preserves its displayed feedback");
-    check(screen.pointer_down(310, 230, true) && screen.close_requested() && !screen.click(70, 27),
+    check(screen.pointer_down(310, 230, true) && screen.close_requested() && !screen.click(290, 49),
           "Source right-button press closes only this view");
     SettingsScreen guarded(data, state);
-    check(guarded.click(70, 27) && guarded.pending(), "guarded ACK fixture creates a pending A1 edit");
+    check(guarded.click(100,29) && guarded.click(30,105) && guarded.click(290,49) && guarded.pending(), "guarded ACK fixture creates a pending A1 edit");
     auto forged_ack = state;
     forged_ack.revision = state.revision + 1;
     forged_ack.cells[0] = 1;
@@ -377,7 +357,7 @@ int main(int argc, char** argv) try {
     SettingsState max_revision = state;
     max_revision.revision = std::numeric_limits<uint64_t>::max();
     SettingsScreen overflow_screen(data, max_revision);
-    check(overflow_screen.click(70, 27) && overflow_screen.pending(), "overflow fixture creates pending action");
+    check(overflow_screen.click(100,29) && overflow_screen.click(30,105) && overflow_screen.click(290,49) && overflow_screen.pending(), "overflow fixture creates pending action");
     auto overflow_ack = max_revision; overflow_ack.revision = 0; overflow_ack.cells[0] = 1;
     bool overflow_ack_rejected = false;
     try { overflow_screen.acknowledge(std::move(overflow_ack)); }
@@ -418,7 +398,7 @@ int main(int argc, char** argv) try {
         (void)reference.render();
         check(reference.state_json() == before, "actual Original save rendering leaves the owned projection unchanged");
     }
-    std::cout << "Original settings sprites, raw availability, numeric storage and pending actions passed.\n";
+    std::cout << "Help chapters, switch groups, named settings, Euro fonts and pending actions passed.\n";
     return 0;
 } catch (const std::exception& e) {
     std::cerr << "ui_settings_tests: " << e.what() << '\n';

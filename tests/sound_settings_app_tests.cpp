@@ -47,7 +47,7 @@ void toggle(app::CareerSession& session, const std::filesystem::path& data,
     const auto state = session.settings_projection(int(session.state().memory.u8(::bmh::layout::ActiveManager)), revision);
     const Snapshot before(session, revision);
     ui::SettingsScreen screen(data, state);
-    check(screen.click(70 + column * 24, 27) && screen.pending(), "real A6/A7 UI click creates a request");
+    check(screen.click(290, 49 + (column-5)*13) && screen.pending(), "real A6/A7 UI click creates a request");
     check(before.unchanged(session, revision), "projection, rendering and input do not write Native");
     auto expected = session.state();
     const uint32_t address = ::bmh::layout::LeaguePresentationOptionsUnsigned + column;
@@ -156,7 +156,7 @@ int main(int argc, char** argv) try {
     for (uint8_t column : {uint8_t(4), uint8_t(5), uint8_t(6)}) {
         const Snapshot before(session, revision);
         ui::SettingsScreen screen(data, opened->state);
-        check(screen.click(70 + column * 24, 27) && screen.pending(), "owned menu sound click creates request");
+        check(screen.click(290, 49 + (column-5)*13) && screen.pending(), "owned menu sound click creates request");
         auto expected = session.state();
         expected.memory.set8(::bmh::layout::LeaguePresentationOptionsUnsigned + column, uint8_t((expected.memory.u8(::bmh::layout::LeaguePresentationOptionsUnsigned + column) & 0x7f) ^ 1));
         auto changed = session.dispatch_desk_settings(app::CareerSession::DeskSettingsAction{

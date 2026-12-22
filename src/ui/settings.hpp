@@ -33,6 +33,8 @@ struct SettingsState {
     std::string title, footer, version;
     std::array<std::string, 3> button_labels;
     bool audio_config_known = false;
+    std::array<std::string, 8> leagues;
+    std::array<std::string, 4> draws;
 };
 
 // Inputs to the Original's entry-time availability pass ProjectSettingsAvailability. The two
@@ -46,6 +48,18 @@ struct SettingsAvailabilityInputs {
 };
 
 enum class SettingsEdit : uint8_t { toggle_binary, decrement, increment };
+// UI presets in original EIN units. Preserve the low bit of legacy delays.
+inline constexpr std::array<uint8_t,10> delay_presets{0,2,4,6,10,20,40,70,120,198};
+constexpr uint8_t step_delay(uint8_t raw, bool increase) {
+    const int base = raw & 0xfe;
+    int target = 0;
+    for (int preset : delay_presets) {
+        if (increase && preset > base) return uint8_t(preset | (raw & 1));
+        if (preset < base) target = preset;
+    }
+    return increase ? raw : uint8_t(target | (raw & 1));
+}
+
 struct SettingsWriteRequest {
     int manager_slot = -1;
     uint64_t revision = 0;
@@ -53,6 +67,7 @@ struct SettingsWriteRequest {
     uint8_t row = 0;
     uint8_t column = 0;
     SettingsEdit operation = SettingsEdit::toggle_binary;
+    bool use_presets = false;
     friend bool operator==(const SettingsWriteRequest&, const SettingsWriteRequest&) = default;
 };
 
@@ -100,6 +115,9 @@ public:
 private:
     SettingsState state_;
     int origin_item_id_ = -1;
+    int page_ = 0;
+    int selected_option_ = -1;
+    bool expanded_ = false;
     Image background_, atlas_, button_atlas_;
     Font font_;
     LeImage exe_;

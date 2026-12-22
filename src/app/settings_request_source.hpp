@@ -104,10 +104,10 @@ inline bool apply_settings_request_source(GameState& g,const LeImage& rules,
             // values exactly, as the original does.
             if (request.operation == ui::SettingsEdit::decrement) {
                 if (old <= 1) { error = "Der Zahlenwert ist bereits am Originalminimum."; return false; }
-                next = uint8_t(old - 2);
+                next = request.use_presets ? ui::step_delay(old, false) : uint8_t(old - 2);
             } else {
                 if (old >= 198) { error = "Der Zahlenwert ist bereits am Originalmaximum."; return false; }
-                next = uint8_t(old + 2);
+                next = request.use_presets ? ui::step_delay(old, true) : uint8_t(old + 2);
             }
         } else if (request.column == 7) {
             if (request.operation == ui::SettingsEdit::decrement) {

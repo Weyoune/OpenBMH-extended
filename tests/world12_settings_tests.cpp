@@ -39,6 +39,15 @@ int main()try {
         check(revision==before_revision+unsigned(changed)&&g.memory.u8(layout::LeaguePresentationOptions+16*9+4)==unsigned(changed),"refused Source date changed settings/revision");
     }
     g.texts=nullptr;
+    g.memory.set8(layout::LeaguePresentationOptions+8,121);
+    for (const auto [edit,expected] : {std::pair{ui::SettingsEdit::increment,199},
+                                      std::pair{ui::SettingsEdit::decrement,121}}) {
+        auto delay=request(0,8,edit);
+        delay.use_presets=true;
+        check(app::apply_settings_request_source(g,rules,std::nullopt,true,delay,revision,error)
+              &&g.memory.u8(layout::LeaguePresentationOptions+8)==expected,
+              "extended settings lost the selected delay or odd bit");
+    }
     auto world=bmh::test::world12::complete_world();world.players_initialized=true;world.markets.emplace();world.free_players.emplace();world.settings=bmh::world12::CareerSettings{3,3,5,1,false};world.economy.emplace();
     auto& matrix=world.economy->presentation_options.emplace();for(size_t i=0;i<180;++i)matrix[i]=uint8_t(i*17);
     check(bmh::world12::decode_world(bmh::world12::encode_world(world))==world,"presentation options lost raw bits in codec roundtrip");
