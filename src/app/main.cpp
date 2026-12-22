@@ -290,7 +290,10 @@ int main(int argc, char** argv) {
         playback.set_volume(volume);
         std::optional<uint64_t> audio_session;
         SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
-        const std::string window_title = allow_extended_development?"OpenBMH-Extended 1.0 Beta (development)":"OpenBMH-Extended 1.0 Beta";
+        std::string display_version = bmh::kOpenBmhVersion;
+        if (const auto beta = display_version.find(".0-beta."); beta != std::string::npos)
+            display_version.replace(beta, 8, " Beta ");
+        const std::string window_title = std::string(bmh::kOpenBmhProductName) + " " + display_version + (allow_extended_development ? " (development)" : "");
         SDL_Window* window = SDL_CreateWindow(window_title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 960, 720, SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
         if (!window) throw FormatError(SDL_GetError());
         // Prefer a vsynced renderer, fall back to the software renderer.
