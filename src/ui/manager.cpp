@@ -263,7 +263,12 @@ bool ManagerScreen::press(int x, int y) {
 }
 bool ManagerScreen::click(int x, int y, bool right) {
     pressed_button_ = -1;   // the release ends the pressed look
-    if (x < 0 || x >= 320 || y < 0 || y >= 240 || view_ == ManagerView::accepted || view_ == ManagerView::name_edit) return false;
+    if (x < 0 || x >= 320 || y < 0 || y >= 240 || view_ == ManagerView::accepted) return false;
+    if (view_ == ManagerView::name_edit) {
+        if (!right && x >= field_x_[0] && x < field_x_[0]+field_width_[0] &&
+            y >= field_y_[0] && y < field_y_[0]+11) return false;
+        return key("ESC");
+    }
     if (view_ == ManagerView::confirmation) {
         if (y >= 166 && y <= 176) {
             if (x >= 62 && x <= 137) { view_ = ManagerView::accepted; return true; }
@@ -304,7 +309,7 @@ bool ManagerScreen::click(int x, int y, bool right) {
     }
     for (int i = 0; i < 4; ++i) {
         if (x < field_x_[i] || x > field_x_[i] + field_width_[i] || y < baseline_[i] - 26 || y > baseline_[i] + 3) continue;
-        if (i == 0) { choice_.name.clear(); view_ = ManagerView::name_edit; return true; }
+        if (i == 0) { previous_name_ = choice_.name; choice_.name.clear(); view_ = ManagerView::name_edit; return true; }
         if((national_only()||(context_.world&&context_.world->joining))&&(i==1||i==3))return false;
         if (i == 1) { choice_.start_league = (choice_.start_league + 1) % visible_league_count(); return true; }
         if (i == 2) open_clubs = true;
@@ -332,6 +337,7 @@ bool ManagerScreen::text(std::string_view value) {
 }
 bool ManagerScreen::key(std::string_view name) {
     if (view_ != ManagerView::name_edit) return false;
+    if (name == "ESC") { choice_.name = previous_name_; view_ = ManagerView::selection; return true; }
     if (name == "ENTER") { view_ = ManagerView::selection; return true; }
     if (name == "BACKSPACE" && !choice_.name.empty()) { choice_.name.pop_back(); return true; }
     return false;

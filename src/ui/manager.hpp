@@ -121,6 +121,7 @@ private:
     int sprite_text_width(std::string_view text) const;
     void sprite_text(Image&, int x, int y, std::string_view text, int font) const;
     ManagerChoice choice_;
+    std::string previous_name_;
     std::vector<ManagerChoice> confirmed_;
     SelectionContext context_;
     ManagerView view_ = ManagerView::selection;

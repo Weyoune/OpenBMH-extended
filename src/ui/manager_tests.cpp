@@ -46,7 +46,13 @@ int main(int argc, char** argv) {
         check(s.choice().start_league == 0 && s.choice().strength == 1, "league and strength wrap");
         check(s.click(30, 65) && s.choice().name.empty(), "starting edit clears name like original");
         check(s.text("BMHLAB") && s.key("BACKSPACE") && s.choice().name == "BMHLA", "text and backspace");
-        check(!s.click(30, 140) && !s.click(5, 225, true), "name edit consumes modal input until Enter");
+        check(!s.click(30,65) && s.click(30,140) && s.choice().name=="OpenBMH" &&
+              s.view()==ManagerView::selection && !s.text("x"), "outside click restores previous name");
+        s.click(30,65); s.text("BMHLA"); s.key("ENTER");
+        s.click(30,65); s.text("temp");
+        check(s.click(5,225,true) && s.choice().name=="BMHLA" && s.view()==ManagerView::selection,
+              "right click restores last confirmed name");
+        s.click(30,65); s.text("BMHLA");
         auto before = s.choice();
         bool rejected = false;
         try { s.text("Aé"); } catch (const bmh::FormatError&) { rejected = true; }
