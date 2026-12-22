@@ -2370,6 +2370,58 @@ int main(int argc,char** argv)try {
     if(argc==7&&std::string(argv[3])=="--verify-native-plan"){verify_native_planning(argv[1],argv[4],argv[5],std::stoi(argv[6]));return 0;}
     if(argc==6&&std::string(argv[3])=="--reschedule-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_reschedule_gui(argv[1],read_save(load_savegame(argv[4])),argv[2],std::string(argv[5])=="early");return 0;}
     if(argc==6&&std::string(argv[3])=="--running-join-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_running_join_gui(argv[1],read_save(load_savegame(argv[4])),argv[2],std::stoi(argv[5]));return 0;}
+    if(argc==4&&std::string(argv[3])=="--selection-only"){
+        const std::filesystem::path data(argv[1]),output(argv[2]);
+        std::filesystem::create_directories(output);
+        const auto resources=session_app::load_runtime_resources(data);
+        ui::StartupFlow flow(data,output,ui::SetupLeagueSymbol::country_selection);
+        std::unique_ptr<session_app::Session> session;
+        auto result=session_app::serve_startup(flow,flow.click(10,10,true),session,data,91,71);
+        check(result.error.empty()&&flow.screen_name()=="manager_selection","selection startup failed");
+        const auto palette=load_palette(ui::asset_path(data,"M3PC.COL"));
+        const auto capture=[&](const char* file){
+            const auto frame=flow.render();
+            std::ofstream f(output/file,std::ios::binary);f<<"P6\n320 240\n255\n";
+            for(auto p:frame.pixels){const auto c=palette.argb[p];f.put(char(c>>16));f.put(char(c>>8));f.put(char(c));}
+        };
+        const auto initial=flow.state_json();
+        capture("fields.ppm");
+        check(flow.click(313,66).changed && flow.screen_name()=="club_picker","magnifier");
+        flow.click(10,10,true);
+        check(flow.click(30,140).changed,"league dropdown");
+        capture("league.ppm");
+        flow.click(280,160);
+        check(flow.state_json()==initial,"outside click changed portrait");
+        for (int i=4;i>=0;--i) {
+            flow.click(30,140);
+            flow.click(30,154+13*i);
+            check(flow.state_json().find("\"start_league\":"+std::to_string(i))!=std::string::npos,"German league choice");
+        }
+        check(flow.click(220,140).changed,"strength dropdown");
+        capture("strength.ppm");
+        flow.click(10,10,true);
+        check(flow.screen_name()=="manager_selection"&&flow.state_json()==initial,"right click changed manager");
+        for (int i : {0,2,1}) {
+            flow.click(220,140);
+            flow.click(220,154+13*i);
+            check(flow.state_json().find("\"strength\":"+std::to_string(i))!=std::string::npos,"strength choice");
+        }
+        flow.click(200,95);
+        flow.click(30,140);
+        capture("england.ppm");
+        flow.click(30,193);
+        check(flow.state_json().find("\"start_league\":3")!=std::string::npos,"English league choice");
+        check(flow.click(150,66).changed && flow.screen_name()=="manager_name_edit","pencil");
+        flow.text("Ralf");flow.send_key("ENTER");
+        check(flow.state_json().find("\"name\":\"Ralf\"")!=std::string::npos,"name entry");
+        const auto confirmed_name=flow.state_json();
+        for (bool right : {false,true}) {
+            flow.click(150,66); flow.text("Temp");
+            check(flow.click(28,160,right).changed && flow.state_json()==confirmed_name &&
+                  flow.screen_name()=="manager_selection" && !flow.text("x"),"cancel name without changing portrait");
+        }
+        return 0;
+    }
     if(argc==4&&std::string(argv[3])=="--native-clock-fixture"){native_clock_fixture(argv[1],argv[2]);return 0;}
     if(argc==5&&std::string(argv[3])=="--live-family-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_live_family_gui(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}
     if(argc==5&&std::string(argv[3])=="--market-loan"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_transfer_market_gui(argv[1],read_save(load_savegame(argv[4])),argv[2],true);return 0;}

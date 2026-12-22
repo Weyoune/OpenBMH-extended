@@ -32,18 +32,24 @@ int main(int argc, char** argv) {
             bool rejected=false;try{ManagerScreen invalid(data,1,{},context);}catch(const bmh::FormatError&){rejected=true;}check(rejected,"national-only accepted a second human manager");
             auto fake=std::make_shared<ManagerWorldSelection>(*choices);fake->scope.germany=true;context.world=fake;rejected=false;try{ManagerScreen invalid(data,0,{},context);}catch(const bmh::FormatError&){rejected=true;}check(rejected,"national choices accepted a fabricated club scope");
         }
+        const auto rules = bmh::load_le(asset_path(data,"BMH.exe"));
+        const int league_clubs = rules.u16(bmh::layout::LeagueClubCount);
+        const auto club_count = rules.u32(bmh::layout::CareerSession_DataDirectory_RuntimeField);
         ManagerScreen s(data, 0);
         check(s.choice().master_club == 0 && s.choice().portrait == 0, "default available identity");
         check(s.render().pixels.size() == 320 * 240, "original manager framebuffer");
         check(!s.click(320, 10, true) && !s.text("ignored"), "invalid point and inactive text input");
-        for (int i = 0; i < s.visible_league_count(); ++i) s.click(30, 140);
+        for (int i = s.visible_league_count()-1; i >= 0; --i) {
+            check(s.click(30,140) && s.click(30,154+13*i) && s.choice().start_league==i,"league selection");
+        }
         if(s.visible_league_count()==4) {
             check(s.group_label(4).empty()&&s.group_last(4)<s.group_first(4),"hidden English domestic group remains selectable");
             check(s.click(200,95),"English club picker opens");const auto unchanged=s.choice();
             check(!s.click(180,180)&&s.choice()==unchanged,"hidden English group accepted a click");s.click(5,225,true);
         }
-        for (int i = 0; i < 3; ++i) s.click(220, 140);
-        check(s.choice().start_league == 0 && s.choice().strength == 1, "league and strength wrap");
+        for (int i : {0,2,1}) check(s.click(220,140) && s.click(220,154+13*i) &&
+                                      s.choice().strength==i,"strength selection");
+        check(s.choice().start_league == 0 && s.choice().strength == 1, "league and strength restored");
         check(s.click(30, 65) && s.choice().name.empty(), "starting edit clears name like original");
         check(s.text("BMHLAB") && s.key("BACKSPACE") && s.choice().name == "BMHLA", "text and backspace");
         check(!s.click(30,65) && s.click(30,140) && s.choice().name=="OpenBMH" &&
@@ -91,7 +97,7 @@ int main(int argc, char** argv) {
         second.click(200, 95); second.click(70, 25); second.click(5, 225, true);
         check(second.choice().master_club == 1, "used club is unavailable");
         second.click(200, 95); second.click(180, 188); second.click(70, 25); second.click(5, 225, true);
-        check(second.choice().master_club == 138, "extra teams use master database indices, not visible cell IDs");
+        check(second.choice().master_club == league_clubs, "extra teams use master database indices, not visible cell IDs");
         auto duplicate = first; duplicate.slot = 1;
         rejected = false;
         try { ManagerScreen invalid(data, 2, {first, duplicate}); } catch (const bmh::FormatError&) { rejected = true; }
@@ -116,7 +122,7 @@ int main(int argc, char** argv) {
                     check(flow.pending_manager() && flow.screen_name() == "manager_pending", "wait for authoritative reordered clubs");
                     check(flow.click(90, 169).request == FlowRequest::none, "manager confirmation cannot repeat");
                     SelectionContext context; context.revision = i + 1; context.source = "test_fixture";
-                    context.club_order.resize(168); std::iota(context.club_order.begin(), context.club_order.end(), 0);
+                    context.club_order.resize(club_count); std::iota(context.club_order.begin(), context.club_order.end(), 0);
                     auto stale = context; stale.revision = 0;
                     rejected = false;
                     try { flow.resume_manager_selection(stale); } catch (const bmh::FormatError&) { rejected = true; }
@@ -132,7 +138,7 @@ int main(int argc, char** argv) {
             check(flow.render().pixels.size() == 320 * 240, "final view remains renderable");
         }
         SelectionContext reordered;
-        reordered.club_order.resize(168); std::iota(reordered.club_order.begin(), reordered.club_order.end(), 0);
+        reordered.club_order.resize(club_count); std::iota(reordered.club_order.begin(), reordered.club_order.end(), 0);
         std::swap(reordered.club_order[0], reordered.club_order[9]); reordered.revision = 1;
         ManagerScreen after_swap(data, 1, {first}, reordered);
         check(after_swap.choice().master_club == 9 && after_swap.choice().selection_club == 0,

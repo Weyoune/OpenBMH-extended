@@ -138,6 +138,11 @@ private:
     std::array<std::string, 7> leagues_;
     std::array<int, 7> first_{}, last_{};
     int group_ = 0, hover_ = -1;
+    int dropdown_ = -1;
+    int dropdown_row(int x, int y) const;
+    int dropdown_count() const;
+    bool fixed_choices() const { return national_only() || (context_.world && context_.world->joining); }
+    void draw_dropdown(Image& out) const;
 };
 
 // JSON emits UTF-8; rendering/model preserve the original encoding. The three functions are

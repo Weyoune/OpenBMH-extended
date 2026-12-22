@@ -245,8 +245,39 @@ int ManagerScreen::hovered_club(int x, int y) const {
     }
     return -1;
 }
+int ManagerScreen::dropdown_count() const {
+    return dropdown_ == 1 ? visible_league_count() : 3;
+}
+
+int ManagerScreen::dropdown_row(int x, int y) const {
+    const int top = field_y_[dropdown_] + 12;
+    if (x < field_x_[dropdown_] || x >= field_x_[dropdown_] + field_width_[dropdown_] ||
+        y < top || y >= top + dropdown_count() * 13) return -1;
+    return (y - top) / 13;
+}
+
+void ManagerScreen::draw_dropdown(Image& out) const {
+    const int x = field_x_[dropdown_], top = field_y_[dropdown_] + 12;
+    const int w = field_width_[dropdown_], h = dropdown_count() * 13;
+    const int current = dropdown_ == 1 ? choice_.start_league : choice_.strength;
+    rect(out,x,top-1,w,h+2,0x40);
+    rect(out,x,top-1,w,1,0x5f);
+    rect(out,x,top,1,h,0x5f);
+    for (int i=0; i<dropdown_count(); ++i) {
+        const int y = top + i*13;
+        const auto& label = dropdown_ == 1 ? leagues_[i] :
+            texts_[(::bmh::layout::Manager_Render_TextPointer - ::bmh::layout::TextPointerTable)/4 + i];
+        rect(out,x+1,y,w-2,12,i==hover_ ? 0x49 : i==current ? 0x46 : 0x44);
+        small_text(out,x+13,y+8,label);
+        if (i==current) {
+            for(int j=0;j<3;++j) rect(out,x+3+j,y+6+j,1,2,0x5f);
+            for(int j=1;j<=5;++j) rect(out,x+5+j,y+8-j,1,2,0x5f);
+        }
+    }
+}
+
 bool ManagerScreen::move(int x, int y) {
-    int next = view_ == ManagerView::club_picker ? hovered_club(x, y) : -1;
+    int next = dropdown_ >= 0 ? dropdown_row(x,y) : view_ == ManagerView::club_picker ? hovered_club(x, y) : -1;
     if (next == hover_) return false;
     hover_ = next; return true;
 }
@@ -292,6 +323,15 @@ bool ManagerScreen::click(int x, int y, bool right) {
         }
         return moved;
     }
+    if (dropdown_ >= 0) {
+        const int row = right ? -1 : dropdown_row(x,y);
+        if (row >= 0) {
+            if (dropdown_ == 1) choice_.start_league = row;
+            else choice_.strength = row;
+        }
+        dropdown_ = hover_ = -1;
+        return true;
+    }
     if (right) { view_ = ManagerView::confirmation; return true; }
     if(context_.world && x>185 && x<225 && y>76 && y<116) {
         const auto country=choice_.country==bmh::world12::Country::germany?bmh::world12::Country::england:bmh::world12::Country::germany;
@@ -310,10 +350,13 @@ bool ManagerScreen::click(int x, int y, bool right) {
     for (int i = 0; i < 4; ++i) {
         if (x < field_x_[i] || x > field_x_[i] + field_width_[i] || y < baseline_[i] - 26 || y > baseline_[i] + 3) continue;
         if (i == 0) { previous_name_ = choice_.name; choice_.name.clear(); view_ = ManagerView::name_edit; return true; }
-        if((national_only()||(context_.world&&context_.world->joining))&&(i==1||i==3))return false;
-        if (i == 1) { choice_.start_league = (choice_.start_league + 1) % visible_league_count(); return true; }
+        if (i == 1 || i == 3) {
+            if (fixed_choices()) return false;
+            dropdown_ = i;
+            hover_ = -1;
+            return true;
+        }
         if (i == 2) open_clubs = true;
-        if (i == 3) { choice_.strength = (choice_.strength + 1) % 3; return true; }
     }
     if (open_clubs) {
         // Original uses <= end when finding the initial group, including its boundary quirk.
@@ -336,6 +379,7 @@ bool ManagerScreen::text(std::string_view value) {
     return before != choice_.name;
 }
 bool ManagerScreen::key(std::string_view name) {
+    if (dropdown_ >= 0 && name == "ESC") { dropdown_ = hover_ = -1; return true; }
     if (view_ != ManagerView::name_edit) return false;
     if (name == "ESC") { choice_.name = previous_name_; view_ = ManagerView::selection; return true; }
     if (name == "ENTER") { view_ = ManagerView::selection; return true; }
@@ -417,13 +461,39 @@ Image ManagerScreen::render() const {
         selection_name(choice_.selection_club), national_only()?"-":context_.world&&context_.world->joining?"Bestehend":texts_[(::bmh::layout::Manager_Render_TextPointer - ::bmh::layout::TextPointerTable) / 4 + choice_.strength]};
     for (int i = 0; i < 4; ++i) {
         copy(out, background_, field_x_[i], field_y_[i], field_x_[i], field_y_[i], field_width_[i], 11);
-        // TextWidth3 refuses strings extending outside the framebuffer.
-        if (text_x_[i] + small_.text_width(values[i]) <= 320) {
+        auto label = values[i];
+        if (i==2 && small_.text_width(label)>field_x_[i]+field_width_[i]-15-text_x_[i]) {
+            // The club picker retains the full name on hover.
+            while (!label.empty() && small_.text_width(label+"...")>field_x_[i]+field_width_[i]-15-text_x_[i])
+                label.pop_back();
+            label += "...";
+        }
+        if (text_x_[i] + small_.text_width(label) <= 320) {
             if (i == 0 && view_ == ManagerView::name_edit)
                 small_.draw(out, text_x_[i], baseline_[i] - small_.baseline, values[i], 0x5f);
-            else small_text(out, text_x_[i], baseline_[i], values[i]);
+            else small_text(out, text_x_[i], baseline_[i], label);
+        }
+        if (fixed_choices() && (i==1 || i==3)) continue;
+        const int x = field_x_[i]+field_width_[i]-13, y = field_y_[i];
+        const bool open = dropdown_ == i;
+        rect(out,x,y,13,11,0x40);
+        rect(out,x,y,12,10,open ? 0x40 : 0x49);
+        rect(out,x+1,y+1,11,9,open ? 0x40 : 0x41);
+        if (i==0) {
+            for(int j=0;j<6;++j) rect(out,x+3+j,y+7-j,2,2,0x49);
+            rect(out,x+2,y+9,1,1,0x49);
+            rect(out,x+8,y+3,1,1,0x40);
+        } else if (i==2) {
+            rect(out,x+4,y+2,4,1,0x49);
+            rect(out,x+4,y+7,4,1,0x49);
+            rect(out,x+3,y+3,1,4,0x49);
+            rect(out,x+8,y+3,1,4,0x49);
+            for(int j=0;j<3;++j) rect(out,x+8+j,y+7+j,2,1,0x49);
+        } else {
+            for(int j=0;j<4;++j) rect(out,x+3+j,y+(open ? 7-j : 4+j),7-2*j,1,0x49);
         }
     }
+    if (dropdown_ >= 0) draw_dropdown(out);
     if (view_ == ManagerView::name_edit)
         rect(out, text_x_[0] + small_.text_width(choice_.name) + 2, baseline_[0] - 4, 3, 5, 0x5f);
     if (view_ == ManagerView::club_picker) {
