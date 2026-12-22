@@ -336,7 +336,18 @@ void stock_market(GameState& g, GameRandom& game) {
     auto w32 = [&](size_t o, uint32_t x) {
         for (int i = 0; i < 4; i++) g.stocks.at(o + i) = uint8_t(x >> (8 * i));
     };
-    for (int k = 0; k < 12; k++) w32(size_t(k) * 0x5c, u32(size_t(k) * 0x5c) + u32(size_t(k) * 0x5c) * 3 / 10000);
+    // A negative valuation must not wrap into a huge unsigned price target.
+    // The quoted price still has its own minimum of 30 and split rule below.
+    auto set_value = [&](size_t offset, int64_t value) {
+        w32(offset, uint32_t(std::clamp<int64_t>(value, 0, UINT32_MAX)));
+    };
+    for (int k = 0; k < 12; ++k) {
+        const size_t s = size_t(k) * 0x5c;
+        // A legacy save can capture a wrapped loss before the next growth tick.
+        // The largest combined loss below zero is 1500 + 3000.
+        const int64_t value = u32(s);
+        set_value(s, value > UINT32_MAX - 4500u ? 0 : value + value * 3 / 10000);
+    }
     for (int k = 0; k < 12; k++) {
         const size_t s = size_t(k) * 0x5c;
         const uint32_t base = u32(s) / 300;
@@ -354,7 +365,7 @@ void stock_market(GameState& g, GameRandom& game) {
             v += game.range(v / 5, v / 2) * (dir * 2 - 1);
             if (game.range(0, 3) != 0) {
                 int d2 = game.range(0, 1);
-                w32(s, uint32_t(v * 300 + (d2 * 2 - 1) * 3000));
+                set_value(s, int64_t(v) * 300 + (d2 * 2 - 1) * 3000);
             }
         }
         if (game.range(0, 0x16 - k) == 0) {
@@ -363,7 +374,7 @@ void stock_market(GameState& g, GameRandom& game) {
             if (game.range(0, 3) == 0) {
                 int d2 = game.range(0, 1);
                 int m = game.range(2, 10);
-                w32(s, uint32_t(int32_t(u32(s)) + (d2 * 2 - 1) * m * 300));
+                set_value(s, int64_t(u32(s)) + (d2 * 2 - 1) * m * 300);
             }
         }
         if (game.range(0, 0x5a) == 0 && (v + 0x14 < int(base) || int(base) < v - 0x14)) {

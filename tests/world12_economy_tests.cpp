@@ -6,6 +6,7 @@
 #include "game/world12/codec.hpp"
 #include "game/world12/pools.hpp"
 #include "game/messages.hpp"
+#include "game/week.hpp"
 #include "game/bank_robbery.hpp"
 #include "game/highscore.hpp"
 #include "cli/json.hpp"
@@ -16,6 +17,50 @@ namespace {
 using namespace bmh;using namespace bmh::world12;
 void check(bool value,const char* message){if(!value)throw std::runtime_error(message);}
 template<class F>void rejects(F f,const char* message){bool rejected=false;try{f();}catch(const std::exception&){rejected=true;}check(rejected,message);}
+// Captured immediately before tick 3579 of a synthetic seed-1 market run.
+// Starting here isolates the bad update from earlier changes to the RNG stream.
+void stock_price_regression() {
+    GameState state;
+    state.stocks.assign(12 * 0x5c, 0);
+    const unsigned rows[12][4] = {
+        {5183,54,2,2},{14698,159,0,3},{7978,78,2,1},{3000,30,0,4},
+        {3000,30,2,2},{3000,33,0,5},{8427,75,0,2},{3000,33,2,2},
+        {3000,33,2,5},{10996,108,0,2},{5410,36,0,2},{300,45,0,3}
+    };
+    auto write = [&](int pos, unsigned value, int bytes) {
+        for (int i=0; i<bytes; ++i) state.stocks[pos+i] = uint8_t(value >> (8*i));
+    };
+    auto read = [&](int pos, int bytes) {
+        unsigned value = 0;
+        for (int i=0; i<bytes; ++i) value |= unsigned(state.stocks[pos+i]) << (8*i);
+        return value;
+    };
+    for (int i=0; i<12; ++i) {
+        write(i*92,rows[i][0],4);
+        write(i*92+78,rows[i][1],2);
+        write(i*92+88,rows[i][2],1);
+        write(i*92+89,rows[i][3],1);
+    }
+    GameRandom rng(3411991);
+    constexpr int last = 11*92;
+    stock_market(state,rng);
+    check(read(last,4)==0 && read(last+78,2)==60,"negative stock valuation wrapped");
+    const auto after_loss = state.stocks;
+    const auto next_rng = rng;
+    for (int i=0; i<6; ++i) stock_market(state,rng);
+    check(read(last+78,2)==51,"low stock jumped to 4254");
+    state.stocks=after_loss;
+    rng=next_rng;
+    write(last,uint32_t(-2700),4);
+    stock_market(state,rng);
+    check(read(last,4)==0,"legacy wrapped value survived growth");
+    write(78,6300,2);
+    write(80,7,2);
+    write(92+78,0,2);
+    stock_market(state,rng);
+    check(read(78,2)==3000 && read(80,2)==14,"stock split changed");
+    check(read(92+78,2)>=30,"stock price below minimum");
+}
 GameState reference() {
     GameState state;state.club_ids.resize(445);state.team_flags.resize(445);state.team_morale.resize(445);
     state.formations.resize(0x580);state.manager_records.resize(4*0xb0c);state.manager_ratings.resize(4*60);
@@ -140,6 +185,7 @@ void depreciation(CareerSnapshot state,const GameState& rules) {
 }
 }
 int main()try {
+    stock_price_regression();
     auto rules=reference();rules.memory.add_block(layout::Savestate_Layout_ExecutableField,1);
     rules.memory.add_block(layout::Loans,4*0x78);rules.mailbox.assign(kMailboxEntries*kMailboxEntry,0);
     auto state=fixture(rules);state.date=0;state.world.settings->difficulty=3;
