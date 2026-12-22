@@ -50,5 +50,4 @@ describe deliberate changes; they are not a list of every known compatibility li
 - [src/ui/save_load.cpp](../src/ui/save_load.cpp): omits DOS drive and delete buttons in the directory-confined save/load view.
 - [src/ui/save_load.cpp](../src/ui/save_load.cpp): the host file picker uses the shared dialog's system identity without a live manager portrait projection.
 - [src/ui/save_load.cpp](../src/ui/save_load.cpp): permits cancelling host file dialogs with the right mouse button.
-- [src/ui/settings.cpp](../src/ui/settings.cpp): the settings page names the product and its build version instead of the original's version text.
 - [src/ui/world12_extended_pages.hpp](../src/ui/world12_extended_pages.hpp): the desk of the shared world has two additional icons, Almanach (a reference book of the career) and Wechsel (job offers), outside the original desk layout.
