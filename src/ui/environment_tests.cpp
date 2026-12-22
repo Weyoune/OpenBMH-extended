@@ -95,7 +95,7 @@ void original_pixels(const std::filesystem::path& data, const LeImage& exe,
                     }
                 check(pixel(actual, x, y) == expected, "Source star zero pixels expose the opaque KB56/flat rail");
             }
-            const auto cost = state.cost_text[size_t(item)] + exe.cstring(::bmh::layout::EnvironmentCostSuffix);
+            const auto& cost = state.cost_text[size_t(item)];
             const int width = body.text_width(cost), left = tx + 25 - width / 2;
             Image mask(width, body.height);
             body.draw(mask, 0, 0, cost, 1);

@@ -988,14 +988,15 @@ void actual_settings(ui::StartupFlow& flow,std::unique_ptr<session_app::Session>
     std::filesystem::remove(path);
     std::cout<<"Actual Original settings: Source grid and limits, desktop consumers, EIN raw save/load, FBM persistence, no finances/date/RNG changes and retired-window replay guard passed\n";
 }
-void actual_settings_fixture(const std::filesystem::path& data,const CareerSnapshot& base,const std::filesystem::path& output) {
+void actual_settings_fixture(const std::filesystem::path& data,const CareerSnapshot& base,const std::filesystem::path& output,bool environment=false) {
     const auto directory=std::filesystem::temp_directory_path()/("openbmh-settings-gui-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));std::filesystem::create_directory(directory);
     struct Cleanup{std::filesystem::path path;~Cleanup(){std::error_code e;std::filesystem::remove_all(path,e);}} cleanup{directory};
     const auto resources=session_app::load_runtime_resources(data);
     write_savegame(directory/"Fixture.FBM",make_save(base));ui::StartupFlow flow(data,directory,ui::SetupLeagueSymbol::country_selection);std::unique_ptr<session_app::Session> loaded;
     flow.click(60,215);auto action=flow.click(240,215);auto result=session_app::serve_startup(flow,action,loaded,data,91,99);check(result.error.empty(),"settings fixture setup load failed");
     action=flow.send_key("ENTER");result=session_app::serve_startup(flow,action,loaded,data,91,99);check(result.error.empty()&&loaded,"settings fixture did not restore typed career");
-    actual_settings(flow,loaded,data,output);
+    if (environment) actual_environment(flow,loaded,data,output);
+    else actual_settings(flow,loaded,data,output);
 }
 void actual_indoor_settings(const std::filesystem::path& data,const CareerSnapshot& base,const std::filesystem::path& output,int day=-1) {
     const auto resources=session_app::load_runtime_resources(data);auto fixture=base;fixture.world.settings->mode=3;(*fixture.world.economy->presentation_options)[16*9+4]=0;
@@ -2385,6 +2386,7 @@ int main(int argc,char** argv)try {
     if(argc==5&&std::string(argv[3])=="--club-modal-only"){actual_club_modals(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}
     if(argc==5&&std::string(argv[3])=="--club-info-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_club_inspection(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}
     if(argc==5&&std::string(argv[3])=="--competition-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_competition_overview(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}
+    if(argc==5&&std::string(argv[3])=="--environment-only"){actual_settings_fixture(argv[1],read_save(load_savegame(argv[4])),argv[2],true);return 0;}
     if(argc==5&&std::string(argv[3])=="--settings-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_settings_fixture(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}
     if(argc==5&&std::string(argv[3])=="--layout-only"){const auto resources=session_app::load_runtime_resources(argv[1]);actual_layout_files(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}
     if(argc==5&&std::string(argv[3])=="--desktop-only"){actual_desktop_actions(argv[1],read_save(load_savegame(argv[4])),argv[2]);return 0;}

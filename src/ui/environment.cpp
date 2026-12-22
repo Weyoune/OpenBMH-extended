@@ -239,7 +239,7 @@ Image EnvironmentScreen::render() const {
         // the dynamic expense in the lower strip at baseline y+0x30; a second
         // invented TEXTD caption here overwrote the baked-in names and shifted
         // the cost down into the hit area.
-        const auto cost = state_.cost_text[size_t(item)] + exe_.cstring(::bmh::layout::EnvironmentCostSuffix);
+        const auto& cost = state_.cost_text[size_t(item)];
         text(out, x + 0x32 / 2 - font_.text_width(cost) / 2, y + 0x30, cost, 0x6b);
         if (item < 3) {
             const auto caption = state_.youth_position_text[size_t(item)] +
