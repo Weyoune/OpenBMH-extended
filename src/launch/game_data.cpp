@@ -183,7 +183,6 @@ void check_german(GameCheck& c) {
         char head[13] = {};
         in.read(head, sizeof head);
         image = std::string(head, sizeof head) == "OPENBMH-IMAGE";
-        require(c, c.directory, "BMH.EXE", image ? 0 : 602527, "BMH.EXE");
     }
     require(c, c.directory, "BMH.EXE", (image || bundled) ? 0 : 602527, bundled ? "RUNTIME.DAT" : "BMH.EXE");
     require(c, c.directory, "TEXTD.BLK", 0, "TEXTD.BLK");
