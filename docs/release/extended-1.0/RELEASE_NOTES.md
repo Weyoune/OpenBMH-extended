@@ -15,6 +15,9 @@ and match calculations. It is a separate game line from
   space and the six staff budget amounts no longer end in a period.
 - **Manager setup.** Select the starting league and club strength from
   dropdowns. A pencil and magnifier mark the name and club fields.
+  Hover over Kaderstärke to see how it affects starting fitness and technique.
+  When both leagues are playable, hovering over the country flag shows
+  which country a click selects. The flag uses the full-size artwork.
   Enter confirms a name. Escape, right-click or clicking outside restores it.
 - **Settings.** Named controls are grouped by topic. Substitutions are under
   Spieltag. Live-Spiel and Live-Ticker identify the two coverage modes.

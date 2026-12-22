@@ -137,6 +137,8 @@ private:
     std::array<int, 4> text_x_{}, baseline_{}, field_x_{}, field_y_{}, field_width_{};
     std::array<std::string, 7> leagues_;
     std::array<int, 7> first_{}, last_{};
+    static constexpr int strength_hint = -2, country_hint = -3;
+    bool country_switch_at(int x, int y) const;
     int group_ = 0, hover_ = -1;
     int dropdown_ = -1;
     int dropdown_row(int x, int y) const;

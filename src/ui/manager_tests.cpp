@@ -69,6 +69,9 @@ int main(int argc, char** argv) {
             check(s.click(200,95),"English club picker opens");const auto unchanged=s.choice();
             check(!s.click(180,180)&&s.choice()==unchanged,"hidden English group accepted a click");s.click(5,225,true);
         }
+        const auto plain=s.render();
+        check(s.move(220,140) && s.render().pixels!=plain.pixels,"strength hint appears");
+        check(s.move(30,140) && s.render().pixels==plain.pixels,"strength hint clears");
         for (int i : {0,2,1}) check(s.click(220,140) && s.click(220,154+13*i) &&
                                       s.choice().strength==i,"strength selection");
         check(s.choice().start_league == 0 && s.choice().strength == 1, "league and strength restored");

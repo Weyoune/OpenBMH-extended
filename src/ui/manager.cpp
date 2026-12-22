@@ -302,8 +302,19 @@ void ManagerScreen::draw_dropdown(Image& out) const {
     }
 }
 
+bool ManagerScreen::country_switch_at(int x, int y) const {
+    using bmh::world12::Country;
+    return context_.world && !national_only() && x>185 && x<225 && y>76 && y<116 &&
+        context_.world->scope.domestic_enabled(Country::germany) &&
+        context_.world->scope.domestic_enabled(Country::england);
+}
+
 bool ManagerScreen::move(int x, int y) {
     int next = dropdown_ >= 0 ? dropdown_row(x,y) : view_ == ManagerView::club_picker ? hovered_club(x, y) : -1;
+    if (view_ == ManagerView::selection && dropdown_ < 0 && !fixed_choices() &&
+        x >= field_x_[3] && x <= field_x_[3]+field_width_[3] &&
+        y >= baseline_[3]-26 && y <= baseline_[3]+3) next = strength_hint;
+    if (view_ == ManagerView::selection && dropdown_ < 0 && country_switch_at(x,y)) next = country_hint;
     if (next == hover_) return false;
     hover_ = next; return true;
 }
@@ -366,10 +377,11 @@ bool ManagerScreen::click(int x, int y, bool right) {
         return true;
     }
     if (right) { view_ = ManagerView::confirmation; return true; }
-    if(context_.world && !national_only() && x>185 && x<225 && y>76 && y<116) {
+    if (country_switch_at(x,y)) {
         const auto country=choice_.country==bmh::world12::Country::germany?bmh::world12::Country::england:bmh::world12::Country::germany;
-        if(!context_.world->scope.domestic_enabled(country))return false;
-        select_country(country);return true;
+        select_country(country);
+        hover_ = country_hint;
+        return true;
     }
     bool open_clubs = national_only() && x>=201 && y>=45 && y<55;
     open_clubs |= x > (context_.world?234:185) && x < (context_.world?274:225) && y > 76 && y < 116;
@@ -546,7 +558,33 @@ Image ManagerScreen::render() const {
             for(int j=0;j<4;++j) rect(out,x+3+j,y+(open ? 7-j : 4+j),7-2*j,1,0x49);
         }
     }
+    if (!national_only()) {
+        // Reuse the embossed lettering of VEREINSSTÄRKE and MANAGERNAME.
+        // Each tile includes the dark upper edge and bright lower edge.
+        copy(out,background_,195,121,199,121,4,7);
+        copy(out,background_,262,121,203,121,6,7); // K
+        copy(out,background_,55,46,209,121,6,7);   // A
+        // D uses the rounded top of R mirrored at the bottom.
+        copy(out,background_,212,121,215,121,6,4);
+        copy(out,background_,212,123,215,125,6,1);
+        copy(out,background_,212,122,215,126,6,1);
+        copy(out,background_,206,127,215,127,6,1);
+        copy(out,background_,206,121,221,121,6,7); // E
+        copy(out,background_,212,121,227,121,6,7); // R
+        copy(out,background_,238,121,233,121,36,7); // STÄRKE
+        copy(out,background_,274,121,269,121,5,7);
+    }
     if (dropdown_ >= 0) draw_dropdown(out);
+    if (view_ == ManagerView::selection && (hover_ == strength_hint || hover_ == country_hint || dropdown_ == 3)) {
+        const auto hint=utf8_to_original(hover_ == country_hint
+            ? (choice_.country == bmh::world12::Country::germany
+                ? "Klicke auf die Flagge, um zu England zu wechseln."
+                : "Klicke auf die Flagge, um zu Deutschland zu wechseln.")
+            : "Bestimmt die anfängliche Kondition und Technik aller Spieler.");
+        rect(out,0,229,320,11,0x43);
+        rect(out,0,229,320,1,0x46);
+        small_text(out,160-small_.text_width(hint)/2,237,hint);
+    }
     if (view_ == ManagerView::name_edit)
         rect(out, text_x_[0] + small_.text_width(choice_.name) + 2, baseline_[0] - 4, 3, 5, 0x5f);
     if (view_ == ManagerView::club_picker && national_only()) {
