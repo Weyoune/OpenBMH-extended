@@ -207,10 +207,17 @@ void ManagerScreen::select_country(bmh::world12::Country country) {
     choice_.country=country;choice_.start_league=0;group_=0;hover_=-1;select_club(first);
 }
 void ManagerScreen::country_flag(Image& out,int x,int y)const {
-    border(out,x,y);rect(out,x,y,38,38,0x5f);const int index=int(choice_.country);
+    // Match the inset and shadow of a crest without requiring national-team
+    // assets when international competitions are disabled.
+    border(out,x,y);
+    rect(out,x,y,38,38,0x44);
+    const int index=int(choice_.country);
     const int sx=index%12*9,sy=index/12*6;
     if(flags_.width<sx+9||flags_.height<sy+6)throw FormatError("manager: country flag atlas is incomplete");
-    for(int row=0;row<24;++row)for(int col=0;col<36;++col)out.at(x+1+col,y+7+row)=flags_.pixels[size_t(sy+row/4)*size_t(flags_.width)+size_t(sx+col/4)];
+    rect(out,x+2,y+8,36,24,0x40);
+    rect(out,x+1,y+7,36,24,0x5f);
+    for(int row=0;row<22;++row)for(int col=0;col<34;++col)
+        out.at(x+2+col,y+8+row)=flags_.pixels[size_t(sy+(row*6+3)/22)*size_t(flags_.width)+size_t(sx+(col*9+4)/34)];
 }
 
 int ManagerScreen::visible_league_count() const {if(national_only())return 0;return context_.world?(choice_.country==bmh::world12::Country::england?4:5):player_league_count(exe_);}
@@ -235,11 +242,19 @@ std::string ManagerScreen::screen_name() const {
         default: return "manager_selection";
     }
 }
+namespace {
+constexpr int nation_x=164, nation_y=74, nation_width=150, nation_height=44;
+}
+
 int ManagerScreen::hovered_club(int x, int y) const {
+    if (national_only()) {
+        if (x<nation_x || x>=nation_x+nation_width || y<nation_y) return -1;
+        const int row=(y-nation_y)/nation_height;
+        return row<int(context_.world->national_teams.size()) ? row : -1;
+    }
     for (int i = 0; i < 20; ++i) {
         int cx = 60 + (i % 5) * 40, cy = 15 + (i / 5) * 40;
         if(x>=cx&&x<cx+38&&y>=cy&&y<cy+38){
-            if(national_only())return size_t(i)<context_.world->national_teams.size()?i:-1;
             if(first_[group_]+i<=last_[group_])return first_[group_]+i;
         }
     }
@@ -309,10 +324,17 @@ bool ManagerScreen::click(int x, int y, bool right) {
     }
     if (view_ == ManagerView::club_picker) {
         if (right) { view_ = ManagerView::selection; hover_ = -1; return true; }
+        if (national_only()) {
+            const int id=hovered_club(x,y);
+            if (id>=0) select_club(id);
+            view_=ManagerView::selection;
+            hover_=-1;
+            return true;
+        }
         for (int i = 0; i < 7; ++i) {
             int bx = i < 4 ? 64 : 161, by = 175 + (i < 4 ? i : i - 4) * 11;
             if (x >= bx && x <= bx + 94 && y >= by && y <= by + 10) {
-                if(national_only()||last_[i]<first_[i])return false;
+                if(last_[i]<first_[i])return false;
                 if(i<5&&i>=visible_league_count())return false;
                 bool changed = group_ != i; group_ = i; hover_ = hovered_club(x, y); return changed;
             }
@@ -333,13 +355,13 @@ bool ManagerScreen::click(int x, int y, bool right) {
         return true;
     }
     if (right) { view_ = ManagerView::confirmation; return true; }
-    if(context_.world && x>185 && x<225 && y>76 && y<116) {
+    if(context_.world && !national_only() && x>185 && x<225 && y>76 && y<116) {
         const auto country=choice_.country==bmh::world12::Country::germany?bmh::world12::Country::england:bmh::world12::Country::germany;
-        if(national_only()) {if(std::none_of(context_.world->national_teams.begin(),context_.world->national_teams.end(),[&](const auto& team){return team.country==country;}))return false;}
-        else if(!context_.world->scope.domestic_enabled(country))return false;
+        if(!context_.world->scope.domestic_enabled(country))return false;
         select_country(country);return true;
     }
-    bool open_clubs = x > (context_.world?234:185) && x < (context_.world?274:225) && y > 76 && y < 116;
+    bool open_clubs = national_only() && x>=201 && y>=45 && y<55;
+    open_clubs |= x > (context_.world?234:185) && x < (context_.world?274:225) && y > 76 && y < 116;
     for (int i = 0; i < 12; ++i) {
         int px = (i < 6 ? 26 : 27) + (i % 6) * 45, py = i < 6 ? 151 : 197;
         if (x >= px && x < px + 38 && y >= py && y < py + 38) {
@@ -455,11 +477,28 @@ Image ManagerScreen::render() const {
         if (portrait_locked(i)) copy(out, faces_, 228, 13, x + 5, y + 4, 28, 30, true);
     }
     portrait(out, 103, 77, choice_.portrait);
-    if(context_.world)country_flag(out,186,77);
+    if (national_only()) {
+        // The labels belong to the background artwork. Reuse an unlettered
+        // portion of its title strip and cover the two club-only controls.
+        for (int x=201;x<320;++x)
+            copy(out,background_,219+(x%12),45,x,45,1,10);
+        // Mask the empty crest frame baked into the original wallpaper.
+        rect(out,185,76,43,42,out.at(319,95));
+        const std::string title = "NATIONALMANNSCHAFT";
+        small_.draw(out,260-small_.text_width(title)/2,47,title,0x40);
+        rect(out,0,119,320,31,0x43);
+        rect(out,0,120,320,1,0x46);
+        rect(out,0,146,320,1,0x40);
+        const auto hint=utf8_to_original("Klicke auf die Flagge, um die Mannschaft zu wählen.");
+        small_text(out,160-small_.text_width(hint)/2,136,hint);
+    } else if (context_.world) {
+        country_flag(out,186,77);
+    }
     badge(out, context_.world?235:186, 77, context_.world?choice_.selection_club:choice_.master_club);
-    const std::array<std::string, 4> values = {choice_.name, national_only()?"Nationalmannschaft":leagues_[choice_.start_league],
+    const std::array<std::string, 4> values = {choice_.name, national_only()?"":leagues_[choice_.start_league],
         selection_name(choice_.selection_club), national_only()?"-":context_.world&&context_.world->joining?"Bestehend":texts_[(::bmh::layout::Manager_Render_TextPointer - ::bmh::layout::TextPointerTable) / 4 + choice_.strength]};
     for (int i = 0; i < 4; ++i) {
+        if (national_only() && (i==1 || i==3)) continue;
         copy(out, background_, field_x_[i], field_y_[i], field_x_[i], field_y_[i], field_width_[i], 11);
         auto label = values[i];
         if (i==2 && small_.text_width(label)>field_x_[i]+field_width_[i]-15-text_x_[i]) {
@@ -496,11 +535,29 @@ Image ManagerScreen::render() const {
     if (dropdown_ >= 0) draw_dropdown(out);
     if (view_ == ManagerView::name_edit)
         rect(out, text_x_[0] + small_.text_width(choice_.name) + 2, baseline_[0] - 4, 3, 5, 0x5f);
-    if (view_ == ManagerView::club_picker) {
+    if (view_ == ManagerView::club_picker && national_only()) {
+        const int rows = int(context_.world->national_teams.size());
+        const int x = nation_x, w = nation_width;
+        const int bottom = nation_y + rows*nation_height;
+        rect(out,x-2,nation_y-2,w+4,bottom-nation_y+4,0x40);
+        rect(out,x-2,nation_y-2,w+3,1,0x49);
+        rect(out,x-2,nation_y-2,1,bottom-nation_y+3,0x49);
+        for (int i=0; i<rows; ++i) {
+            const int y = nation_y+i*nation_height;
+            const bool selected = i == choice_.selection_club;
+            rect(out,x,y,w,nation_height-1,i==hover_ ? 0x49 : selected ? 0x46 : 0x42);
+            badge(out,x+3,y+3,i);
+            small_text(out,x+48,y+24,selection_name(i));
+            if (selected) {
+                for (int j=0;j<3;++j) rect(out,x+w-14+j,y+21+j,1,2,0x5f);
+                for (int j=1;j<=5;++j) rect(out,x+w-12+j,y+23-j,1,2,0x5f);
+            }
+        }
+    } else if (view_ == ManagerView::club_picker) {
         frame(out, 55, 10, 209, 224);
         for (int i = 0; i < 20; ++i) {
-            int x = 60 + (i % 5) * 40, y = 15 + (i / 5) * 40, id = national_only()?i:first_[group_] + i;
-            if (national_only()?size_t(id)>=context_.world->national_teams.size():id > last_[group_]) rect(out, x, y, 38, 38, 100);
+            int x = 60 + (i % 5) * 40, y = 15 + (i / 5) * 40, id = first_[group_] + i;
+            if (id > last_[group_]) rect(out, x, y, 38, 38, 100);
             else {
                 badge(out, x, y, context_.world?id:master_id(id));
                 if (selection_locked(id)) copy(out, faces_, 228, 13, x + 5, y + 4, 28, 30, true);

@@ -37,7 +37,7 @@ void ui_tests(const std::filesystem::path& data,const World& world,const std::fi
     const auto runtime=load_reference_le(asset_path(data,"BMH.exe"),DataProfile{});
     const int level_x=runtime.u16(layout::Manager_FormatError_RuntimeField3+2)+2;
     const int level_y=runtime.u8(layout::Manager_FormatError_RuntimeField6+1)+2;
-    for(int cycle=1;cycle<=8;++cycle){check(screen.click(level_x,level_y)&&screen.choice().start_league==cycle%4,"English initial league cycle exposed a fifth level");}
+    for(int cycle=1;cycle<=8;++cycle){check(screen.click(level_x,level_y)&&screen.click(level_x,154+13*(cycle%4))&&screen.choice().start_league==cycle%4,"English league dropdown selection failed");}
     const auto english=screen.render();check(screen.choice().country==Country::england&&screen.choice().world_club==world.membership[5].clubs[0]&&screen.choice().start_league==0,"England switch did not select first Premier League club");
     check(manager_json(screen.choice()).find(std::to_string(screen.choice().world_club.value))!=std::string::npos,"typed selection JSON lost wide club identity");
     check(screen.choice().name==initial.name&&screen.choice().portrait==initial.portrait&&screen.choice().strength==initial.strength,"country switch reset unrelated choices");

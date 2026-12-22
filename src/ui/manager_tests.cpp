@@ -24,10 +24,25 @@ int main(int argc, char** argv) {
             SelectionContext context;context.world=choices;context.revision=9;context.source="synthetic_national_choice";
             ManagerScreen national(data,0,{},context);check(national.choice().master_club==-1&&national.choice().world_club==bmh::world12::ClubId{900001}&&national.visible_league_count()==0,"national-only default impersonates a club league");
             const auto original=national.choice();check(!national.click(30,140)&&!national.click(220,140)&&national.choice()==original,"national-only league/strength fields are editable");
-            check(national.click(200,95)&&national.choice().country==bmh::world12::Country::england&&national.choice().world_club==bmh::world12::ClubId{900002},"national country switch lost its real nation identity");
+            check(!national.click(200,95) && national.choice()==original,"hidden flag changed team");
             check(national.click(250,95)&&national.view()==ManagerView::club_picker,"actual national picker did not open");
-            check(!national.click(180,180),"national picker exposed a fake domestic league group");
-            national.click(70,25);national.click(5,225,true);check(national.choice().country==bmh::world12::Country::germany&&national.choice().world_club==bmh::world12::ClubId{900001},"national tile selection did not survive return");
+            check(national.move(215,138) && national.render().width==320,"second nation hover");
+            check(national.click(215,138) && national.view()==ManagerView::selection &&
+                  national.choice().country==bmh::world12::Country::england &&
+                  national.choice().world_club==bmh::world12::ClubId{900002},"English team identity");
+            const auto england=national.choice();
+            check(national.click(250,66) && national.click(220,91,true) &&
+                  national.choice()==england && national.view()==ManagerView::selection,"cancel team change");
+            check(national.click(250,95) && national.click(30,165) && national.choice()==england,
+                  "outside click changed portrait");
+            check(national.click(250,95) && national.click(180,91) && national.choice()==original,
+                  "German team identity");
+            auto single=std::make_shared<ManagerWorldSelection>(*choices);
+            single->national_teams.resize(1);
+            auto only=context; only.world=single;
+            ManagerScreen one(data,0,{},only);
+            check(one.click(250,95) && one.render().height==240 && one.click(215,138) &&
+                  one.choice()==original,"single team picker exposed a second choice");
             check(national.render().pixels.size()==320*240,"national-only original selector does not render");
             bool rejected=false;try{ManagerScreen invalid(data,1,{},context);}catch(const bmh::FormatError&){rejected=true;}check(rejected,"national-only accepted a second human manager");
             auto fake=std::make_shared<ManagerWorldSelection>(*choices);fake->scope.germany=true;context.world=fake;rejected=false;try{ManagerScreen invalid(data,0,{},context);}catch(const bmh::FormatError&){rejected=true;}check(rejected,"national choices accepted a fabricated club scope");
