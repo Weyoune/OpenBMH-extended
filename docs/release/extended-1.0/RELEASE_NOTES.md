@@ -4,6 +4,31 @@ The first shared German/English career release retains the Classic interface
 and match calculations. It is a separate game line from
 [OpenBMH Classic](https://github.com/Weyoune/openbmh).
 
+## Beta 6 changes since Beta 5
+
+- **Stock market.** Negative valuations can no longer wrap into large positive
+  numbers. The synthetic regression now leaves a price of 51 at 51 instead
+  of jumping to 4254. The minimum of 30 and regular stock splits remain.
+  The next market tick also handles freshly wrapped valuations in older saves.
+  Prior trades and prices that have already jumped are not reversed.
+- **Currency.** Amounts use a euro glyph, contract terms have a separating
+  space and the six staff budget amounts no longer end in a period.
+- **Manager setup.** Select the starting league and club strength from
+  dropdowns. A pencil and magnifier mark the name and club fields.
+  Enter confirms a name. Escape, right-click or clicking outside restores it.
+- **Settings.** Named controls are grouped by topic. Substitutions are under
+  Spieltag. Live-Spiel and Live-Ticker identify the two coverage modes.
+  Delay controls use ten steps with millisecond hints. Counts keep their
+  own limits. Unavailable plus and minus controls disappear at the bounds.
+  Existing delay values remain intact until edited.
+- **Help.** The German help index and settings guide work without an external
+  file. An existing LIESMICH.TXT is available as an appendix.
+- **Startup.** Bundled Classic runtimes no longer trigger a duplicate DOS
+  executable size check. The window title displays the build's beta number.
+
+No new data package or save format is required for these changes. The
+Extended career still needs compatible Extended game data.
+
 ## Included
 
 - Start a career with one to four managers, including German and English clubs

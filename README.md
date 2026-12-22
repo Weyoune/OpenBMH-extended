@@ -1,6 +1,6 @@
 # OpenBMH-Extended
 
-**1.0 Beta.** The Classic interface and match calculations with a shared
+**1.0 Beta 6.** The Classic interface and match calculations with a shared
 German/English world for one to four managers. See the
 [release notes](docs/release/extended-1.0/RELEASE_NOTES.md) for installation,
 verification and the explicit Beta limitations.
