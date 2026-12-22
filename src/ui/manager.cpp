@@ -147,7 +147,6 @@ ManagerScreen::ManagerScreen(const std::filesystem::path& data, int slot, const 
             bool found=false;for(const auto& group:groups)for(const auto& club:group.clubs)found|=club.id==confirmed.world_club;
             if(!found)throw FormatError("manager: preceding club is absent from its country selection");
         }
-        flags_=load_vga(asset_path(data_/"KB","24.VGA"));
         select_country(national_only()?context_.world->national_teams.front().country:context_.world->scope.germany?bmh::world12::Country::germany:bmh::world12::Country::england);
     }
 }
@@ -203,21 +202,33 @@ void ManagerScreen::select_country(bmh::world12::Country country) {
     }
     int first=0;while(first<=lasts[0]&&std::any_of(confirmed_.begin(),confirmed_.end(),[&](const auto& c){return c.world_club==clubs[size_t(first)].id;}))++first;
     if(first>lasts[0])throw FormatError("manager: first league has no available club");
+    // Resolve the full-size national crest before committing a country switch.
+    Image flag(38,38);
+    const auto& teams=context_.world->national_teams;
+    const auto team=std::find_if(teams.begin(),teams.end(),[&](const auto& t){return t.country==country;});
+    if (team!=teams.end()) {
+        const auto& path=team->crest_path;
+        if (team->crest_cell>=8 || path.empty() || path.find("..")!=std::string::npos ||
+            path.find(':')!=std::string::npos || path.front()=='/' || path.front()=='\\')
+            throw FormatError("manager: invalid country crest");
+        const auto sheet=load_vga(asset_path(data_,path));
+        if (sheet.width!=304 || sheet.height!=38) throw FormatError("manager: invalid country crest atlas");
+        copy(flag,sheet,team->crest_cell*38,0,0,0,38,38);
+    } else {
+        // Older standalone selection contexts have no national crest records.
+        const auto atlas=load_vga(asset_path(data_/"KB","24.VGA"));
+        const int sx=int(country)*9;
+        if (atlas.width<sx+9 || atlas.height<6) throw FormatError("manager: incomplete flag sheet");
+        for (int y=0;y<38;++y) for (int x=0;x<38;++x)
+            flag.at(x,y)=atlas.pixels[size_t(y*6/38)*atlas.width+sx+x*9/38];
+    }
+    flags_=std::move(flag);
     world_clubs_=std::move(clubs);first_=std::move(firsts);last_=std::move(lasts);leagues_=std::move(labels);
     choice_.country=country;choice_.start_league=0;group_=0;hover_=-1;select_club(first);
 }
 void ManagerScreen::country_flag(Image& out,int x,int y)const {
-    // Match the inset and shadow of a crest without requiring national-team
-    // assets when international competitions are disabled.
     border(out,x,y);
-    rect(out,x,y,38,38,0x44);
-    const int index=int(choice_.country);
-    const int sx=index%12*9,sy=index/12*6;
-    if(flags_.width<sx+9||flags_.height<sy+6)throw FormatError("manager: country flag atlas is incomplete");
-    rect(out,x+2,y+8,36,24,0x40);
-    rect(out,x+1,y+7,36,24,0x5f);
-    for(int row=0;row<22;++row)for(int col=0;col<34;++col)
-        out.at(x+2+col,y+8+row)=flags_.pixels[size_t(sy+(row*6+3)/22)*size_t(flags_.width)+size_t(sx+(col*9+4)/34)];
+    copy(out,flags_,0,0,x,y,38,38);
 }
 
 int ManagerScreen::visible_league_count() const {if(national_only())return 0;return context_.world?(choice_.country==bmh::world12::Country::england?4:5):player_league_count(exe_);}
@@ -494,6 +505,9 @@ Image ManagerScreen::render() const {
     } else if (context_.world) {
         country_flag(out,186,77);
     }
+    // The wallpaper already shadows the portrait and the original badge slot.
+    // The extra Extended slot needs the same 40x40 shadow behind its frame.
+    if (context_.world) rect(out,237,78,40,40,0x40);
     badge(out, context_.world?235:186, 77, context_.world?choice_.selection_club:choice_.master_club);
     const std::array<std::string, 4> values = {choice_.name, national_only()?"":leagues_[choice_.start_league],
         selection_name(choice_.selection_club), national_only()?"-":context_.world&&context_.world->joining?"Bestehend":texts_[(::bmh::layout::Manager_Render_TextPointer - ::bmh::layout::TextPointerTable) / 4 + choice_.strength]};

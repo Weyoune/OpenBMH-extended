@@ -1,6 +1,6 @@
 # Country switch in the Classic manager selection
 
-The typed 1.2 selection reuses `ManagerScreen` and its Original fonts, background, portraits, confirmation and five-by-four club-picker grid. The requested country control sits at native (186,77); the club crest moves to (235,77). The country switch draws the KB/24 flag on a teal tile with an inset border and shadow: Germany and England's St George cross.
+The typed 1.2 selection reuses `ManagerScreen` and its Original fonts, background, portraits, confirmation and five-by-four club-picker grid. The requested country control sits at native (186,77); the club crest moves to (235,77). The country switch uses the complete 38 by 38 national crest from the master data, even when international play is disabled. The right-hand badge has the same drop shadow as the manager portrait.
 
 A left click on the country flag switches Germany/England, selects the first available club in that country's first league, resets the start-league selector to that league and closes any old picker state. Name, portrait and strength remain unchanged. Clicking the crest or existing club field opens the Original picker; right click closes it. England exposes twenty first-division cells and its 20/20/20/20/10 ladder. Current membership order and actual crest paths/cells come from the typed world, without the legacy 9-bit crest truncation or signed master-ID assumption.
 

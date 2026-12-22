@@ -2391,6 +2391,20 @@ int main(int argc,char** argv)try {
             for(auto p:frame.pixels){const auto c=palette.argb[p];f.put(char(c>>16));f.put(char(c>>8));f.put(char(c));}
         };
         const auto initial=flow.state_json();
+        const auto check_flag=[&](Country country){
+            const auto frame=flow.render();
+            for(const auto& [id,team]:resources.master.clubs) {
+                if(team.kind!=ClubKind::national_team || team.country!=country) continue;
+                const auto& crest=resources.master.crests.at(team.crest);
+                const auto sheet=load_vga(ui::asset_path(data,crest.path));
+                for(int y=0;y<38;++y) for(int x=0;x<38;++x)
+                    check(frame.pixels[(77+y)*320+186+x]==sheet.pixels[y*sheet.width+38*crest.cell+x],
+                          "country switch must use the full national crest");
+                return;
+            }
+            throw std::runtime_error("national crest missing from test data");
+        };
+        check_flag(Country::germany);
         capture("fields.ppm");
         check(flow.click(313,66).changed && flow.screen_name()=="club_picker","magnifier");
         flow.click(10,10,true);
@@ -2413,6 +2427,8 @@ int main(int argc,char** argv)try {
             check(flow.state_json().find("\"strength\":"+std::to_string(i))!=std::string::npos,"strength choice");
         }
         flow.click(200,95);
+        check_flag(Country::england);
+        capture("england-flag.ppm");
         flow.click(30,140);
         capture("england.ppm");
         flow.click(30,193);

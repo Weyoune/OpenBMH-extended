@@ -43,7 +43,14 @@ int main(int argc, char** argv) {
             ManagerScreen one(data,0,{},only);
             check(one.click(250,95) && one.render().height==240 && one.click(215,138) &&
                   one.choice()==original,"single team picker exposed a second choice");
-            check(national.render().pixels.size()==320*240,"national-only original selector does not render");
+            const auto frame=national.render();
+            check(frame.pixels.size()==320*240,"national-only original selector does not render");
+            for (int dy=1;dy<=40;++dy) for (int dx=2;dx<=41;++dx) {
+                if (dx<39 && dy<39) continue;
+                const auto offset=(77+dy)*320+dx;
+                check(frame.pixels[offset+235]==frame.pixels[offset+103],
+                      "national flag shadow differs from manager portrait");
+            }
             bool rejected=false;try{ManagerScreen invalid(data,1,{},context);}catch(const bmh::FormatError&){rejected=true;}check(rejected,"national-only accepted a second human manager");
             auto fake=std::make_shared<ManagerWorldSelection>(*choices);fake->scope.germany=true;context.world=fake;rejected=false;try{ManagerScreen invalid(data,0,{},context);}catch(const bmh::FormatError&){rejected=true;}check(rejected,"national choices accepted a fabricated club scope");
         }

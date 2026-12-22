@@ -26,7 +26,7 @@ ui::SelectionContext Session::begin_manager_join(const ui::DeskRequest& request,
 }
 ui::SelectionContext Session::manager_join_context()const {
     if(!join_||preparation_menu_!=29||state_!=join_->source)throw FormatError("world12: manager entry lost its accepted source");
-    return ui::world12_manager_selection_context(join_->candidate.world,join_->context_revision,true);
+    return ui::world12_manager_selection_context(join_->candidate.world,join_->context_revision,true,&resources_.master);
 }
 void Session::choose_join_options(const ui::SetupOptions& options) {
     (void)manager_join_context();if(join_->options_chosen)throw FormatError("world12: manager options already accepted");const auto& current=options_;
