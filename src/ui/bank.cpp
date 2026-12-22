@@ -3,6 +3,7 @@
 // number texts and credit lender candidates) from the game, and BankScreen draws the finance, share, fund
 // and credit views and converts input into BankRequest values. State changes happen only after the session
 // accepts a request.
+#include "formats/display_currency.hpp"
 #include "formats/executable_layout.hpp"
 #include "formats/badge_policy.hpp"
 #include "ui/bank.hpp"
@@ -426,7 +427,7 @@ void BankScreen::body_baseline_raw(Image& out, int x, int baseline, std::string_
     while (slot < 32 && exe_.u8(::bmh::layout::Advertising_Text_RuntimeField2 + slot) != color) ++slot;
     if (slot == 32) { font_.draw(out, x, top, owned, color); return; }
     int pen_x = x;
-    for (unsigned char ch : owned) {
+    for (unsigned char ch : display_currency(owned)) {
         const auto& glyph = font_.glyph(ch);
         for (int row = 0; row < font_.height; ++row) {
             const uint8_t ink = exe_.u8(::bmh::layout::Advertising_Text_RuntimeField + slot * 6 + size_t(row));

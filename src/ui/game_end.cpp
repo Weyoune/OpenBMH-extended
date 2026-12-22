@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "formats/font.hpp"
+#include "formats/display_currency.hpp"
 #include "formats/le.hpp"
 #include "ui/manager.hpp"
 #include "ui/setup.hpp"
@@ -186,7 +187,8 @@ uint32_t source_button_text(uint32_t table,uint8_t selector) {
 }
 std::vector<std::string> wrap_source_text(const Font& font,const LeImage& exe,
     std::string_view text,int max_width,bool justify) {
-    return SourceHyphenator(font,exe).wrap(text,max_width,justify);
+    // Normalize before justification adds spaces or splits off the suffix.
+    return SourceHyphenator(font,exe).wrap(display_currency(text),max_width,justify);
 }
 std::vector<std::string> wrap_source_text(const std::filesystem::path& data,std::string_view text,int max_width) {
     const auto font=load_font(asset_path(data/"F","BMH3.FNT"));

@@ -2,6 +2,7 @@
 // Implements the alternate score screen declared in game_end_alternate.hpp: loading assets, the calculator
 // buttons and presets, text and mouse input, the point-by-point drawing phase and rendering of each phase.
 // It reports state through phase(), value() and accepted_value(); the caller decides what to do with them.
+#include "formats/display_currency.hpp"
 #include "formats/executable_layout.hpp"
 #include "ui/game_end_alternate.hpp"
 #include "ui/calculator_widgets.hpp"
@@ -144,7 +145,7 @@ void GameEndAlternateScoreScreen::draw_text(Image& out, int x, int baseline,
     else slot=32;
     if (slot==32) { assets_.font.draw(out,x,top,bytes,color); return; }
     int pen_x=x;
-    for (unsigned char ch:bytes) {
+    for (unsigned char ch : display_currency(bytes)) {
         const auto& glyph=assets_.font.glyph(ch);
         for (int row=0; row<assets_.font.height; ++row) {
             const uint8_t ink=assets_.exe.u8(::bmh::layout::Advertising_Text_RuntimeField+slot*6+size_t(row));

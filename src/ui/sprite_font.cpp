@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Implementation of SpriteFont (sprite_font.hpp): glyph interval lookup, width measurement and seven-pixel row blitting from the atlas.
+#include "formats/display_currency.hpp"
 #include "formats/badge_policy.hpp"
 #include "formats/executable_layout.hpp"
 #include "ui/sprite_font.hpp"
@@ -10,7 +11,7 @@
 namespace bmh::ui {
 namespace {
 std::string original_bytes(std::string_view utf8) {
-    try { return utf8_to_original(utf8); }
+    try { return display_currency(utf8_to_original(utf8)); }
     catch (const FormatError&) {
         std::string safe;
         for (unsigned char c : utf8) safe += c < 128 ? char(c) : '?';
@@ -36,6 +37,7 @@ int SpriteFont::centered_title_x(int measured_width) {
 int SpriteFont::text_width(std::string_view utf8) const {
     int width = 0;
     for (unsigned char c : original_bytes(utf8)) {
+        if (c == euro_glyph) { width += 6; continue; }
         if (c <= 0x1f || c >= 0x80) continue;
         const int glyph = exe_.u8(::bmh::layout::ClubInfo_Raw_RuntimeField3 + c);
         width += glyph ? exe_.u16(::bmh::layout::ClubInfo_Raw_RuntimeField2 + glyph * 2) - exe_.u16(::bmh::layout::ClubInfo_Raw_RuntimeField + glyph * 2) : 2;
@@ -47,6 +49,15 @@ int SpriteFont::draw(Image& target, int x, int baseline, std::string_view utf8, 
     if (mode < 4 || mode > 6) throw FormatError("sprite font: unsupported mode");
     const int glyph_y = (mode - 4) * 7;
     for (unsigned char c : original_bytes(utf8)) {
+        if (c == euro_glyph) {
+            for (int row = 0; row < 7; ++row) for (int col = 0; col < 5; ++col) {
+                const int px = x + col, py = baseline - 6 + row;
+                if ((euro_rows[row] & (16 >> col)) && px >= 0 && py >= 0 &&
+                    px < target.width && py < target.height) target.at(px, py) = 0x5f;
+            }
+            x += 6;
+            continue;
+        }
         if (c <= 0x1f || c >= 0x80) continue;
         const int glyph = exe_.u8(::bmh::layout::ClubInfo_Raw_RuntimeField3 + c);
         if (!glyph) {

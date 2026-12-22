@@ -223,6 +223,23 @@ int main(int argc, char** argv) try {
     SettingsScreen screen(data, state);
     g.memory.set8(::bmh::layout::LeaguePresentationOptions, 1);
     state.cells.fill(1);
+    for (auto file : {"BMH2.FNT","BMH3.FNT"}) {
+        const auto f=load_font(asset_path(data / "F",file));
+        const auto euro=std::string(1,char(0x80));
+        check(f.text_width("1.234 EU.")==f.text_width("1.234 "+euro+".") &&
+              f.glyph(0x80).bit_width==5,"both fonts measure the Euro glyph");
+        check(f.text_width("1.234  EU.")==f.text_width("1.234  "+euro+"."),
+              "justified spaces preserve the currency glyph");
+        check(f.text_width("45.700 EU(24)")==f.text_width("45.700 "+euro+" (24)") &&
+              f.text_width("45.700 EU (24)")==f.text_width("45.700 "+euro+" (24)") &&
+              f.text_width("5 EURO")==f.text_width("5 E")+f.text_width("URO"),
+              "exactly one space before the contract term, ordinary words stay intact");
+        Image a(160,20), b(160,20);
+        f.draw(a,0,0,"-1.234 EU.",0x5f);
+        f.draw(b,0,0,"-1.234 "+euro+".",0x5f);
+        check(a.pixels==b.pixels && f.text_width("EUROPA")==f.text_width("EU")+f.text_width("ROPA"),
+              "currency suffix renders without replacing words");
+    }
     const auto image = screen.render();
     check(screen.state().cells[0] == 0 && screen.state().cells[3] == 0x80 &&
           screen.state().cells[8] == 198, "raw Original settings and ownership preserved");

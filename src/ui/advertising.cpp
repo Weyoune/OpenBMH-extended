@@ -3,6 +3,7 @@
 // (contracts, offers, spending, texts), rendering, and turning clicks into AdvertisingRequest values.
 // Also holds the monthly finance preview formulas that finance_totals.cpp reuses through
 // original_finance_preview(). Game changes happen only when the session accepts a request.
+#include "formats/display_currency.hpp"
 #include "formats/executable_layout.hpp"
 #include "formats/badge_policy.hpp"
 #include "game/environment.hpp"
@@ -568,7 +569,7 @@ void AdvertisingScreen::text(Image& image, int x, int baseline, std::string_view
     unsigned slot = 0;
     while (slot < 32 && exe_.u8(::bmh::layout::Advertising_Text_RuntimeField2 + slot) != color) ++slot;
     int pen_x = x;
-    for (unsigned char ch : bytes) {
+    for (unsigned char ch : display_currency(bytes)) {
         const auto& glyph = font_.glyph(ch);
         for (int row = 0; row < font_.height; ++row) {
             const uint8_t ink = exe_.u8(::bmh::layout::Advertising_Text_RuntimeField + slot * 6 + row);

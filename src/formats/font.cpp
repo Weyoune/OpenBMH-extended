@@ -5,6 +5,7 @@
 // glyphs (out-of-range characters use the last glyph) and draw them into an indexed Image.
 // No state beyond the Font object.
 #include "formats/font.hpp"
+#include "formats/display_currency.hpp"
 
 namespace bmh {
 
@@ -30,6 +31,21 @@ Font load_font(const std::filesystem::path& path) {
         int16_t adv = f.flags == 2 ? int16_t(f.nominal_width) : int16_t(le16(d, spc + i * 2));
         f.glyphs.push_back({le16(d, loc + i * 4), le16(d, loc + i * 4 + 2), adv});
     }
+    if (f.hi_char == 127 && (f.height == 6 || f.height == 8) && f.modulo <= 8190) {
+        // Append one byte per scanline for both gradient and solid text.
+        // Leave the final missing-character entry in place.
+        std::vector<uint8_t> expanded;
+        for (int y = 0; y < f.height; ++y) {
+            auto line = f.bitmap.begin() + y * f.modulo;
+            expanded.insert(expanded.end(), line, line + f.modulo);
+            const int row = f.height == 8 ? y - 1 : (y == 5 ? 6 : y);
+            expanded.push_back(row < 0 ? 0 : uint8_t(euro_rows[row] << 3));
+        }
+        f.glyphs.insert(f.glyphs.end()-1, Font::Glyph{uint16_t(f.modulo*8), 5, 6});
+        f.hi_char = euro_glyph;
+        ++f.modulo;
+        f.bitmap.swap(expanded);
+    }
     return f;
 }
 
@@ -40,11 +56,21 @@ const Font::Glyph& Font::glyph(uint8_t c) const {
 
 int Font::text_width(std::string_view text) const {
     int w = 0;
+    std::string converted;
+    if (text.find(" EU") != std::string_view::npos) {
+        converted = display_currency(text);
+        text = converted;
+    }
     for (char c : text) w += glyph(uint8_t(c)).advance;
     return w;
 }
 
 int Font::draw(Image& target, int x, int y, std::string_view text, uint8_t color) const {
+    std::string converted;
+    if (text.find(" EU") != std::string_view::npos) {
+        converted = display_currency(text);
+        text = converted;
+    }
     for (char c : text) {
         const Glyph& g = glyph(uint8_t(c));
         for (int row = 0; row < height; row++) {
