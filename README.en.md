@@ -4,11 +4,51 @@
 
 **[New features](docs/NEW_FEATURES.md)** · [Downloads](https://github.com/Weyoune/OpenBMH-extended/releases) · [Installation](INSTALLATION.en.md) · [Changelog](CHANGELOG.en.md) · [Developer documentation](docs/INDEX.md)
 
+## The new settings screen
+
+The numbered switches now have names. Pick a topic on the left and adjust its options on the right. **Weitere Einstellungen** shows or hides less frequently used topics.
+
+![Settings – General](docs/settings-general.svg)
+
+_These previews use the game’s layout and sample values. The labels are in German as in the game. The typeface and icons are substitutes._
+
+How fast should the match clock run? Select “Wartezeit je Spielminute” to see the delay at the bottom. Level 1 pauses for about 20 milliseconds at a time. Timing controls have ten levels. At either limit the corresponding plus or minus button disappears. **Hilfe** opens the built-in German guide.
+
+| Matchday | Season |
+| --- | --- |
+| ![Settings – Matchday](docs/settings-match.svg) | ![Settings – Season](docs/settings-season.svg) |
+| Set substitutions to three and you can change three outfield players. The goalkeeper is counted separately. | Hide the German Cup draw to skip the presentation. The cup competition still takes place. |
+
 ## What has changed since Bundesliga Manager Hattrick (1994)?
 
-Win promotion in Germany and take a job in England next season. Up to four managers can run clubs in both countries in a single career. The Almanach records titles, tables and top scorers. Named settings, built-in help and clearer start controls make it easier to get going.
+### Game setup
 
-[![Example of a cross-border career](docs/karriere.en.svg)](docs/NEW_FEATURES.md)
+Choose your country, club, squad strength and starting division on the opening screen. Arrows mark selection fields and the magnifying glass opens the club list. Hints explain difficulty and game mode. Grey plus and minus buttons show when you have reached a limit.
+
+### A career in Germany and England
+
+Win promotion in Germany and take a job in England next season. Up to four managers can run clubs in both countries in a single save and meet in European competition. Job offers arrive at the start of the season. The Almanach keeps past league tables, top scorers and titles.
+
+![Moving from Germany to England](docs/karriere.en.svg)
+
+### Finances and contracts
+
+Amounts now use the euro symbol. In **25.000 € (12)**, the space separates the amount from the twelve months left on the contract. The staff screen also drops the stray period after the euro sign.
+
+### Stock price bug fixed
+
+At low prices, the game could read a negative valuation as a large positive number. In the test case, a share suddenly cost over 80 times as much at the next price update.
+
+| Same test case | Starting price | After the update |
+| --- | ---: | ---: |
+| Before the fix | 51 | 4,254 |
+| With the fix | 51 | 51 |
+
+The price floor of 30 and regular stock splits remain in place. Completed trades stand.
+
+**[See all new features with examples →](docs/NEW_FEATURES.md)**
+
+This overview covers `main`. Some setup improvements were added after the Beta 6 download.
 
 **1.0 Beta 6.** The Classic interface and match calculations with a shared
 German/English world for one to four managers. See the

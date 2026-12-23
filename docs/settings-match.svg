@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 320 240" font-family="Arial, sans-serif" font-weight="bold" font-size="7.5" fill="#fff">
+<rect width="320" height="240" fill="#001b21"/>
+<text x="6" y="12" fill="#ffda76" font-size="9">EINSTELLUNGEN</text><text x="314" y="12" text-anchor="end">OpenBMH · Extended</text>
+<rect x="0" y="18" width="320" height="208" fill="#001b21"/>
+<rect x="2" y="20" width="316" height="19" fill="#105879"/>
+<text x="8" y="32">-  Weitere Einstellungen</text>
+<text x="198" y="32">Spieltag</text>
+<rect x="2" y="44" width="77" height="13" fill="#03474d"/>
+<text x="6" y="53">Allgemein</text>
+<rect x="2" y="58" width="77" height="13" fill="#105879"/>
+<text x="6" y="67">Spieltag</text>
+<rect x="2" y="72" width="77" height="13" fill="#03474d"/>
+<text x="6" y="81">Saison</text>
+<rect x="2" y="86" width="77" height="13" fill="#03474d"/>
+<text x="6" y="95">Sportschau</text>
+<rect x="2" y="100" width="77" height="13" fill="#03474d"/>
+<text x="6" y="109">Tabellen</text>
+<rect x="2" y="114" width="77" height="13" fill="#03474d"/>
+<text x="6" y="123">Halbzeit</text>
+<rect x="2" y="128" width="77" height="13" fill="#03474d"/>
+<text x="6" y="137">Endstand</text>
+<rect x="2" y="142" width="77" height="13" fill="#03474d"/>
+<text x="6" y="151">TV-Ligen</text>
+<rect x="2" y="156" width="77" height="13" fill="#03474d"/>
+<text x="6" y="165">Pausen</text>
+<rect x="2" y="170" width="77" height="13" fill="#03474d"/>
+<text x="6" y="179">Auslosung</text>
+<rect x="82" y="44" width="236" height="12" fill="#105879"/>
+<text x="87" y="52">Spieler Ein/Auswechseln</text>
+<rect x="251" y="45" width="14" height="10" fill="#001b21"/>
+<text x="255" y="52">-</text>
+<rect x="301" y="45" width="14" height="10" fill="#001b21"/>
+<text x="305" y="52">+</text>
+<text x="281" y="52">3</text>
+<rect x="82" y="57" width="236" height="12" fill="#03474d"/>
+<text x="87" y="65">Nur an eigenen Spieltagen planen</text>
+<g transform="translate(282 58)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="70" width="236" height="12" fill="#105879"/>
+<text x="87" y="78">Anstoßbild mit Wettbewerben</text>
+<g transform="translate(282 71)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="83" width="236" height="12" fill="#03474d"/>
+<text x="87" y="91">Live-Spiel - Gelbe Karten</text>
+<g transform="translate(282 84)"><rect width="23" height="9" rx="4.5" fill="#0b9775" stroke="#94c7ce" stroke-width=".4"/><circle cx="18" cy="4.5" r="3.3"/></g>
+<rect x="82" y="96" width="236" height="12" fill="#105879"/>
+<text x="87" y="104">Live-Ticker - Gelbe Karten</text>
+<g transform="translate(282 97)"><rect width="23" height="9" rx="4.5" fill="#0b9775" stroke="#94c7ce" stroke-width=".4"/><circle cx="18" cy="4.5" r="3.3"/></g>
+<rect x="82" y="109" width="236" height="12" fill="#03474d"/>
+<text x="87" y="117">Live-Ticker - Rot und Verletzungen</text>
+<g transform="translate(282 110)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="122" width="236" height="12" fill="#105879"/>
+<text x="87" y="130">Live-Ticker - Vergebene Chancen</text>
+<g transform="translate(282 123)"><rect width="23" height="9" rx="4.5" fill="#0b9775" stroke="#94c7ce" stroke-width=".4"/><circle cx="18" cy="4.5" r="3.3"/></g>
+<rect x="82" y="135" width="236" height="12" fill="#03474d"/>
+<text x="87" y="143">Animation bei Standards</text>
+<rect x="301" y="136" width="14" height="10" fill="#001b21"/>
+<text x="305" y="143">+</text>
+<text x="276" y="143">AUS</text>
+<rect x="82" y="148" width="236" height="12" fill="#105879"/>
+<text x="87" y="156">Torwartanimation</text>
+<rect x="301" y="149" width="14" height="10" fill="#001b21"/>
+<text x="305" y="156">+</text>
+<text x="276" y="156">AUS</text>
+<rect x="82" y="161" width="236" height="12" fill="#03474d"/>
+<text x="87" y="169">Verzögerung der Live-Szenen</text>
+<rect x="301" y="162" width="14" height="10" fill="#001b21"/>
+<text x="305" y="169">+</text>
+<text x="277" y="169">MIN</text>
+<rect x="82" y="174" width="236" height="12" fill="#105879"/>
+<text x="87" y="182">Verzögerung der Torwartanimation</text>
+<rect x="301" y="175" width="14" height="10" fill="#001b21"/>
+<text x="305" y="182">+</text>
+<text x="277" y="182">MIN</text>
+<rect x="82" y="187" width="236" height="12" fill="#03474d"/>
+<text x="87" y="195">Verzögerung der Großanimation</text>
+<rect x="301" y="188" width="14" height="10" fill="#001b21"/>
+<text x="305" y="195">+</text>
+<text x="277" y="195">MIN</text>
+<rect x="82" y="200" width="236" height="12" fill="#105879"/>
+<text x="87" y="208">Ballfarbe in Live-Szenen</text>
+<rect x="301" y="201" width="14" height="10" fill="#001b21"/>
+<text x="305" y="208">+</text>
+<text x="275" y="208">S/W</text>
+<rect x="82" y="213" width="236" height="12" fill="#03474d"/>
+<text x="87" y="221">Zeitlimit pro Mitspieler (Min.)</text>
+<rect x="301" y="214" width="14" height="10" fill="#001b21"/>
+<text x="305" y="221">+</text>
+<text x="276" y="221">AUS</text>
+<rect x="0" y="227" width="320" height="13" fill="#105879"/>
+<text x="5" y="235">Wechsel ohne Torwart - 3 (MAX 4)</text>
+<rect x="2" y="188" width="77" height="10" fill="#205267"/><text x="6" y="196">Hilfe</text>
+<rect x="2" y="201" width="77" height="10" fill="#205267"/><text x="6" y="209">Laden</text>
+<rect x="2" y="214" width="77" height="10" fill="#205267"/><text x="6" y="222">Speichern</text>
+<rect x="82" y="44" width="2" height="12" fill="#ffda76"/></svg>

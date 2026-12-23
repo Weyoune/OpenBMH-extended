@@ -6,22 +6,51 @@
 
 **Extended 1.0 Beta 6** · [Änderungsverlauf](CHANGELOG.md) · [Entwicklerdokumentation](docs/INDEX.de.md)
 
+## Die neuen Einstellungen
+
+Die nummerierten Schalter haben Namen bekommen. Wähle links ein Thema und rechts die passende Option. **Weitere Einstellungen** blendet selten genutzte Themen ein und aus.
+
+![Einstellungen – Allgemein](docs/settings-general.svg)
+
+_Die Ansichten zeigen Beispielwerte aus dem Spiel. Die Anordnung stammt aus dem Spielcode. Schrift und Symbole sind nachgezeichnet._
+
+Wie schnell soll die Spieluhr laufen? Bei „Wartezeit je Spielminute“ zeigt die Leiste unten die Dauer einer Pause an. Stufe 1 entspricht etwa 20 Millisekunden. Zeitregler haben zehn Stufen. Sobald du eine Grenze erreichst, verschwindet die entsprechende Plus- oder Minustaste. **Hilfe** öffnet die eingebaute Anleitung.
+
+| Spieltag | Saison |
+| --- | --- |
+| ![Einstellungen – Spieltag](docs/settings-match.svg) | ![Einstellungen – Saison](docs/settings-season.svg) |
+| Drei Wechsel eingestellt? Die Zahl gilt für Feldspieler. Der Torwart zählt separat. | Wer die DFB-Pokalauslosung ausblendet, überspringt nur die Ziehung. Der Pokal wird weiter ausgespielt. |
+
 ## Was ist neu gegenüber Bundesliga Manager Hattrick von 1994?
 
-**Heute in Deutschland aufsteigen, nächste Saison in England trainieren.** In OpenBMH-Extended spielen bis zu vier Manager im selben Spielstand. Ihr könnt Vereine in beiden Ländern führen und euch im Europapokal begegnen.
+### Spielstart
 
-[![Beispiel für einen Vereinswechsel von Deutschland nach England](docs/karriere.svg)](docs/NEUE_FEATURES.md#karriere)
+Wähle Land, Verein, Kaderstärke und Startliga direkt auf dem Startbildschirm. Die Pfeile markieren Auswahlfelder, die Lupe öffnet die Vereinsliste. Hinweise erklären Schwierigkeit und Modus. Graue Plus- und Minustasten zeigen, wo die Auswahl endet.
 
-| Neue Features | Was du im Spiel damit machen kannst |
-| --- | --- |
-| [Almanach und Wechsel](docs/NEUE_FEATURES.md#karriere) | Frühere Tabellen, Torjäger und Titel nachschlagen oder zum Saisonbeginn ein Jobangebot annehmen. |
-| [Spielstart](docs/NEUE_FEATURES.md#spielstart) | Land, Verein, Kaderstärke und Liga direkt auswählen. Graue Tasten zeigen die Grenzen an. |
-| [Einstellungen](docs/NEUE_FEATURES.md#einstellungen) | Schalter nach Namen und Thema finden, Spieltempo einstellen und die eingebaute Hilfe aufrufen. |
-| [Finanzen](docs/NEUE_FEATURES.md#finanzen) | Eurobeträge und Vertragslaufzeiten leichter lesen. Ein alter Fehler bei den Aktienkursen ist behoben. |
+### Karriere in Deutschland und England
+
+Heute in Deutschland aufsteigen, nächste Saison in England trainieren. Bis zu vier Manager können im selben Spielstand Vereine in beiden Ländern führen und sich im Europapokal begegnen. Zum Saisonbeginn kannst du ein Jobangebot annehmen. Im Almanach findest du frühere Tabellen, Torjäger und Titel.
+
+![Vereinswechsel von Deutschland nach England](docs/karriere.svg)
+
+### Finanzen und Verträge
+
+Geldbeträge tragen das Eurozeichen. **25.000 € (12)** zeigt Betrag und zwölf Monate Restlaufzeit getrennt an. Auch im Betreuerumfeld entfällt der überflüssige Punkt hinter dem Eurozeichen.
+
+### Aktienkursfehler behoben
+
+Bei niedrigen Kursen konnte eine negative Bewertung als große positive Zahl in die Berechnung eingehen. So wurde eine Aktie im Test von einem Kurstermin zum nächsten plötzlich mehr als 80-mal so teuer.
+
+| Derselbe Testfall | Vorher | Nach der Kursberechnung |
+| --- | ---: | ---: |
+| Mit dem alten Fehler | 51 | 4.254 |
+| Mit der Korrektur | 51 | 51 |
+
+Der Mindestkurs von 30 und reguläre Aktiensplits bleiben erhalten. Bereits abgeschlossene Geschäfte bleiben gültig.
 
 **[Alle Neuerungen mit Beispielen ansehen →](docs/NEUE_FEATURES.md)**
 
-Die Übersicht zeigt den Stand auf `main`. Einige Verbesserungen am Startbildschirm sind neuer als Beta 6.
+Diese Übersicht beschreibt `main`. Einige Verbesserungen am Startbildschirm kamen nach dem Beta-6-Download hinzu.
 
 ## Classic oder Extended?
 

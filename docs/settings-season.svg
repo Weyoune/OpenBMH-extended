@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 320 240" font-family="Arial, sans-serif" font-weight="bold" font-size="7.5" fill="#fff">
+<rect width="320" height="240" fill="#001b21"/>
+<text x="6" y="12" fill="#ffda76" font-size="9">EINSTELLUNGEN</text><text x="314" y="12" text-anchor="end">OpenBMH · Extended</text>
+<rect x="0" y="18" width="320" height="208" fill="#001b21"/>
+<rect x="2" y="20" width="316" height="19" fill="#105879"/>
+<text x="8" y="32">-  Weitere Einstellungen</text>
+<text x="198" y="32">Saison</text>
+<rect x="2" y="44" width="77" height="13" fill="#03474d"/>
+<text x="6" y="53">Allgemein</text>
+<rect x="2" y="58" width="77" height="13" fill="#03474d"/>
+<text x="6" y="67">Spieltag</text>
+<rect x="2" y="72" width="77" height="13" fill="#105879"/>
+<text x="6" y="81">Saison</text>
+<rect x="2" y="86" width="77" height="13" fill="#03474d"/>
+<text x="6" y="95">Sportschau</text>
+<rect x="2" y="100" width="77" height="13" fill="#03474d"/>
+<text x="6" y="109">Tabellen</text>
+<rect x="2" y="114" width="77" height="13" fill="#03474d"/>
+<text x="6" y="123">Halbzeit</text>
+<rect x="2" y="128" width="77" height="13" fill="#03474d"/>
+<text x="6" y="137">Endstand</text>
+<rect x="2" y="142" width="77" height="13" fill="#03474d"/>
+<text x="6" y="151">TV-Ligen</text>
+<rect x="2" y="156" width="77" height="13" fill="#03474d"/>
+<text x="6" y="165">Pausen</text>
+<rect x="2" y="170" width="77" height="13" fill="#03474d"/>
+<text x="6" y="179">Auslosung</text>
+<rect x="82" y="44" width="236" height="12" fill="#105879"/>
+<text x="87" y="52">DFB-Pokalauslosung zeigen</text>
+<g transform="translate(282 45)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="57" width="236" height="12" fill="#03474d"/>
+<text x="87" y="65">Siegerbilder zeigen</text>
+<g transform="translate(282 58)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="70" width="236" height="12" fill="#105879"/>
+<text x="87" y="78">Deutsche Europapokalteilnehmer</text>
+<g transform="translate(282 71)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="83" width="236" height="12" fill="#03474d"/>
+<text x="87" y="91">Spielausfälle im Winter</text>
+<g transform="translate(282 84)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="96" width="236" height="12" fill="#105879"/>
+<text x="87" y="104">Ausfälle pro Liga und Spieltag</text>
+<rect x="301" y="97" width="14" height="10" fill="#001b21"/>
+<text x="305" y="104">+</text>
+<text x="273" y="104">KEINE</text>
+<rect x="82" y="109" width="236" height="12" fill="#03474d"/>
+<text x="87" y="117">Hallenturniere</text>
+<g transform="translate(282 110)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="122" width="236" height="12" fill="#105879"/>
+<text x="87" y="130">Europäische Ligen</text>
+<g transform="translate(282 123)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="135" width="236" height="12" fill="#03474d"/>
+<text x="87" y="143">Blinken bei Verhandlungen</text>
+<g transform="translate(282 136)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="148" width="236" height="12" fill="#105879"/>
+<text x="87" y="156">Alle Transfers in der Zeitung</text>
+<g transform="translate(282 149)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="161" width="236" height="12" fill="#03474d"/>
+<text x="87" y="169">Transfers von Tabellennachbarn</text>
+<g transform="translate(282 162)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="174" width="236" height="12" fill="#105879"/>
+<text x="87" y="182">Symbole und Fenster verschieben</text>
+<g transform="translate(282 175)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="82" y="187" width="236" height="12" fill="#03474d"/>
+<text x="87" y="195">Symbole am Raster ausrichten</text>
+<g transform="translate(282 188)"><rect width="23" height="9" rx="4.5" fill="#253742" stroke="#94c7ce" stroke-width=".4"/><circle cx="5" cy="4.5" r="3.3"/></g>
+<rect x="0" y="227" width="320" height="13" fill="#105879"/>
+<text x="5" y="235">Zeigt die Ziehung. Der Pokal findet in jedem Fall statt.</text>
+<rect x="2" y="188" width="77" height="10" fill="#205267"/><text x="6" y="196">Hilfe</text>
+<rect x="2" y="201" width="77" height="10" fill="#205267"/><text x="6" y="209">Laden</text>
+<rect x="2" y="214" width="77" height="10" fill="#205267"/><text x="6" y="222">Speichern</text>
+<rect x="82" y="44" width="2" height="12" fill="#ffda76"/></svg>

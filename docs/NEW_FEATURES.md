@@ -1,6 +1,6 @@
 # New features
 
-[Deutsch](NEUE_FEATURES.md) · **English** · [Home](../README.en.md) · [Career](#career) · [Setup](#setup) · [Settings](#settings) · [Finances](#finances) · [Technology](#technology)
+[Deutsch](NEUE_FEATURES.md) · **English** · [Home](../README.en.md) · [Career](#career) · [Setup](#setup) · [Settings](#settings) · [Finances](#finances) · [Stock price bug](#stock-price-bug) · [Technology](#technology)
 
 ## What has changed since Bundesliga Manager Hattrick (1994)?
 
@@ -57,6 +57,28 @@ Hover over each row on `main` to see how the selection affects play. At level 1 
 
 ## Settings
 
+_These previews use the game’s layout and sample values. The labels are in German as in the game. The typeface and icons are substitutes._
+
+### General
+
+How fast should the match clock run? Select “Wartezeit je Spielminute” to see the delay at the bottom. Level 1 pauses for about 20 milliseconds at a time.
+
+![Settings – General](settings-general.svg)
+
+### Matchday
+
+Set substitutions to three and you can change three outfield players. The goalkeeper is counted separately.
+
+![Settings – Matchday](settings-match.svg)
+
+### Season
+
+Hide the German Cup draw to skip the presentation. The cup competition still takes place.
+
+![Settings – Season](settings-season.svg)
+
+### More options
+
 Beta 6 replaces numbered controls with named settings grouped by topic. The menus are in German.
 
 - **Allgemein → Wartezeit je Spielminute** sets the delay. The hint shows approximate milliseconds.
@@ -71,7 +93,16 @@ Time controls have ten steps. Counts retain their individual limits. Unavailable
 
 Amounts use € instead of DM or EU. Contracts show a space before remaining months, for example **25.000 € (12)**. Staff amounts no longer end in a period.
 
-A negative valuation could wrap into a large positive stock price. The test case now stays at 51 instead of jumping to 4,254. The floor of 30 and regular stock splits remain. Earlier trades are not reversed.
+## Stock price bug
+
+At low prices, the game could read a negative valuation as a large positive number. In the test case, a share suddenly cost over 80 times as much at the next price update.
+
+| Same test case | Starting price | After the update |
+| --- | ---: | ---: |
+| Before the fix | 51 | 4,254 |
+| With the fix | 51 | 51 |
+
+The price floor of 30 and regular stock splits remain in place. Completed trades stand.
 
 ## Technology
 

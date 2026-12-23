@@ -1,6 +1,6 @@
 # Neue Features
 
-**Deutsch** · [English](NEW_FEATURES.md) · [Zur Startseite](../README.md) · [Karriere](#karriere) · [Spielstart](#spielstart) · [Einstellungen](#einstellungen) · [Finanzen](#finanzen) · [Technik](#technik)
+**Deutsch** · [English](NEW_FEATURES.md) · [Zur Startseite](../README.md) · [Karriere](#karriere) · [Spielstart](#spielstart) · [Einstellungen](#einstellungen) · [Finanzen](#finanzen) · [Aktienkursfehler](#aktienkursfehler) · [Technik](#technik)
 
 ## Was hat sich seit Bundesliga Manager Hattrick von 1994 getan?
 
@@ -70,6 +70,28 @@ Auf `main` zeigt die untere Leiste beim Überfahren der Zeile, was sich ändert.
 
 ## Einstellungen
 
+_Die Ansichten zeigen Beispielwerte aus dem Spiel. Die Anordnung stammt aus dem Spielcode. Schrift und Symbole sind nachgezeichnet._
+
+### Allgemein
+
+Wie schnell soll die Spieluhr laufen? Bei „Wartezeit je Spielminute“ zeigt die Leiste unten die Dauer einer Pause an. Stufe 1 entspricht etwa 20 Millisekunden.
+
+![Einstellungen – Allgemein](settings-general.svg)
+
+### Spieltag
+
+Drei Wechsel eingestellt? Die Zahl gilt für Feldspieler. Der Torwart zählt separat.
+
+![Einstellungen – Spieltag](settings-match.svg)
+
+### Saison
+
+Wer die DFB-Pokalauslosung ausblendet, überspringt nur die Ziehung. Der Pokal wird weiter ausgespielt.
+
+![Einstellungen – Saison](settings-season.svg)
+
+### Weitere Optionen
+
 Aus den nummerierten Schaltern ist in Beta 6 eine nach Themen geordnete Seite geworden.
 
 | Du möchtest … | Hier findest du die Funktion |
@@ -85,7 +107,17 @@ Zeitregler haben zehn Stufen. Mengen wie die Zahl der Auswechslungen behalten ih
 ## Finanzen
 
 - **Euro:** Geldbeträge erscheinen mit € statt der früheren DM- oder EU-Kennzeichnung. In Verträgen trennt ein Leerzeichen den Betrag von der Restlaufzeit, etwa **25.000 € (12)**. Im Betreuerumfeld entfällt der Punkt hinter dem Eurozeichen.
-- **Aktien:** Ein Rechenfehler konnte negative Bewertungen in hohe positive Kurse verwandeln. Im Test sprang ein Kurs von 51 auf 4.254. Mit der Korrektur bleibt er bei 51. Der Mindestkurs von 30 und reguläre Aktiensplits bleiben erhalten. Frühere Geschäfte werden nicht rückgängig gemacht.
+
+## Aktienkursfehler
+
+Bei niedrigen Kursen konnte eine negative Bewertung als große positive Zahl in die Berechnung eingehen. So wurde eine Aktie im Test von einem Kurstermin zum nächsten plötzlich mehr als 80-mal so teuer.
+
+| Derselbe Testfall | Vorher | Nach der Kursberechnung |
+| --- | ---: | ---: |
+| Mit dem alten Fehler | 51 | 4.254 |
+| Mit der Korrektur | 51 | 51 |
+
+Der Mindestkurs von 30 und reguläre Aktiensplits bleiben erhalten. Bereits abgeschlossene Geschäfte bleiben gültig.
 
 ## Technik
 
