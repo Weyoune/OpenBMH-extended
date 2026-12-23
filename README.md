@@ -1,6 +1,6 @@
 # OpenBMH-Extended
 
-**Deutsch** · [English](README.en.md)
+## ![](docs/flag-de.svg) Deutsch  ·  [![](docs/flag-gb.svg) English](README.en.md)
 
 **[Neue Features](docs/NEUE_FEATURES.md)**  ·  [Downloads](https://github.com/Weyoune/OpenBMH-extended/releases)  ·  [Installation](INSTALLATION.md)  ·  [Versionshinweise](docs/release/extended-1.0/RELEASE_NOTES.de.md)
 
