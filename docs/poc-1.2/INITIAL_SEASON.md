@@ -1,5 +1,7 @@
 # First-season competition preparation
 
+[Deutsch](INITIAL_SEASON.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `app::world12::prepare_initial_competitions` advances a fully confirmed club career through the initial competition draws. It is a staged boundary before season tickets, seasonal player/reset services, fixture-position shuffling, transfer-list creation and first-day advancement. It does not declare the desktop or complete career ready.
 
 ## Source order

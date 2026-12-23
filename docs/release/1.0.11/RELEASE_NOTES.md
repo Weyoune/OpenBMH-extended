@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.11
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This release lets the game run from the asset files alone, adds the transfer
 market search dialog, fixes the "Angebot" button of the poaching dialog and the
 selling of a listed player, and corrects the asking price shown in the market.

@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.8
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This patch makes the bank credit annuity identical on every platform. It
 requires the player's own game installation. Extended development remains
 separate in [OpenBMH-Extended](https://github.com/Weyoune/OpenBMH-extended).

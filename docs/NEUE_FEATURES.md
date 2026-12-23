@@ -1,6 +1,6 @@
 # Neue Features
 
-[Zur Startseite](../README.md) · [Karriere](#karriere) · [Spielstart](#spielstart) · [Einstellungen](#einstellungen) · [Finanzen](#finanzen) · [Technik](#technik)
+**Deutsch** · [English](NEW_FEATURES.md) · [Zur Startseite](../README.md) · [Karriere](#karriere) · [Spielstart](#spielstart) · [Einstellungen](#einstellungen) · [Finanzen](#finanzen) · [Technik](#technik)
 
 ## Was hat sich seit Bundesliga Manager Hattrick von 1994 getan?
 
@@ -58,6 +58,16 @@ Bei Spielständen aus der Zeit vor Beta 5 fehlen für frühere Jahre teilweise d
 - **Managername:** Enter übernimmt die Eingabe. Escape, Rechtsklick oder ein Klick außerhalb stellen den bisherigen Namen wieder her.
 - **Grenzwerte:** Auf `main` werden Minus und Plus bei Spieldauer, Schwierigkeit, Mitspielern und Modus grau, sobald die jeweilige Grenze erreicht ist. Dann reagieren sie auch beim Drücken nicht mehr. Beim reinen Nationalmannschaftsspiel ist nur ein Manager möglich.
 
+### Schwierigkeit und Modus
+
+Auf `main` zeigt die untere Leiste beim Überfahren der Zeile, was sich ändert. Bei einem Ball startet der Verein mit 50 Millionen Euro. Reguläre Buchungen lassen den Kontostand unverändert. Von Stufe 2 bis 10 sinkt das Grundkapital von 2,8 auf 1,2 Millionen Euro in Schritten von 200.000 Euro. Der Dauerkartenverkauf sinkt von 100 Prozent auf Stufe 1 um fünf Prozentpunkte je Stufe. Die ersten Einnahmen können den angezeigten Kontostand bereits verändert haben.
+
+| Modus | Was kannst du steuern? |
+| --- | --- |
+| I | Keine eigene Trainingsplanung, keine Trainingsverletzungen oder Freundschaftsspiele |
+| II | Training planen, Trainingsverletzungen möglich, keine Freundschaftsspiele |
+| III | Zusätzlich Freundschaftsspiele vereinbaren und im Verein Teamprämien festlegen |
+
 ## Einstellungen
 
 Aus den nummerierten Schaltern ist in Beta 6 eine nach Themen geordnete Seite geworden.
@@ -83,4 +93,4 @@ OpenBMH-Extended läuft nativ auf Windows, Linux und macOS. Für die Karriere br
 
 **Versionsstand:** Die Übersicht beschreibt den aktuellen Quellcode auf `main`. Die neue Kaderbeschriftung, die Hinweise für Kader und Landeswechsel, die überarbeiteten Vereinsmodus-Flaggen und die grauen Starttasten kamen nach dem Beta-6-Download hinzu.
 
-[Versionshinweise und bekannte Grenzen](release/extended-1.0/RELEASE_NOTES.md) · [Technische Unterschiede zum Original](DIFFERENCES.md) · [Verfügbare Downloads](https://github.com/Weyoune/OpenBMH-extended/releases)
+[Versionshinweise und bekannte Grenzen](release/extended-1.0/RELEASE_NOTES.de.md) · [Technische Unterschiede zum Original](DIFFERENCES.de.md) · [Verfügbare Downloads](https://github.com/Weyoune/OpenBMH-extended/releases)

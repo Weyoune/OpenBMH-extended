@@ -1,5 +1,7 @@
 # Audio containers: `S/2000` through `S/2003`
 
+[Deutsch](SOUND.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `src/audio/container.cpp` validates the sound containers and decodes bounded PCM samples. `src/audio/original.cpp` implements the supported music sequencer, OPL instrument path, sample channel and effect dispatch. Audio resources and instrument values come from the user's installation; none are distributed here.
 
 ## Container structure

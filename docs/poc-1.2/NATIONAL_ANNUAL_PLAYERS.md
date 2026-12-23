@@ -1,5 +1,7 @@
 # National-only annual player lineage
 
+[Deutsch](NATIONAL_ANNUAL_PLAYERS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `stage_national_annual_players` visits the actual retained origin slots in Source
 league/physical order, then the actual domestic and foreign free pools. A global
 player-ID guard prevents double ageing when retirement moves an existing player

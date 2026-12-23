@@ -1,5 +1,7 @@
 # Real post-round manager history
 
+[Deutsch](LEAGUE_HISTORY.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Every committed ordinary league round now publishes the real manager's annual
 league-position byte and the known38-entry strength/rank series before handing
 off its date. The day transaction first writes the complete canonical result

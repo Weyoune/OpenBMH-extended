@@ -44,6 +44,7 @@ def render(root):
                 if (relative, description) not in entries:
                     entries.append((relative, description))
     lines = ["# Intentional differences from the original", "",
+             "[Deutsch](DIFFERENCES.de.md) · **English** · [Documentation index](INDEX.md)", "",
              "Generated from source comment markers by `tools/public_release/collect_differences.py`.", "",
              "See [Compatibility decisions](COMPATIBILITY.md) for the overall policy. These entries",
              "describe deliberate changes; they are not a list of every known compatibility limit.", ""]

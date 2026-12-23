@@ -1,0 +1,15 @@
+# Ligakalender für menschliche Manager
+
+**Deutsch** · [English](HUMAN_LEAGUE_CLOCK.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+Ein geplanter Tag berechnet nun alle von Menschen involvierten Ligarunden zusammen auf einer Original `MatchEngine`-Minutenuhr. Die Partie enthält ein bis vier komplette Ligen in Ticketbestellung, mit höchstens 80 Kadervereinen und 1.920 Kaderspielern. Es verwendet die bestehende Projektion, Aufstellungsvorbereitung, Seitenaufzeichnungen, Spielphasen und Nachspielabrechnung. AI-only Ligen halten ihre separaten begrenzten Pässe.
+
+Der Tagesbesitzer validiert das komplette Ticket und die Nutzlasten, bevor er einen menschlichen Präsentator öffnet. Es führt zuerst die menschliche Charge aus, gefolgt von AI-only-Ligen in der Ticketbestellung und gibt Ligabelege in der ursprünglichen Ticketbestellung zurück. This is an intentional change from sequential league calculation: later AI settlements cannot appear in the staged state shown before human minute one. Mehrere menschliche Ligen verbrauchen folglich RNG in der ursprünglichen Mehrgruppenordnung und nicht als unabhängige Spiele. Die Ziehungszählungen gehören zum gemeinsamen Batch/Tag, nicht zu den einzelnen Ligaeinnahmen.
+
+Jeder Deskriptor behält die ursprüngliche länderspezifische Rechner-/Optionsklasse. Die kanonische Ligaidentität wird aus den projizierten tatsächlichen Vorrichtungen erhalten; die globale Liga IDs wird niemals in den Originalrechnerfeldern platziert. Gruppenvektoren und Deskriptorspeicher bleiben während synchroner Live-Callbacks stabil. Sowohl `before_matchday` als auch `before_owned` laufen einmal vor der ersten Minute; Letzterer sieht den tatsächlichen inszenierten Tageszustand, einschließlich vorheriger Gate-Empfänge. Zurückgehaltene kanonische Live-Präferenzen mit dem endgültigen Match-Status.
+
+Das Backend lehnt abgestandene/wiederholte Runden, unvollständige oder nicht im Besitz befindliche Ligagruppen, ungültige Bedingungen und gleichzeitige Besitzer/RNG-Mutation ab. Kalender und Ergebnisveröffentlichung bleiben die Atomtransaktion des äußeren Tagesbesitzers. Stornieren oder Werfen von einem Moderator veröffentlicht weder Match-Effekte noch verbrauchte RNG. Inländische Cup-, europäische und Indoor-Uhren behalten ihre eigenen bestehenden Besitzer; Diese Komponente etabliert keine gemeinsame Uhr über Wettbewerbsfamilien hinweg.
+
+Öffentliche synthetische Tests vergleichen zwei/vier menschliche Ligen gegen eine einzelne direkte Original-Multigruppen-Engine, einschließlich jeder Punktzahl / Endminute, voller Welt, Spieler / Finanzen / monatlich / Mailbox-Zustand und genaues Spiel / Watcom RNG. Sie decken auch 80-Club-Projektionslimits, gespeicherte Präferenzen, stabile Rückrufspeicherung, Pre-Minute-Besitz, Stornierung und Ablehnung des Wiedereintrittsstaats ab. Sowohl Liga- als auch kombinierte Tagesbesitzer verwenden den gleichen Stufenligarechner. Diese begrenzten Überprüfungen stellen kein gespieltes Vollkalender- oder Drei-Saison-Release-Gate her.

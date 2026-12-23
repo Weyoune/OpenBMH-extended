@@ -1,5 +1,7 @@
 # Original contract negotiations
 
+[Deutsch](CONTRACTS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed career opens the Original contract roster and negotiation panels for
 its current club manager. Salary demands, one-to-four-year offers, insurance,
 individual premiums and team premiums use the existing Core functions. Legacy

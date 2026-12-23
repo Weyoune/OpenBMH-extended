@@ -1,5 +1,7 @@
 # OpenBMH 1.0.3
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This Classic maintenance release fixes startup, dialog and match presentation,
 transfer handling and several long-career limits. It uses the player's own
 supported game installation. Extended development lives separately in

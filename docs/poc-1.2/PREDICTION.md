@@ -1,5 +1,7 @@
 # League predictions for typed human matches
 
+[Deutsch](PREDICTION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `calculate_table_prediction` is the shared numeric Core kernel of the existing Void5 calculation. The legacy entry point still owns its unchanged early returns, stale league-size word, once-only goal flags and notification text/order. Numeric forecast data is no longer tied to physical team slots.
 
 `world12::predict_league` supplies typed standings for any active league, including the ten-team English fifth division. It retains Source's two-point forecast tables, three-points-per-future-win maximum, low-word arithmetic, pessimistic equal-rate ties, recent-form windows and deduction treatment. The promotion/Europe threshold follows the country ladder; disabled England's Premier League has no domestic relegation. Club identities remain global. Early returns leave the optional source size word absent.

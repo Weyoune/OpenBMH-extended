@@ -1,0 +1,84 @@
+# Auf- und Abstieg
+
+**Deutsch** · [English](ANNUAL_PROMOTION.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+`game/world12/season_transition` plant einen aktivierten Länderaustausch aus seinen kompletten endgültigen Ligaergebnissen und runden Cursoren. Es fördert keine Karriere. Die bestehende Saisonendwache bleibt erforderlich.
+
+Der Planer verwendet die gleichen Abstiegs- und Promotionsbestellungshelfer wie der Original `season.cpp`-Pfad. Finaltische verwenden den vorhandenen Standings-Adapter, drei Punkte pro Sieg, alle Heim- / Auswärtsergebnisse und die gespeicherten Manager-Punktsanktionen. Stabile Club- und Spieleridentitäten werden nie in Legacy-Teamfelder gepackt.
+
+## Erforderliche Entscheidungen
+
+Der jährliche Eigentümer liefert einen Lizenzentscheidungsrekord für jede Source Promotion League, einschließlich eines explizit bewerteten leeren Rekords, bei dem keine Lizenz entzogen wurde. Die Bewertung der Finanzlizenzen, ihre Nachrichten und zufälligen Ziehungen bleiben die Pflichten dieses Eigentümers. Entscheidungen beziehen sich auf die Insassen an der Ausführungsgrenze dieser Gruppe: Frühere Gruppenaustausche haben möglicherweise bereits einen Verein in diese Liga gezogen.
+
+Deutschland benötigt zusätzlich eine explizite Champions-only oder abgeschlossene Play-off Disposition. Abgeschlossene Play-offs liefern die beiden Gewinner-Draw-Slots; der Planer bestellt jeden gespeicherten Gewinner vor dem nächsten Regionalliga-Champion. Ein Gewinner kann zur anderen Regionalliga gehören; die Quellfeldordnung bestimmt die Paarung. Ohne Play-offs tauscht Original nur zwei Clubs an der zweiten Divisionsgrenze aus, obwohl die Abflugliste vier enthält. Parallel Regionalligen behalten getrennte Bottom-two-Quoten und erhalten zusammen vier Clubs aus der Oberliga.
+
+England verwendet die vier sichtbaren Quellengruppen mit vier Austauschen pro Gruppe. Die vierte Gruppe füllt sich direkt aus dem bestellten Amateurpool und schützt einen menschlichen Manager der vierten Division. Die interne Abteilung der versteckten Zehn-Clubs behält ihre vollständige Mitgliedschaft, ihren Dienstplan und ihre separate Simulationsrolle; sie tritt nicht in diese Aufstiegsleiter ein. Die AI-only Premier League in einer Deutschland-only Karriere hat keine jährliche englische Leiter.
+
+Der FLTD-Code der letzten Gruppe kann einen uninitialisierten Stack-Neuling nach einem Münzwurf wiederverwenden. OpenBMH wendet stattdessen die gängige Diamond 3.7-definierte Ablehnungsprobenahme mit benanntem Pool an und folgt dabei der Einzelmotorrichtlinie. Es schließt keinen alten Stapelwert, wählt keinen willkürlichen Ersatz oder verbraucht eine Platzhalterziehung.
+
+Der Eigentümer liefert auch die komplette, bestellte Neulingsziehung von tatsächlichen benannten Nicht-Liga-Clubs dieses Landes. Kein Newcomer wird synthetisiert. Ein menschlicher Manager am Amateurrand behält den Verein und seinen Ligaplatz, während die Neulingsziehung dieses sichtbaren Paares noch erforderlich ist, die dem Originalschutz und der Ziehungsanordnung entspricht.
+
+## Slot-Linie und Veröffentlichung
+
+Original friert die letzten Ränge nach Draw Slot ein und tauscht dann die Insassen dieser Slots Gruppe für Gruppe aus. Der Plan bewahrt diese Ordnung. Die Verwendung eines endgültigen Rangvektors des stabilen Clubs IDs direkt für jede spätere Gruppe würde die Identität verlieren, dass ein früherer Austausch in einen Rangplatz verschoben wurde.
+
+`before` und `after` enthalten Projektionen für die Mitgliedschaft in der Liga. Gruppenquittungen behalten die vollständigen Anzeigelisten, ausgetauschte Präfix- und Protected-Manager-Zeilen. Revalidation baut den Plan aus der aktuellen Welt und den vollständigen Quellergebnissen / Cursor-Eingaben um und lehnt geänderte oder geänderte Pläne ab. Die Planung nimmt konstante Eingaben und verbraucht keine Zufälligkeit; Fehler können nicht teilweise Mitgliedschaft oder Spieleränderungen veröffentlichen.
+
+Ein nicht geschützter Amateuraustausch markiert `requires_amateur_roster_renewal`. Der club/amateur-swap von original behält die mannschaft des liga-slots, anstatt eine nicht vorhandene amateurmannschaft hineinzuziehen. Typisierte Welten verbieten derzeit einen Kader in einem Nicht-Liga-Club. Allein das kopieren der mitgliedschaft würde den besitzer und die validierung des kaders brechen. Die unveröffentlichte Mitgliedschaftsstufe, die unten beschrieben wird, besitzt nun diese Abstammung; es gibt immer noch keine Session-Saison-Veröffentlichung API.
+
+Die vollständige jährliche Veröffentlichung erfordert zusätzlich abgewickelte Transferverpflichtungen, Lizenzbewertung, Erneuerung des Dienstplans und Kredit- / Statistikabstammung, Prämien und Jahresabschlüsse, endgültige gemeinsame / inländische Qualifikation, neue Cup-Felder und -Einrichtungen, Kalenderumbau, saisonale Resets und die schließenden / neuen Schreibtischbesitzer. Sie müssen zusammen mit den beiden zufälligen streams und der sitzungsrevision inszeniert und festgelegt werden. Plantests legen Ordnungs- und Ablehnungsverhalten fest; sie legen weder einen abgeschlossenen Saisonübergang noch eine spielbare Beta fest.
+
+## Gespeicherte Entscheidungs- und Mitgliedschaftsphasen
+
+`evaluate_annual_promotion_decisions` bewertet nun echte Lizenzfinanzierungen aus dem kanonischen Konto, der Einlage, dem Fonds/Aktienbestand, den verbleibenden Darlehen, der Kreditwürdigkeit, der bestehenden Sanktion und dem Transfersaldo. Es behält Sources Human-Manager-Berechtigungsmarker über Gruppenaustausch hinweg. AI-Abhebungen verwenden die gleiche Chance Draw und Ablehnung Sampling über tatsächliche Draw-Positionen wie Original; Neulinge verwenden den gemeinsamen Named-Club / Duplicate Ablehnung Kernel. Beide Zufallsströme bleiben in einem unveränderlichen, inputgebundenen Empfang inszeniert.
+
+Die Source Human-Auszahlungsschleife kann die nominale Quote überschreiten, wenn mehr menschliche Clubs ihre Lizenzen verlieren. Diese zusätzlichen menschlichen Abfahrten bleiben erhalten. Der AI-Zweig von Source verringert eine Null-Verbleibende Quote ohne Wache; dieser nicht unterstützte Fall mit negativer Zählung wird explizit abgelehnt. Es wird kein extra ausgeglichener Austausch dafür erfunden.
+
+World schema36 fügt optionale kanonische physische amateur-slot-order für deutschland und england hinzu. Die Initialisierung eines frischen Spielers erfasst den ursprünglichen Masterauftrag, die Managerplatzierung aktualisiert einen betroffenen Amateur-Slot und die jährliche Mitgliederstaging ersetzt jeden ausgewählten Neuling mit der verbannten Identität in demselben physischen Slot. Behinderte Länderpools sind leer. Ältere aktive Karrieren halten diese Reihenfolge unbekannt und können sie nicht durch Sortieren des aktuellen stabilen IDs ableiten.
+
+Schema36 fügt auch das optionale achtzehnte Promotion-Vertrags-Flag Byte in `ManagerSeasonServices` hinzu. Die Quelle markiert siebzehn gewöhnliche Vertragsreihen und das separate Manager-Tail-Byte; benachbarte Referenzen für bestimmte Spieler bleiben unberührt. Erste Dienste erfassen das Source Byte. Ältere unbekannte Werte bleiben unbekannt und lehnen eine Stufe der beförderten menschlichen Mitgliedschaft ab, die dieses Byte erfordert.
+
+`stage_annual_membership` validiert den vollständigen Entscheidungseingang und einen bekannten abgewickelten Transfermarkt und gibt dann eine **unveröffentlichte ** kanonische Welt zurück. Am amateurrand erbt der neuling die tatsächliche liga-slot-liste, der ausgehende club wird dienstplanlos, und kreditparteien behalten ihre source league-slot-linie. Spieleridentitäten, historische Spieler/Club-Statistiken und gespeicherte gegnerische Identitäten bleiben stabil. Disziplinzähler behalten das Eigentum an Liga-Slots bis zum späteren saisonalen Reset. Lizenz und Promoted-Manager-Mail folgen der Bestellung der Source-Gruppe; Promoted-Verträge behalten die genauen Flag-Effekte.
+
+Diese Phase hat keine Session Commit API. Es führt keine Jahreskonten, die Auswahl von Akademiespendern, Auszeichnungen, die endgültige Qualifikation, die Alterung / den Ruhestand der Spieler, saisonale Resets, die Kalenderverlängerung oder das Schließen / neue Schreibtische aus. Die komplette äußere jährliche Transaktion muss diese Voraussetzungen besitzen, bevor sie die inszenierte Welt, neue Samen und den nächsten Saisonkalender zusammen veröffentlicht. Wiederholte synthetische Bühnentests bestätigen die physische Pool-Persistenz und Abstammung; sie werden nicht gespielt Jahreszeiten.
+
+Spielerorientiertes englisches Management und jährliche Börsen verwenden beide vier sichtbare Source-Divisionen. Ein verbannter vierter Divisionsmensch bleibt in dieser Liga; die gepaarte echte Neulingsziehung wird immer noch konsumiert. Alle internen Fünftliga-Mitgliedschaften, Listen, Statistiken und die vollständige Endwertung bleiben durch Beförderung verfügbar und unverändert. Bestehende/synthetische Hidden-Division-Manager bleiben für die schreibgeschützte Welt/Speicher-Inspektion gültig.
+
+## Abschlussprämien und Schema38 jährliche Fakten
+
+`calculate_annual_awards` liest die tatsächliche Club-Draw-Order, die Roster-Zähler und die Disziplin jedes aktivierten Landes. Es teilt das ursprüngliche positive Ergebnis Top-Ten-Einfügungsverhalten, First-Occurrence-Rating-Keilchen, signierte Disziplin Arithmetik, `Games` Fair-Play-Band-Order und lokale Preistabelle. Nur ausländische Ligen sind ausgeschlossen. Die interne fünfte englische Datengruppe bleibt für die Berechnung verfügbar, ohne eine spielersichtbare Startdivision zu werden.
+
+`stage_annual_awards` erfordert die echte Juli-Schließgrenze und vollständige tatsächliche Liga-Ergebnisse / Cursoren. Es inszeniert die Buchung von Quelleneinnahmen und Post in der Art-First-Katalogbestellung, wobei das Datum sowohl RNG-Samen als auch Listen, Spielerarchive und Wettbewerbsbesitz beibehalten werden. Source difficult0 kündigt immer noch auszeichnungen an, ohne geld zu verdienen. `publish_annual_awards` verpflichtet das inszenierte Ergebnis unter dem gemeinsamen Umfang / Revisionsbesitzer; fehlender Text / Konten und veraltete Besitzer können keine Teilauszahlungen hinterlassen.
+
+Schema38 speichert die Anzahl der Jahreszeiten, deren Prämien tatsächlich ausgezahlt wurden. Frische erste Saison Dienstleistungen Null; jede erfolgreiche Abschlusspublikation fördert es einmal. Reload kann nicht die gleichen Prämien wieder zahlen, und ältere unbekannte Fertigstellung wird nicht geschlossen. Dies ist eine abschließende Phase Tatsache, nicht der Beweis, dass die nächste Saison erstellt wurde.
+
+Schema38 behält auch die Quellen-Jahreskontowörter (vorherige Steuern/Gewinn), die Anzahl der Titel, die nationale Förderfähigkeit und die Anzahl der saisonalen Spielerpreise. Fresh Source Manager Capture liefert ihre wahren Werte; gewöhnliche Projektionen bewahren alte unbekannte Unterstützung. Diese Felder verhindern, dass spätere Konten / Rückerstattungen und jährliche Resets Null-Carrys oder Discarding-Zähler erfinden. Eine Liga-Titelzahl ersetzt nicht das noch erforderliche globale ID-Titelarchiv pro Saison.
+
+Ein erschöpfter Kalender ist jetzt an der eigenen Abschlussgrenze gültig: Terminsuche wird nicht über den letzten Tag hinaus gelesen. Es kann immer noch kein geplantes Match-Event nach Kalendererschöpfung beanspruchen. Jahresabschlüsse, tatsächliche Auswahl der Spender an der Akademie, Alterung/Ruhestand, Qualifikations-/Titelarchive, erneuerte Kalender und Abschluss/neue Präsentation des Schreibtisches bleiben erforderlich. Die jährliche Wache der Sitzung bleibt.
+
+
+## Gemeinsame Jahresrechnung und Erneuerungskerne
+
+`settle_manager_annual_accounts` stellt den kompletten bestehenden Manager-Account-Pass mit explizit abgeschlossenen Titel- und Next-European-Entry-Beziehungen zur Verfügung. Der native Anrufer liest immer noch seine ursprünglichen Wettbewerbsfelder. Beide Wege behalten Sommerveranstaltungen, Jugend Siedlung, Boni, Akademie Suche, Kredit, Steuer / Rückerstattung, Ticket-Einnahmen, Titelprämien und die gemeinsame Geldbuße über Manager.
+
+`create_for_annual_accounts` liefert den tatsächlichen 90-Club-Spenderpool in physischer Mitgliedschaft. Andere aktive Menschen behalten ihre realen Aufzeichnungen und Listen als Manager-Count / Ausschlusskontext jenseits dieses Pools. Nur ein Manager in den ersten 90 Clubs kann den Kontokernel ausführen; normale Match-Fabriken halten ihre bisherigen Grenzen ein. Kein Spieler oder Spender wird synthetisiert.
+
+`renew_season_player_slots` teilt die bestehende physische Slot Alterung und Ruhestand Schleife. Der optionale Besucher der globalen Identität ermöglicht es aufeinanderfolgenden begrenzten Arbeitsbereichen, jeden echten Spieler einmal zu altern, einschließlich zwischengespeicherter Angebots- / Freipool-Referenzen. Der Anrufer muss die tatsächliche Freigabeplatzierung bereitstellen und eine fehlgeschlagene Platzierung als fehlgeschlagene unveröffentlichte Transaktion beibehalten. Der Legacy-Gesamtweltpass verwendet seinen ursprünglichen Allokator und einmal pro Spieler Tracking.
+
+Die Kernel behalten den ursprünglichen nativen Stream und die zufällige Reihenfolge in unabhängigen Vorextraktionsvergleichen bei. Ihre Verfügbarkeit allein veröffentlicht keine getippte neue Saison oder schließt die Buchhaltung / Archiv Release Gates.
+
+## Unveröffentlichte vollständige Jahresabschlüsse
+
+`stage_annual_accounts` erfordert den genauen bezahlten Qualifikationsbeleg und bekanntes Quellkonto, Steuern, monatliche Jugend, Abschreibungen und Anwesenheitsunterstützung. Es startet beide Generatoren an den zurückgegebenen Samen dieser Quittung und führt alle Manager in kanonischer Reihenfolge aus. Jugendförderung, Sommerveranstaltungen, tatsächliche Spielerboni, die echte Spendensuche der Akademie, Kredit, Steuern / Rückerstattungen, Titelprämien und Saisonkarten bleiben ein Quellpass. Die feine lokale weiterhin über Manager. Neue Sanktionen bleiben bis zum Ende der Beförderung ausstehend.
+
+Steuerbescheide, Animationen und Ergebnisbestätigungen erfordern einen eigenen Moderator; Die eigentliche Frage erfordert eine explizite Antwort. Fehlende Moderatoren oder eine abgesagte Wahl lehnen die unveröffentlichte Bühne ab. Das Paket behält seine kanonische Manager- und Clubidentität, das tatsächliche Ereignis / Wahlprotokoll, den Spender / Spieler / Empfänger der Akademie, ausstehende Sanktionen, den feinen Carry und beide Draw-Zählungen. Revalidation spielt diese aufgezeichneten Entscheidungen gegen die genaue Bindung, ohne erneut zu veranlassen. Geänderte Relationen, Backing, Events oder Ergebnisfelder können eine Quittung nicht wiederverwenden.
+
+Ein Akademie-Rekrut behält den Global Player eines echten Spenders ID und bewegt sich durch den gleichen kanonischen Transfer- / Statistikadapter wie die normale Spielerbewegung. Es wird nie als neuer Spieler hinzugefügt. Autorisierte Tests umfassen Deutschland, England und gemischten Umfang, fehlende / stornierte Entscheidungen, alten unbekannten Steuerstaat, Paketmanipulation, Snapshot-Roundtrips und Akademiebewegung durch die anschließende Beförderungsdienstplanvererbung. Diese verfassten Abschlussprogramme werden nicht gespielt Jahreszeiten. Spielerverlängerung, Cup-/Kalender-Reset, vollständige Titelarchive, schließende/neue Schreibtische und die Veröffentlichung der letzten Atomsaison bleiben erforderlich.
+
+## Jährliche Stimmungsphase und beibehaltene Länderordnung
+
+`stage_annual_moods` läuft vor der europäischen Qualifikation und Konten. Es erhält abgeschlossene Titel / Rangs ohne Zeichnungsqualifikation RNG, verbraucht Sources anfängliche ungenutzte W-Ziehung und aktualisiert dann jede tatsächliche Club / nationale Identität durch den geteilten Source-Stimmungskernel pro Club. Inländische Amateurclubs nutzen ihre gespeicherte physische Pool-Bestellung, einschließlich der Austausche der Vorjahre. Bekannte nationale Nominierungen liefern die primäre nationale Liste; abstrakte Clubs behalten ihre tatsächliche Bewertung. Kein Spieler wird synthetisiert oder zu einem Nicht-Liga-Club hinzugefügt.
+
+Das unveröffentlichte Paket bindet seine Quelle, physische Ordnung, veränderte Welt und beide zufälligen Ströme. Die Qualifikation wird von den zurückgegebenen Samen fortgesetzt. Alte unbekannte Amateurordnung und ein geänderter Besitzer lehnen die Bühne ab. Der jährliche Manager-Reset-Kernel akzeptiert auch explizite Completed-Titel-/Next-Entry-Beziehungen für seinen Werbepass, während der native Call seinen bestehenden Wettbewerbs-Speicherpfad beibehält. Original-Vollstrom/RNG-Vergleiche beinhalten Stimmungen, Konten und vollständige native Spieler-Resets; typisierte Tests üben separat die Fortsetzung der Stimmung zur Qualifikation zum Konto aus. Die Veröffentlichung der letzten Saison bleibt eine separate Anforderung.

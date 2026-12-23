@@ -1,5 +1,7 @@
 # Initial manager confirmation
 
+[Deutsch](MANAGER_CREATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed club-career owner now accepts the country/club chooser result through `app::world12::add_initial_manager`. Placement, strength, facilities, environment, sponsors, contracts, accounts, lineup, saved career settings, both random streams and one session revision publish together. This is the initial confirmation phase; first-season setup and the visible career/session owner remain separate completion gates.
 
 ## Placement and identities

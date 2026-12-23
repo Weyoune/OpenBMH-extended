@@ -1,5 +1,7 @@
 # Shared-career bank
 
+[Deutsch](BANK.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The Original bank room, cashier, stock exchange, property/fund view and credit
 editor now operate on the typed career. The existing indexed graphics, hitboxes,
 calculator and dialog flow are reused. An explicit numeric reference and crest

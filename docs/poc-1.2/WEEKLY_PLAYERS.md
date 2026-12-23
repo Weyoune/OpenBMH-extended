@@ -1,5 +1,7 @@
 # Weekly players and human training
 
+[Deutsch](WEEKLY_PLAYERS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The daily coordinator must retain the Original order: weekly manager incidents,
 market countdown and bids, player injuries/recovery, manager settlement/statistics,
 then familiarity and human training. The new helpers implement the player and

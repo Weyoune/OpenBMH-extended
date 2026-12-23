@@ -1,5 +1,7 @@
 # Palette: `M3PC.COL`
 
+[Deutsch](COL.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The file contains 256 RGB triplets: 768 bytes, with each channel a six-bit VGA DAC value. `load_palette` in `src/formats/palette.cpp` requires at least that size and ignores trailing data.
 
 A channel is masked with `0x3f` and expanded to eight bits using `(v * 255 + 31) / 63`. Rendering uses opaque alpha unless the drawing operation supplies transparency separately. No palette index is inherently transparent.

@@ -1,5 +1,7 @@
 # Economic state, daily interest and weekly settlement
 
+[Deutsch](ECONOMY.de.md) · **English** · [Documentation index](../INDEX.md)
+
 World schema **16** added an optional career economy. The current writer uses
 schema31, including [saved Original settings](SETTINGS.md),
 [Toto coupons and settlement](TOTO.md),

@@ -1,5 +1,7 @@
 # Extended 1.0 Beta completion gates
 
+[Deutsch](COMPLETION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 > Historical record of the development before Beta 1. The "work still required" column
 > describes that time and is not the current state; see [STATUS.md](STATUS.md).
 

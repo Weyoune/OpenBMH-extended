@@ -1,5 +1,7 @@
 # Writing a console client or agent
 
+[Deutsch](CONSOLE_CLIENTS.de.md) · **English** · [Documentation index](INDEX.md)
+
 The console is a local control interface for one running career. Human clients, bots and alternative frontends use the same actions and rule checks. Start with [the console reference](CLI_CONCEPT/README.md); use runtime `ListOptions` and `Help` rather than guessing a command from a graphical label.
 
 ## Choose a transport

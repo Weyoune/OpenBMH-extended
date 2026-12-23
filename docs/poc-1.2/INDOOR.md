@@ -1,5 +1,7 @@
 # German indoor tournaments and Masters
 
+[Deutsch](INDOOR.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The shared career keeps the Original German indoor programme independent of the
 English League Cup. Both use legacy competition number 11 and a `0x4002`
 calendar cell in their respective source, so the typed owner retains the German

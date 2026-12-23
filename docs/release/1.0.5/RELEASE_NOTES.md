@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.5
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This patch fixes environment access with compatible older DIAMOND data and
 English contract labels. It requires the player's own game installation.
 Extended development remains separate in

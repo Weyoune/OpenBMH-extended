@@ -1,0 +1,23 @@
+# Wöchentliche Ereignisse
+
+**Deutsch** · [English](WEEKLY_INCIDENTS.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+`begin_weekly_managers` implementiert den ersten Teil der gemeinsamen wöchentlichen Sequenz: Managerangebote, Alterung der Einrichtung, Schäden an Einrichtungen und Werbung in jeder dritten Woche. Es ersetzt nicht den folgenden Markt, Spieler, Abrechnung, Training und monatliche Phasen, oder den Kalender voran.
+
+Der getippte Anrufer muss aktuelle Wettbewerbsbeziehungen für jeden menschlichen Club bereitstellen, die durch den globalen Club ID und das aktuelle Datum / die aktuelle Saison qualifiziert sind. Werbung verwendet diese explizite europäische Beteiligung und Titelinhaber Fakten, anstatt das Lesen nicht verwandten nativen Club-Nummern aus einem temporären Arbeitsbereich. Historische Startfelder werden nicht automatisch als aktuelles Wettbewerbseigentum behandelt.
+
+Core `manager_offers` akzeptiert nun optionale explizite Entscheidungshaken. Der gewöhnliche Legacy-Caller behält `offer_answer`; Ein getippter Anrufer installiert eigene Hooks und kann nicht stillschweigend ablehnen, wenn ein Moderator fehlt, abbricht oder nicht antworten kann. Der Callback erhält Source-Art, Value/Amount, Originalnachricht und einen globalen Manager-Sitz. Die gesamte Phase, Nachrichten und beide zufälligen Ströme werden inszeniert; späte Änderungen oder nicht verfügbare Entscheidungen verwerfen ihre Auswirkungen. Der Source-Text einer Frage wird unverändert durchgereicht, einschließlich der vorhandenen leeren Nutzlast für die No-Effekt-Art15 des Core. Die Präsentation dieser Ereignisse gehört dem bevorstehenden täglichen GUI-Besitzer, nicht dieser Berechnungsphase.
+
+Die Fertigstellung der Anlage behält die Countdowns für den Bau, die geplanten Blockkapazitäten, die aktuellen / zukünftigen Standflags, die Kompensation und den Marktkurs RNG-Checkpoint bei. Manager-Runde Schecks und Ticket-Rückerstattungen verwenden die tatsächliche projizierte Liga und Runde jedes Clubs. Der Einfluss der Finanzwerbung behält das eingereichte Balance-Plan-Wort. Die getippte Laufzeitreferenz lädt explizit die gelieferte Bankzinstabelle und den Divisor, so dass eine automatische Kredit-Zinsänderung Regeleingaben verifiziert hat.
+
+World schema17 fügt geplante Standkapazitäten, Standflaggen und den eingereichten Plan hinzu. Ältere Schema1-16-Eingaben bleiben lesbar, außer dass eine unfertige Standkonstruktion in Schema16 abgelehnt wird, weil dieses Schema sein Ziel nicht beibehalten konnte. Das S9-Außen-Save-Framing ist unverändert.
+
+Ein verwandter Referenzfehler wurde behoben: Sponsor-Vertrags-Backing überlappte die beiden erweiterten Wörter mit benanntem Empfänger. Wenn der Taker-Marker aktiv ist, werden diese vier Bytes von der Skalar-Unterstützung ausgeschlossen und durch ihre expliziten Global Player-Referenzen erhalten. Der Installer kann frisch remappte Benutzer nicht überschreiben, wenn er Sponsordaten neu installiert. Alte typisierte Schemata normalisieren die duplizierte Unterstützung mit den bereits zurückgehaltenen kanonischen Taker-Referenzen; unmarkierte Originalbytes bleiben unverändert.
+
+Die Validierung umfasst alle acht Kernfragen mit Ja/Nein/Missing/Corcelled-Antworten, spärlichen Manager-Sitzen, spätem Callback-Rollback, abgeschlossenen und gespeicherten unvollendeten Standzielen, Schemakompatibilität und Sponsor/Taker-Isolation über neu geordnete numerische Spielerkarten. Achtundzwanzig Ist-Daten-Vergleiche entsprechen dem vollständigen Kern, einschließlich einer ausgeübten Kreditänderung, der Alterung in der dritten / zwölften Woche, expliziter Entscheidungen, Ticketrückerstattungen, Werbung, vollständiger Stadion / Sponsor / Kontozustand, Kreditverträge, Post und beide RNG-Streams. Twenty-four predecessor/current complete economic-week outputs and RNG traces remain byteidentical.
+
+Der vollständige tägliche Besitzer, der globale Marktcountdown / -angebote / -abrechnung, monatliche Dienstleistungen, allgemeine gespeicherte Ereignisse und die wöchentliche Entscheidung GUI bleiben offen. Dies ist weder ein spielbares 1.2-Release noch eine neue Aufzeichnung der ursprünglichen DOS-Ausführung.
+
+`current_weekly_club_relations` liefert den Attraktionskontext der GUI-Uhr von den gespeicherten Kampagnenbesitzern. Inländische Finalspiele ersetzen den vorherigen inländischen Inhaber; abgeschlossene europäische Kampagnen ersetzen ihre vorherigen Inhaber. Die aktuelle aktive Teilnahme wird separat abgefragt, so dass ein früherer Cup-Gewinner nun in einem anderen Wettbewerb spielen kann. Unbekannter anfänglicher Titel / Kampagnenbesitz bleibt ein expliziter Fehler. Der Lookup verändert weder Zustand noch Zufälligkeit.

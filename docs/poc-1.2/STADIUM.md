@@ -1,5 +1,7 @@
 # Original stadium management
 
+[Deutsch](STADIUM.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed career opens the existing A–H overview, stadium investments, periphery
 and stadium-data screen for the active German or English club manager. Native
 and typed sessions share the complete stadium request handler and projection.

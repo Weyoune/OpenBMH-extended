@@ -1,5 +1,7 @@
 # 1.2 game scope
 
+[Deutsch](GAME_SCOPE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The setup screen has four independent Original controls: **Deutschland**, **England**, **International**, **Laden**. Germany and England toggle their club systems. International retains the Original globe's national-team/tournament meaning; it is not the European club-cup switch. Load does not alter scope.
 
 At least one scope must remain enabled. International-only selection retains the Original single-manager restriction; a multiplayer setup must retain at least one club system.

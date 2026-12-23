@@ -1,5 +1,7 @@
 # Settings and original EIN files
 
+[Deutsch](SETTINGS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Extended owns the Original 20×9 presentation matrix as optional
 `economy.presentation_options` in world schema 31. Fresh careers copy the actual
 reference defaults once. Every byte, including availability and non-Boolean

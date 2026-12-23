@@ -1,5 +1,7 @@
 # Community maintenance roadmap
 
+[Deutsch](ROADMAP.de.md) · **English** · [Documentation index](INDEX.md)
+
 OpenBMH reconstructs the original Bundesliga Manager Hattrick experience using the player's own game data. Development priorities are compatibility, reliability and accessible community maintenance.
 
 ## 1.0 acceptance

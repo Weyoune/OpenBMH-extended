@@ -1,0 +1,17 @@
+# Bankgeschäfte
+
+**Deutsch** · [English](BANK.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+Der ursprüngliche Bankraum, die Kassiererin, die Börse, die Immobilien- / Fondsansicht und der Krediteditor arbeiten jetzt mit der typisierten Karriere. Die vorhandenen indizierten Grafiken, Hitboxen, Rechner und Dialogfluss werden wiederverwendet. Eine explizite numerische Referenz und Crest-Ressource hält das Dual-Country-Paket aus der ausführbaren Zulassung heraus.
+
+Sowohl die Legacy-Sitzung als auch die typisierte Sitzung rufen `apply_bank_request_source` auf. Es wird aus dem vorhandenen Checked Bank Request Handler extrahiert und ruft die gleichen Core-Einlagen, Aktien- / Fondshandel, Aktienspitze und Kreditkernel auf. Modales Eigentum und Rollback bleiben bei jeder Sitzung. Ein typisierter Befehl instruiert Bargeld, Anlagesaldo, Einzahlung, Statistiken, Portfolios, Kreditparteien und zufällige Samen zusammen; veraltete oder abgelehnte Befehle veröffentlichen nicht. Eine Bankgebühr erfordert eine Bestätigung; Guthaben zwischen Managern behält die ursprüngliche gebührenfreie gespiegelte Buchung.
+
+Portfolioinstallation und -erfassung Karte sowohl Bestände und bezahlte Summen zwischen Laufzeitmanager Zeitnischen und kanonischen Sitzen. Die vollständige Viersitzer-Permutation bewahrt auch die derzeit ungenutzten Sitze, Marktpreise und Geschichten. Die Installation nur der Holding Counts würde spärlichen Managern eine andere Manager-Kostenbasis geben.
+
+World schema **26** fügt das optionale Abschreibungskonto im Feld verifizierter Quelldatensätze hinzu. Fonds- / Immobilienkäufe fügen ihre ursprünglichen Gebühren, Jahreszulage und Renovierungskosten hinzu; Verkäufe passen das gleiche Konto an. Neue Karrieren haben native Gleichgewichte bekannt. Ältere spart unbekannte Gleichgewichte, gewöhnliche Projektionen bewahren diese Unsicherheit, und ein neueres Gleichgewicht kann nicht stillschweigend herabgestuft werden. Bankbefehle für eine ältere Karriere, die dieses Konto fehlt, sind explizit nicht verfügbar; Die aktuelle Implementierung erfindet keine historische Null. Snapshot Framing und die anderen Finanzbesitzer bleiben unverändert. Tipp und Hinweis Präsentation Zustand ist vorübergehend, anstatt zusätzliche gespeicherte Finanzdaten.
+
+Die Validierung vergleicht gemeinsam genutzte Anfragen direkt mit den Kernoperationen, einschließlich Bartransfers, anteils-/fondsbezahlten Gesamtsummen und Beständen, Tipps/Gebühren und RNG. Sparse-Sitztests behalten Werte von Null und unbenutzte Akteure durch Projektionen und den Codec; Abschreibungen umfassen High-Wort-, Old-Schema- und Unbekannt-State-Fälle. Private Original GUI-Eingabetests umfassen einzelne englische und gemischte deutsch-englische Karrieren: Kassierer, Aktien, Trinkgeld, Immobilienkauf / -verkauf, Renovierungsbenachrichtigung, korrekte Wappen, abgestandene Ablehnung, speichern Sie Rundreisen und die Original-Zwei-Schritt-Rechtsklick-Rückkehr aus einer Unteransicht. Separate typisierte Kredit-Sonden vergleichen tatsächliche Bank- und Human-Lender-Bedingungen / Bargeld gegen den Kern und behalten gespeicherte Kreditidentität.
+
+Dadurch steht die Bank in der Entwicklung GUI zur Verfügung. Es beendet nicht die allgemeine Live / Kalender-Moderator-Integration oder die verbleibenden Management-Menüs. Native Finanzwörter sind immer noch 32-Bit; das separate Problem des Überflusses von großen Bilanzen wird nicht durch Beibehaltung von Abschreibungen oder Neuzuordnung von Portfolios gelöst.

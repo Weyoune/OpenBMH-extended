@@ -1,5 +1,7 @@
 # National nomination ownership
 
+[Deutsch](NATIONAL_NOMINATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The scheduled shared nomination keeps club and national ownership separate.
 A `NationalSquad` owns twenty selected global player references, a 24-slot roster,
 its tactical backing and match records. Club rosters and contracts are unchanged.

@@ -1,5 +1,7 @@
 # Annual promotion planning
 
+[Deutsch](ANNUAL_PROMOTION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `game/world12/season_transition` plans one enabled country's exchanges from its
 complete final league results and round cursors. It does not advance a career.
 The existing season-end guard remains required.

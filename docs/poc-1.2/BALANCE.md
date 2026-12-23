@@ -1,5 +1,7 @@
 # Shared-career balance planning (menu 28)
 
+[Deutsch](BALANCE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The existing Original BalanceScreen now owns current, real and future views,
 number entry, actual-values reset and the staged close/warning workflow. It uses
 the supplied runtime rule image and canonical manager/window ownership.

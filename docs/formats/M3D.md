@@ -1,5 +1,7 @@
 # Master database: `M3D.MAN` / `M3E.MAN`
 
+[Deutsch](M3D.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `load_database` in `src/formats/m3d.cpp` reads an unencrypted sequence of string pools and parallel tables. Counts are supplied by `DbCounts`, not stored in the file. Default counts are 419 clubs, 2,574 players, 168 team records and an auxiliary extent of 3,096. Readers must agree on these counts; changing a count without rebuilding dependent tables does not define a valid new database.
 
 Let `C`, `P`, `T` and `A` denote those counts. The stream order is:

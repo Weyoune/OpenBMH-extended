@@ -1,5 +1,7 @@
 # Tests without game data
 
+[Deutsch](README.de.md) · **English** · [Documentation index](../docs/INDEX.md)
+
 Build all targets and run CTest normally:
 
 ```sh

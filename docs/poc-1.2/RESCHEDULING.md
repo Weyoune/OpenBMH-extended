@@ -1,5 +1,7 @@
 # Individual fixture rescheduling
 
+[Deutsch](RESCHEDULING.de.md) · **English** · [Documentation index](../INDEX.md)
+
 **Verlegen** uses the Original calendar screen. Choose a future home league game,
 then a highlighted replacement date. Clicking an eligible moved date restores the
 original appointment. The first and final two rounds cannot be moved. The Source

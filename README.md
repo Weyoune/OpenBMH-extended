@@ -1,6 +1,10 @@
 # OpenBMH-Extended
 
-**[Neue Features](docs/NEUE_FEATURES.md)**  ·  [Downloads](https://github.com/Weyoune/OpenBMH-extended/releases)  ·  [Installation](#running-the-game)  ·  [Release notes](docs/release/extended-1.0/RELEASE_NOTES.md)
+**Deutsch** · [English](README.en.md)
+
+**[Neue Features](docs/NEUE_FEATURES.md)**  ·  [Downloads](https://github.com/Weyoune/OpenBMH-extended/releases)  ·  [Installation](INSTALLATION.md)  ·  [Versionshinweise](docs/release/extended-1.0/RELEASE_NOTES.de.md)
+
+**Extended 1.0 Beta 6** · [Änderungsverlauf](CHANGELOG.md) · [Entwicklerdokumentation](docs/INDEX.de.md)
 
 ## Was ist neu gegenüber Bundesliga Manager Hattrick von 1994?
 
@@ -19,75 +23,27 @@
 
 Die Übersicht zeigt den Stand auf `main`. Einige Verbesserungen am Startbildschirm sind neuer als Beta 6.
 
-## OpenBMH-Extended in English
+## Classic oder Extended?
 
-**1.0 Beta 6.** The Classic interface and match calculations with a shared
-German/English world for one to four managers. See the
-[release notes](docs/release/extended-1.0/RELEASE_NOTES.md) for installation,
-verification and the explicit Beta limitations.
+[OpenBMH Classic](https://github.com/Weyoune/openbmh) bildet die ursprünglichen Ligen nach und verwendet deine Originalinstallation. **Extended** erweitert Datenbank, Kader, Vereinswappen und Länderauswahl. Die Menüs im Spiel sind deutsch. Das Spiel nutzt die klassische SDL2-Oberfläche und die bewährten Spielberechnungen.
 
-The faithful Classic line remains **[OpenBMH 1.0.x](https://github.com/Weyoune/openbmh)**.
-Use that repository for the original league structures and original-game community
-maintenance. Extended development, its native data editor and future Beta releases
-live here. See [the project split](docs/PROJECT_SPLIT.md).
+Die historischen Betas der Reihe 1.1 gehören zu Extended. Die Entwicklung aus dem früheren 1.2-Zweig läuft heute auf `main`. Daher findest du intern noch Bezeichnungen wie `world12`. [Zur Aufteilung der Projekte](docs/PROJECT_SPLIT.de.md)
 
-## Changes on main since Beta 6
+## Spiel starten
 
-On the start screen, the minus button turns grey at the minimum and the
-plus button turns grey at the maximum for Spieldauer, Schwierigkeit,
-Mitspieler and Modus. Grey buttons ignore clicks and return to blue as
-soon as that direction is available again. In international-only play,
-both Mitspieler buttons stay grey because only one manager can play.
-
-## Scope and current state
-
-OpenBMH-Extended retains the Classic SDL2 interface and shared match calculations,
-while extending the database, squad sizes, foreign club crests and country support.
-This Beta supports one world for 1–4 managers with German and English clubs,
-shared European competitions and separate national domestic cups. Its accepted
-scope and remaining release gates are in [the implementation contract](docs/poc-1.2/IMPLEMENTATION.md)
-and [status](docs/poc-1.2/STATUS.md); the release notes distinguish supported
-actions from the remaining Beta limitations.
-
-The earlier OpenBMH 1.1 Betas are available as clearly marked historical releases.
-They predate the shared-career implementation and are not the new 1.0 Beta.
-The formerly named 1.2 development work continues on this repository's `main`.
-Internal `world12` names and the existing typed save/data identifiers remain for
-compatibility; the project split does not rewrite saved data.
-
-No original executables, databases, artwork, music or saved games are distributed
-in this public repository. Use your own supported data. Code is GPL-3.0-only;
-third-party notices and asset rights remain applicable. This independent project
-is not affiliated with the original rights holders or football organizations.
-
-## Running the game
-
-Extract the complete archive for your operating system. The executable is
-`OpenBMH.exe` on Windows and `OpenBMH` elsewhere. Place compatible Extended
-`COMMUNITY.OBD` data beside it, or choose an explicit location:
+Entpacke das vollständige Paket für dein Betriebssystem. Lege die passende Extended-Datei `COMMUNITY.OBD` neben `OpenBMH.exe` unter Windows oder `OpenBMH` unter Linux und macOS. Starte dann das Programm. Alternativ kannst du die Verzeichnisse angeben.
 
 ```sh
 ./OpenBMH --data "path/to/extended-data" --save-directory "path/to/saves"
 ```
 
-The finalized Extended data package contains the required runtime resources;
-no launcher or original DOS executable is needed. The public runtime download
-contains the graphical game and notices, without original game content.
+Die Spieldaten sind separat erforderlich. Ein Launcher und die DOS-EXE entfallen. Verwende für Extended einen eigenen Speicherordner. Spielstände aus DOS, Classic und der alten 1.1-Reihe werden nicht übernommen.
 
-Classic, historical 1.1 and original DOS saves are not converted into shared
-careers. Use separate save directories. The separate `obdeddi` editor and
-`openbmh_cli` developer console support the earlier Classic-profile data;
-they do not edit or run the shared `WORLD12.JSON` career model.
+[Installation und häufige Fragen](INSTALLATION.md) · [Bekannte Einschränkungen](docs/release/extended-1.0/RELEASE_NOTES.de.md)
 
-Unpublished data marked `playable:false` is refused by normal startup.
-Developers may explicitly use `--extended-dev` (`--world12-dev` is an alias)
-with a prepared development dataset.
+## Aus dem Quellcode bauen
 
-## Build from source
-
-The following recipes build OpenBMH-Extended. They require Git, CMake 3.24 or newer and a C++20 compiler. The first configure fetches pinned open-source dependencies. Native build and package results are documented for each release; these instructions do not claim an untested platform result.
-
-Clone the public repository, then run the commands for your system:
+Du benötigst Git, CMake ab 3.24 und einen C++20-Compiler. Beim ersten Konfigurieren lädt CMake die festgelegten Abhängigkeiten herunter. Welche Plattformen tatsächlich getestet wurden, steht im jeweiligen Release.
 
 ```sh
 git clone https://github.com/Weyoune/OpenBMH-extended.git
@@ -96,7 +52,7 @@ cd OpenBMH-extended
 
 ### Windows
 
-Install Visual Studio 2022 or its Build Tools with **Desktop development with C++**, a Windows SDK and CMake. From Developer PowerShell, using the Visual Studio generator:
+Installiere Visual Studio 2022 oder die Build Tools mit der Workload „Desktopentwicklung mit C++“, einem Windows SDK und CMake. Öffne die Developer PowerShell.
 
 ```powershell
 cmake -S . -B build-windows -G "Visual Studio 17 2022" -A x64
@@ -107,7 +63,7 @@ ctest --test-dir build-windows -C Release --output-on-failure
 
 ### Linux
 
-On Debian or Ubuntu, install the compiler and development libraries. This example uses the default GTK3 file dialog backend:
+Unter Debian oder Ubuntu nutzt dieses Beispiel GTK3 für den Dateidialog.
 
 ```sh
 sudo apt install build-essential git cmake ninja-build pkg-config libgtk-3-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libasound2-dev libpulse-dev libgl1-mesa-dev libudev-dev
@@ -117,11 +73,11 @@ ctest --test-dir build-linux --output-on-failure
 ./build-linux/OpenBMH --data "path/to/game" --save-directory "path/to/saves"
 ```
 
-Use a newer CMake if your distribution ships a version older than 3.24. A Linux binary can still require system libraries such as GTK3; a ZIP is not a guarantee of portability across distributions.
+Bei älteren Distributionen kann eine neuere CMake-Version erforderlich sein. Auch entpackte Programme benötigen unter Umständen Systembibliotheken wie GTK3.
 
 ### macOS
 
-Apple's Command Line Tools supply the compiler and SDK; full Xcode is not required. Install CMake and Ninja separately, for example with Homebrew. On Apple Silicon:
+Installiere Apples Command Line Tools, CMake und Ninja. Das vollständige Xcode ist optional. Auf Apple Silicon verwendest du folgende Befehle.
 
 ```sh
 xcode-select --install
@@ -132,20 +88,16 @@ ctest --test-dir build-macos --output-on-failure
 ./build-macos/OpenBMH --data "path/to/game" --save-directory "path/to/saves"
 ```
 
-On Intel Macs omit the arm64 setting or select `x86_64`. These commands build terminal executables; they do not create a signed application bundle.
+Auf Intel-Macs entfällt die arm64-Option oder du ersetzt sie durch `x86_64`. Das Ergebnis ist ein Terminalprogramm ohne signiertes App-Paket.
 
-Game-data tests are optional: add `-DBMH_DATA="path/to/game"` when configuring to supply your own installation. The repository includes no original test data. See [BUILDING](docs/BUILDING.md) for test skips, system SDL2 and packaging details.
+## Für Entwickler
 
-## Documentation and downloads
+- [Alle technischen Dokumente](docs/INDEX.de.md) · [Build und Tests](docs/BUILDING.de.md) · [Architektur](docs/architecture.de.md)
+- [Entwicklungsstand](docs/poc-1.2/STATUS.de.md) · [Projektumfang](docs/poc-1.2/IMPLEMENTATION.de.md) · [Kompatibilität](docs/COMPATIBILITY.de.md)
+- [Mitwirken](CONTRIBUTING.de.md) · [Fehler melden](https://github.com/Weyoune/OpenBMH-extended/issues)
 
-- [Extended development status](docs/poc-1.2/STATUS.md)
-- [Project split and historical version names](docs/PROJECT_SPLIT.md)
-- [Build details](docs/BUILDING.md), [architecture](docs/architecture.md)
-- [Contributing](CONTRIBUTING.md), [compatibility decisions](docs/COMPATIBILITY.md)
-- [Extended releases](https://github.com/Weyoune/OpenBMH-extended/releases)
-- [Classic OpenBMH](https://github.com/Weyoune/openbmh)
+Für Tests mit eigenen Daten gib beim Konfigurieren `-DBMH_DATA="path/to/game"` an. Entwicklungsdaten mit `playable:false` benötigen ausdrücklich `--extended-dev` oder `--world12-dev`. Der eigenständige Editor `obdeddi` und die Entwicklerkonsole `openbmh_cli` arbeiten mit dem älteren Classic-Profil. Beide unterstützen die gemeinsame Karriere in `WORLD12.JSON` nicht.
 
-Report Extended issues in this repository. Never attach original game files or
-unredacted saved games to a public issue.
+## Lizenz und Spieldaten
 
-The supplied project start artwork is embedded at native resolution; see [start-screen artwork](docs/START_SCREEN.md). It replaces the original title image while the game continues to use your own original data and assets.
+Der eigene Code steht unter [GPL-3.0-only](LICENSE). Beachte die [Hinweise zu Drittanbietern](THIRD_PARTY_NOTICES.de.md). Originalprogramme, Datenbanken, Grafiken, Musik und Spielstände werden hier nicht verteilt. Lade auch in Fehlerberichten keine Originaldateien oder unbereinigten Spielstände hoch. Das [eigene Startbild](docs/START_SCREEN.de.md) wird in seiner nativen Auflösung angezeigt. Das Projekt ist unabhängig von den ursprünglichen Rechteinhabern und Fußballverbänden.

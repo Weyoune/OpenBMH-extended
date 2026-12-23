@@ -1,5 +1,7 @@
 # Executable images used as data
 
+[Deutsch](LE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 OpenBMH reads tables and text from the user's original executable. It does not execute that program. The file is not part of the OpenBMH distribution.
 
 ## German LE image

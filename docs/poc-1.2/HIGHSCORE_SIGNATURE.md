@@ -1,5 +1,7 @@
 # Fresh signature ownership
 
+[Deutsch](HIGHSCORE_SIGNATURE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Original ConfirmManager writes `mode + duration*4 + difficulty*64` after the
 new-career options are accepted. Fresh typed club economy initialization now
 performs that same owned write before capturing the saved signature. The

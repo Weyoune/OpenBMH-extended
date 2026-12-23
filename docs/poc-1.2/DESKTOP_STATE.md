@@ -1,5 +1,7 @@
 # Typed desktop state and initial DeskDate boundary
 
+[Deutsch](DESKTOP_STATE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The startup session now retains a separate `DesktopRuntime` in its career snapshot. Each occupied manager seat has the Original 54 × 16-byte menu/layout records and the prestige byte. Active seat, autosave month/count and a pending autosave flag belong to this runtime, independently of the master world JSON. No packed club or player IDs are introduced.
 
 `initialize_desktops` copies the verified menu layouts during staged startup preparation. It performs no random draw, day progression or screen entry. Existing typed snapshots without a desktop remain without one; the reader does not invent a layout.

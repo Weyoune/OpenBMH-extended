@@ -1,5 +1,7 @@
 # Monthly services
 
+[Deutsch](MONTHLY_SERVICES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `process_monthly_services` stages the complete monthly sequence: advertising
 expiry, new market listings, loan returns, then each human manager's accounts and
 monthly squad bookkeeping, followed by funds and credit installments. It publishes

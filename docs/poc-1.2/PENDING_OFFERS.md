@@ -1,5 +1,7 @@
 # Owned initial player offers
 
+[Deutsch](PENDING_OFFERS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The development GUI resolves an initial unsolicited AI offer through the existing
 `process_natural_pending_offers_after_desk` transaction. The Original salary,
 negotiation, severance, acknowledgement and transfer screens remain in use. Each

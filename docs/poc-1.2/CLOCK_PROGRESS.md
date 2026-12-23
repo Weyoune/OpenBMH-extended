@@ -1,5 +1,7 @@
 # Saved daily progression owner
 
+[Deutsch](CLOCK_PROGRESS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `finish_initial_event` closes the authenticated last initial manager desk after
 pending offers and autosave ownership are resolved. It runs the existing empty
 KickOff/play/FinishEvent kernels: lineup/bench status, played flags and marking

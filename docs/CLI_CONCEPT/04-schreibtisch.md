@@ -1,5 +1,7 @@
 # Desktop, calendar and saved games
 
+[Deutsch](04-schreibtisch.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `Desktop` is the management turn. Read `ShowDesk`, `ShowDate`, `ShowFinance`, `ShowOpponent` or `State(Desk)` before making decisions. `Open(window)` navigates to an available management window. Restrictions depend on game mode, manager role, phase and pending questions.
 
 `Kickoff` hands control to the next manager or starts calendar processing once all required managers have finished. It can produce information, questions, a match window, a season boundary or the next desktop. Put it last in a batch and inspect its complete response.

@@ -1,5 +1,7 @@
 # Development portability checks
 
+[Deutsch](PORTABILITY.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The first shared-world Windows CI build exposed a throwing move-construction
 path in `optional<InitialCompetitionFields>`: MSVC's tree containers allocate a
 sentinel when moved into a previously empty optional. That made publication of a

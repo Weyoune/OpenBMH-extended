@@ -13,6 +13,8 @@ def render(root):
                               header.read_text(encoding="utf-8"), re.M)
     text = """# Executable and runtime layout constants
 
+[Deutsch](EXECUTABLE_LAYOUT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 OpenBMH reads the executable image supplied with the user's game installation.
 The compatibility adapters bind fields in that image's loaded address space.
 The declarations in [`executable_layout.hpp`](../../src/formats/executable_layout.hpp)

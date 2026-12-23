@@ -1,5 +1,7 @@
 # Architecture
 
+[Deutsch](architecture.de.md) · **English** · [Documentation index](INDEX.md)
+
 OpenBMH is a C++20 engine with graphical and console frontends. The implementation reads externally supplied game data; it does not execute the original program. See [file formats](formats/README.md) for the compatibility representations and [roadmap](ROADMAP.md) for the planned typed model.
 
 ## Layers

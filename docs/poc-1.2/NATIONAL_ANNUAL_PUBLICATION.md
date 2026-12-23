@@ -1,5 +1,7 @@
 # National-only annual publication
 
+[Deutsch](NATIONAL_ANNUAL_PUBLICATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `national_annual_ready` recognizes the actual July closing boundary with the
 completed current national programme, retained Source setup/population receipt,
 actual coach/nominee/account owners and no outstanding desktop/event. The

@@ -1,5 +1,7 @@
 # Typed startup session and development frontend
 
+[Deutsch](SESSION_BOUNDARY.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `app::world12::Session` now owns the selected world, both persisted RNG seeds, session scope/revision, manager confirmations and the complete existing initial preparation pipeline. `serve_startup` connects the Original `StartupFlow` requests to that owner. It handles accepted setup, country/club selection, newer contexts between managers and final preparation through the initial market. GUI handoffs stage a session copy before publishing it; stale confirmations and failed starts preserve the accepted state.
 
 ## Runtime data without the legacy master

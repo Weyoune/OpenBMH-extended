@@ -1,5 +1,7 @@
 # Desktop and advertising mouse input fixes
 
+[Deutsch](UI_INPUT_FIXES.de.md) · **English** · [Documentation index](INDEX.md)
+
 The optional desktop frame bit controls decoration, not whether the visible
 widget contents accept input. The corrections reuse the Original renderer,
 coordinates, layout records and action dispatchers.

@@ -1,5 +1,7 @@
 # Extended follow-up reports, 2026-11-03
 
+[Deutsch](REPORTED_BUGS_2026-11-03.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Tracked as issues #36–43. Corrections reuse the Classic renderers and match
 calculations. Original content and saved-game evidence stay private.
 

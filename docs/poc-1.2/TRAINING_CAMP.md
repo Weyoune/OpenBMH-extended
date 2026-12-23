@@ -1,5 +1,7 @@
 # Original training camps
 
+[Deutsch](TRAINING_CAMP.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed career now opens the existing eight-resort training-camp screen. Map
 selection, photos, quality grades, sliders, prices and feedback use the Original
 assets and verified numeric rules. The renderer accepts the explicit reference

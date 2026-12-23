@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.7
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This patch fixes national-team desk screens and two small interface details
 reported by testers. It requires the player's own game installation. Extended
 development remains separate in

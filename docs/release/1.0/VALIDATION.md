@@ -1,5 +1,7 @@
 # OpenBMH 1.0 validation
 
+[Deutsch](VALIDATION.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 Scope: recorded automated/original-data checks. Exact final source revision and native platform build records accompany the published release.
 
 - Linux x64 Release build: all targets compiled.

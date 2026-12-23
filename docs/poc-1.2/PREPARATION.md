@@ -1,5 +1,7 @@
 # Owned lineup, pitch, tactics and training
 
+[Deutsch](PREPARATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The development desktop now routes the Original lineup, tactics and training menus through the typed Session. Opening a menu stages its Original entry effects and a new owner revision, constructs its renderer, then publishes the staged session. Menu commands require the actual pending UI request and active manager/club/revision. Failed UI construction, stale requests or denied commands preserve the accepted session. Closing a player card does not release its parent menu owner.
 
 ## Shared calculations and canonical state

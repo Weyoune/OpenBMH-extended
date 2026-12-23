@@ -1,5 +1,7 @@
 # Original mailbox integration
 
+[Deutsch](MAILBOX.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed desktop's Original newspaper shortcut (kind63) opens the existing
 `MailboxScreen`. It uses the verified reference image supplied by the typed
 session, the existing atlas/font and the active manager's projected messages.

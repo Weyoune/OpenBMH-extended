@@ -1,5 +1,7 @@
 # Disabled national Source draw carry
 
+[Deutsch](INACTIVE_NATIONAL_DRAW.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Native European setup draws the national field even when international play is
 disabled. Schema41 retains this unsimulated scratch separately from real national
 campaigns. It stores the current field, Source layout bases and untouched

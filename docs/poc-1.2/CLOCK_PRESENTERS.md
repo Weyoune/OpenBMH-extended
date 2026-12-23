@@ -1,5 +1,7 @@
 # Typed clock presenters
 
+[Deutsch](CLOCK_PRESENTERS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `make_world12_clock_hooks(backdrop, active_seat)` builds the synchronous native
 presenters for the typed day owner. The caller supplies the canonical last/active
 desk seat explicitly. The factory does not advance a day or publish a snapshot;

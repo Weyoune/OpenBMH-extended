@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.10
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This release adds the transfer market search dialog, fixes the "Angebot" button
 of the poaching dialog and corrects the asking price shown in the market. It
 requires the player's own game installation. Extended development remains

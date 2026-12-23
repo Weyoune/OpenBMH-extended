@@ -1,5 +1,7 @@
 # Third-party notices
 
+[Deutsch](THIRD_PARTY_NOTICES.de.md) · **English** · [Documentation index](docs/INDEX.md)
+
 OpenBMH's own code and documentation use GPL-3.0-only. This does not replace the licenses of the components below. Their upstream copyright and permission notices remain in the source and in [docs/licenses](docs/licenses/README.md). The original game's executable, data, graphics, text and audio are supplied separately by the player and are not licensed or distributed by this project.
 
 | Component | Version used by the build | License | Included notice |

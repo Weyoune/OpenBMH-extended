@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.13
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This release returns the stadium to the size of the original and carries a large
 internal clean-up. Apart from the stadium the game plays exactly as
 [1.0.12](../1.0.12/RELEASE_NOTES.md): the same careers, turn by turn, and the same

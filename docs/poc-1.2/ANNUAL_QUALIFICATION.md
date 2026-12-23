@@ -1,5 +1,7 @@
 # Annual European qualification boundary
 
+[Deutsch](ANNUAL_QUALIFICATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `stage_annual_qualification` returns an unpublished packet bound to the exact
 paid-awards closing snapshot. It requires every active league's actual results
 and round cursor, the enabled countries' completed domestic programmes and all

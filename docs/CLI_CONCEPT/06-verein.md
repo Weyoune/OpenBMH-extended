@@ -1,5 +1,7 @@
 # Club management
 
+[Deutsch](06-verein.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Club windows share the same session actions as the graphical client. Read a projection, choose current identifiers, apply an action and inspect its result before using a stale row or price again.
 
 ## Squad, tactics and training

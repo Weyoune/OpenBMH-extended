@@ -1,5 +1,7 @@
 # Executable and runtime layout constants
 
+[Deutsch](EXECUTABLE_LAYOUT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 OpenBMH reads the executable image supplied with the user's game installation.
 The compatibility adapters bind fields in that image's loaded address space.
 The declarations in [`executable_layout.hpp`](../../src/formats/executable_layout.hpp)
@@ -1967,6 +1969,7 @@ declarations change. Game text, resort, image and audio fallbacks belong outside
 | `Weekly_FacilityDamage_TextPointer5` | `0xaeed4` | German-compatible image / runtime field |
 | `Weekly_Fail_TextPointer` | `0xaee20` | German-compatible image / runtime field |
 | `Weekly_InterestedManagers_RuntimeField` | `0xa2544` | German-compatible image / runtime field |
+| `WeeklyManagerStatusQuestion` | `0xa11a4` | German-compatible image / runtime field |
 | `Weekly_ManagerOffers_TextPointer` | `0xaef90` | German-compatible image / runtime field |
 | `Weekly_ManagerOffers_TextPointer2` | `0xaef94` | German-compatible image / runtime field |
 | `Weekly_ManagerOffers_TextPointer3` | `0xaef98` | German-compatible image / runtime field |

@@ -1,5 +1,7 @@
 # Annual title identities and retained history
 
+[Deutsch](ANNUAL_ARCHIVE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 World schema40 adds optional `annual_title_archive`. A fresh confirmed career
 establishes a known empty archive. Older snapshots retain unknown history. Each
 retained season contains canonical league/country/competition identities and

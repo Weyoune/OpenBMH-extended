@@ -1,5 +1,7 @@
 # Initial multi-manager desktop cursor
 
+[Deutsch](MANAGER_LOOP.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed first-event runtime now retains `manager_position` as well as the already shuffled `manager_order`. A normal advance/kickoff request from the current Original desktop stages the next manager's pre-match offer and DeskDate entry, validates a replacement desktop, then publishes the Session/UI together. It neither reshuffles the order nor advances the date/calendar/results. Every manager retains their own layout, prestige, options, crest and squad.
 
 The controller requires the exact pending desktop request; the Session checks its active projected manager, revision and absence of a preparation modal. Stale/replayed commands, resource failures and denied transitions keep the prior snapshot/revision. Saving mid-loop retains the actual position; resume reopens that owner without replaying earlier desks. S8 adds the byte to event framing; S4–S7 remain readable, with pre-S8 initial events beginning at position zero. WORLD12 JSON stays version 15.

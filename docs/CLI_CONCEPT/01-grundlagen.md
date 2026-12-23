@@ -1,5 +1,7 @@
 # Console syntax and responses
 
+[Deutsch](01-grundlagen.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The console runs command blocks against one career session. Start it with `openbmh_cli --console --data "path/to/game" --saves "path/to/saves"`. This language is distinct from the narrower JSON request protocol used without `--console`.
 
 ## Input

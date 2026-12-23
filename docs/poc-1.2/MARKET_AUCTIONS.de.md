@@ -1,0 +1,23 @@
+# Auktionen
+
+**Deutsch** · [English](MARKET_AUCTIONS.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+`process_market_auctions` instruiert den bestehenden Core `transfer_list_countdown` / `decide_bids` / Settlement Pfad für jede belegte reguläre Zeile in physischer Reihenfolge. Es unterstützt normalen Countdown, Ablauf ohne Gebote, Saison-Ende-Abrechnung, AI / menschliche Verkäufer und Käufer, gewöhnliche freie Agenten und ausgehende Kredite. Es erstellt keine neuen Gebote, erneuert monatliche Angebote, gibt Kredite zurück oder fördert den Kalender.
+
+Jede Zeile erhält einen begrenzten Arbeitsbereich, der die menschlichen Manager, Verkäufer und Bieter enthält. Explizite zusätzliche Spieler- / Namensangaben stellen kostenlose Agenten, bestehende Kreditparteien, Eigentümervorstände und Marken dar, ohne Clubs oder Listen zu erstellen. Benannte Extra-Clubs erwerben keine fiktiven Kader. Ihre bestehende menschliche Match-Geschichte bleibt erhalten. Globale Identifikatoren geben niemals gepackte Felder ein.
+
+Menschliche Auswahl- und Bestätigungshaken sind obligatorisch, wenn die gemeinsame Routine sie benötigt. Ein Selektor kann explizit ablehnen; fehlende / abgesagte Moderatoren lehnen die inszenierte Phase ab. Der Anrufer liefert den aktuellen globalen Manager, wenn kein gespeicherter Desktop ihn besitzt. Menschliche Einkäufe erfordern eine explizite Zuteilungsbeobachtung. Ursprüngliche bezahlte konten/verweigerung/blockierte ergebnisse werden beibehalten; eine gelöschte auflistung bedeutet nicht, dass ein spieler bewegt wird. Die eigentliche Liste stellt Bewegung her.
+
+Eine erfolgreiche Übertragung kann genau die Verkäufer- / Käufermitgliedschaft des Subjekts ändern. Free-Agent-Akquisition räumt seinen genauen 80/20 Pool-Slot. Andere Pool-Slots bleiben an Ort und Stelle, passen native Entfernung und Erhaltung später zufällige Auswahlpositionen. Die Weltvalidierung akzeptiert daher Freipool-Löcher, während fehlende oder mehrfach besessene Spieler abgelehnt werden. Die serialisierten Array-Dimensionen und die äußere S9-Rahmenung bleiben unverändert. Eine Free-Agent-Transfer-Historie-Gegenpartei ist ein explizit ungültiger / No-Club ID und kein erfundener Club.
+
+Der Adapter behält Konten, den vollen taktischen / Manager-Status, Transfersalden und die von der Quelle generierte Geschichte, persistente Post, Kreditparteien / Monate und Schnappschüsse mit menschlichen Eigentümern mit expliziten globalen Markenreferenzen. Es erfindet keine Geschichtsreihe, in der der Kern keine geschrieben hat. Bestehende Menschen-Darlehen erfordern ihre Eigentümer Boards; fehlende Boards können nicht stillschweigend Kreditlimits zurücksetzen. Bestehende Kredit-Order wird beibehalten und neue Kredite angehängt. Die physische Lochbearbeitung für zukünftige monatliche Renditen bleibt Teil der Return-Lifecycle-Integration.
+
+AI Käufer ausländische Quotenschecks lesen Sie jetzt das geplante tatsächliche Land. Legacy-Staaten behalten ihre gewöhnliche Positionsland-Lookup. Stale Callback-Änderungen werden vor der Veröffentlichung der gesamten Phase und beider zufälligen Streams erkannt.
+
+Die Validierung umfasst AI-Transfers, menschliche Abnahme / Stornierung und fehlende Selektoren, native Freiagentenpoollöcher, Kredite an AI und menschliche Käufer, Snapshots für menschliche Eigentümer, nachfolgende Verkaufsbehalte frühere Kredite, Ablehnung von fehlenden Boards / Allokatoren, von Allokatoren blockierte bezahlte Ergebnisse, Quotenland-Mapping, Ablauf / Saisonende-Handling, eigene Mitteilungen, Snapshots und Erhaltung der Historie von Extra-Name-Referenzen.
+
+Sechzig kontrollierte Full-Core-Fälle vergleichen 48 Züge und 18 Kredite. Dazu gehören AI↔human, human↔human und Free-Agent-Transaktionen, Full Player/Cards/Bonus-Status, kanonische Listen und Pool-Slots, vollständige Manager-Records, Transfer-Historie, Kredit-Metadaten/Eigentümer-Boards, Mailbox, sowohl RNG-Streams als auch Snapshots. Der hinzugefügte zweite Manager enthält explizit natives Jugend- / Umgebungsgedächtnis, und tatsächliche Manager-Team-Mappings werden verwendet, nachdem die ursprünglichen Karriere-Setup-Clubs neu gemischt wurden. Dies sind Service-Fixes, keine kompletten gespielten Karrieren oder neue DOS-Aufnahmen. Twenty-four predecessor/current complete Core economic weeks remain byteidentical.
+
+Die gewöhnliche Auktion GUI ist immer noch nicht an den täglichen Besitzer gebunden. Monatliche Listing-Erneuerung, Kreditrückgaben und allgemeines Event / Datumseigentum müssen folgen, bevor eine vollständige spielbare 1.2 beansprucht wird.

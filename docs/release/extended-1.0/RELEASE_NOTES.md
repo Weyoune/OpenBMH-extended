@@ -1,5 +1,7 @@
 # OpenBMH-Extended 1.0 Beta
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 The first shared German/English career release retains the Classic interface
 and match calculations. It is a separate game line from
 [OpenBMH Classic](https://github.com/Weyoune/openbmh).

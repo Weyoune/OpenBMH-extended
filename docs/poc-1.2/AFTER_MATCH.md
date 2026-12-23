@@ -1,5 +1,7 @@
 # 1.2 AI post-match processing
 
+[Deutsch](AFTER_MATCH.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `simulate_and_settle_ai_league_match` adds the existing `process_group` path to actual scoring: club records/streaks, morale and player development/card/absence handling. The scoring-only API remains available and does not silently acquire these effects.
 
 `simulate_and_settle_ai_league_round` runs a complete scheduled league round as one Original match group on a shared minute clock. After every eligible fixture reaches full time, the group's post-match processing runs with the Source kickoff exclusions. It does not simulate and settle individual fixtures one after another. RNG counts belong to the whole round; per-fixture counters are not invented. Conditions share one date/month, referee table and presentation policy, while each fixture retains its supplied weather/referee/attendance.

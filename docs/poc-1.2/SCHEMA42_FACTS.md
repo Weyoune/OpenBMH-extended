@@ -1,5 +1,7 @@
 # National known facts and inactive club state
 
+[Deutsch](SCHEMA42_FACTS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Schema42 owns the national-only startup receipt, view preferences and desktop
 layout introduced during development, and the optional Source national-account
 words `investment_balance` (+0x324) and `depreciation` (+0x30c). These financial

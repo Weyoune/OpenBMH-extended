@@ -1,5 +1,7 @@
 # Owned friendly planning
 
+[Deutsch](FRIENDLY_PLAN.de.md) · **English** · [Documentation index](../INDEX.md)
+
 CareerSnapshot retains a separately owned FriendlyPlan. Missing older planning
 history stays unknown; fresh Source initialization verifies the empty native
 planner before creating a known empty plan. An actual annual calendar reset can

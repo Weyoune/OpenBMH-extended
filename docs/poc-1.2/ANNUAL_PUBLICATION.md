@@ -1,5 +1,7 @@
 # Owned annual publication
 
+[Deutsch](ANNUAL_PUBLICATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The club-career transaction is `app/world12_annual_transition`. It accepts only
 an exhausted, paid closing season whose real closing desks have committed the
 saved `annual_transition` phase. Closing sponsor goals and offers belong to those

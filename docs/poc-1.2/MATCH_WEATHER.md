@@ -1,5 +1,7 @@
 # Authoritative weather and referee resources
 
+[Deutsch](MATCH_WEATHER.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The preparation primitive exposes the same Core month/region temperature table,
 two weather draws, unsigned-byte snow rule and referee selection as native
 matchday setup. Native preparation delegates to this primitive without changing

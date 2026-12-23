@@ -1,5 +1,7 @@
 # Classic-plus-1 profile
 
+[Deutsch](FORMAT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 This opt-in experimental profile keeps the Classic competition types and indexed artwork formats. It is not a DOS patch. The original executable is read only; verified dimension data and the expanded calendar are prepared in memory. Unmarked installations retain Classic dimensions and save identity.
 
 ## Discovery and dimensions

@@ -1,5 +1,7 @@
 # Console reference
 
+[Deutsch](README.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `openbmh_cli --console` provides a window-oriented command language over the same career session used by the graphical game. It supports interactive use, scripts, independent manager clients and alternative frontends. It is separate from the smaller [JSON request protocol](../protocol.md) selected without `--console`.
 
 ```sh

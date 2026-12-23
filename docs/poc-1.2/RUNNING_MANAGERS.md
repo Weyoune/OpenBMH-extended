@@ -1,5 +1,7 @@
 # Joining a running shared career
 
+[Deutsch](RUNNING_MANAGERS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The original desktop's **Neuer Sp.** opens the existing setup and manager
 selection screens. One to four human managers are supported. An entire sequence
 of new managers is staged and publishes once; cancelling discards it and its

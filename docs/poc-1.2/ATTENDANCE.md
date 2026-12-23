@@ -1,5 +1,7 @@
 # Gate income, attendance records and prepared-match receipts
 
+[Deutsch](ATTENDANCE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 World schema 25 retains known attendance history in ManagerMatchState: nineteen
 league crowds/prices/catering words, category totals, record values/dates and
 explicit global opponent identities. The league income/total-gate and monthly

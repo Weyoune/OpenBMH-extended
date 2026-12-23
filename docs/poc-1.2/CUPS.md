@@ -1,5 +1,7 @@
 # Country-owned domestic cup stages
 
+[Deutsch](CUPS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The 1.2 adapters now cover domestic entrant selection, original draw algorithms and atomic score/stage progression. They are not yet the application's complete cup simulation path: match simulation, human-manager effects and other competition/economy ownership still need integration.
 
 ## Source rules and ownership

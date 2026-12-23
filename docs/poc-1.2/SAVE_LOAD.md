@@ -1,5 +1,7 @@
 # Typed graphical save and load
 
+[Deutsch](SAVE_LOAD.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The development SDL entry now uses the Original file dialog for typed O1.2 snapshots. Save/load icons on the desktop and the setup load button route to the typed owner before any legacy file handler. Ordinary Classic directories retain their existing constructors and file path.
 
 ## Resume without career generation

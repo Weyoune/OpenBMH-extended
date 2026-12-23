@@ -1,5 +1,7 @@
 # Unpublished next-season fields and opening services
 
+[Deutsch](ANNUAL_NEXT_FIELDS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `stage_annual_fields` installs the actual completed-season qualification receipt's
 next-European entrants/fields/holders, completed country titles, and real fresh
 European programmes. It does not rerun year-zero selection. Domestic cup fields

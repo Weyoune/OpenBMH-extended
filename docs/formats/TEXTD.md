@@ -1,5 +1,7 @@
 # Text database: `TEXTD.BLK` / `TEXTE.BLK`
 
+[Deutsch](TEXTD.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `src/formats/textd.cpp` reads a seven-byte header followed by consecutive NUL-terminated legacy strings.
 
 | Offset | Type | Meaning |

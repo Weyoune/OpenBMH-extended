@@ -1,5 +1,7 @@
 # International-league POC
 
+[Deutsch](STATUS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Working branch: `poc/1.1-international`, based on `v1.0.2`. Stable main remains separate.
 
 Implemented:

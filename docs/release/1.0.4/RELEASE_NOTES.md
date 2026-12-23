@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.4
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This Classic patch release includes the desktop, save and advertising fixes
 added after 1.0.3. It requires the player's own supported game installation.
 Extended development remains separate in

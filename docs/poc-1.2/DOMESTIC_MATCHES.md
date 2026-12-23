@@ -1,5 +1,7 @@
 # Domestic cup calculation and dated publication
 
+[Deutsch](DOMESTIC_MATCHES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The common bounded match runner now accepts verified domestic knockout legs as
 well as league rounds. It reuses Core team preparation, side ratings, minute
 phases, extra time, shootouts, morale, player development and manager records.

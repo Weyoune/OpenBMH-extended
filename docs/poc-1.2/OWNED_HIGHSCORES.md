@@ -1,5 +1,7 @@
 # Typed highscore account ownership
 
+[Deutsch](OWNED_HIGHSCORES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Extended typed highscore calculations use the actual manager being scored for
 assets, deposits, loans, shares and funds. This is an explicit correctness policy:
 Original's seasonal callback accidentally uses the unused `manager_count` slot,

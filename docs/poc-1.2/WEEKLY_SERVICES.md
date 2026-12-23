@@ -1,5 +1,7 @@
 # Atomic weekly services and monthly listing renewal
 
+[Deutsch](WEEKLY_SERVICES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `process_weekly_services` publishes the complete existing weekly sequence as one
 transaction: manager offers/facilities/advertising, auction countdown/settlement,
 new global bids, player recovery/injuries, manager settlement, familiarity decay

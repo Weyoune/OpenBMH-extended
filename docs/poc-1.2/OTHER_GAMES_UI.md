@@ -1,5 +1,7 @@
 # Other games: mixed BMH/FLTD layout
 
+[Deutsch](OTHER_GAMES_UI.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The 1.2 overview keeps the Original 320×240 surface and two columns of four competition controls:
 
 | Left | Right |

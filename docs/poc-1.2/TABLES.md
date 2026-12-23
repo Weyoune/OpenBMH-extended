@@ -1,5 +1,7 @@
 # Owned country league tables
 
+[Deutsch](TABLES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Desktop menu 0 now opens the existing Original `LeagueTableScreen` through the
 typed Session. It displays the player-visible 18- and 20-team leagues with fixed
 Original row spacing, saved results, current/previous ranks, form and human-team

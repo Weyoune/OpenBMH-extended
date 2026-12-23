@@ -1,5 +1,7 @@
 # Owned live menus
 
+[Deutsch](LIVE_MENU_BINDING.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The native Extended match presenter uses the existing Original live board,
 scenes, lineup/pitch, tactics, family tables and settings renderers. A staged
 match callback supplies the actual post-attendance career snapshot. The

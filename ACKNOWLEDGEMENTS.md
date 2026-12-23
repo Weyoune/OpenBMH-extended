@@ -1,5 +1,7 @@
 # Acknowledgements
 
+[Deutsch](ACKNOWLEDGEMENTS.de.md) · **English** · [Documentation index](docs/INDEX.md)
+
 OpenBMH recognises the programmers, artists, musicians, designers and other contributors who created *Bundesliga Manager Hattrick* and *Football Limited*. Their work is the reason this reconstruction exists. The credits in the original games remain the authoritative record of their contributors.
 
 The *Bundesliga Manager Hattrick* credits name Werner Krahe and Jens Onnen among the original contributors. We thank them and the wider teams behind both games.

@@ -1,5 +1,7 @@
 # Savegame container: `.FBM`
 
+[Deutsch](FBM.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `src/formats/fbm.cpp` reads the outer container. `src/formats/savestate.cpp` splits the decoded state; `src/game/save.cpp` writes the normal save representation. Saving goes through `CareerSession` so the manager, phase and committed state are validated.
 
 ## Container layout

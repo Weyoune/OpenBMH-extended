@@ -1,5 +1,7 @@
 # Platform notes
 
+[Deutsch](BUILD_PLATFORMS.de.md) · **English** · [Documentation index](INDEX.md)
+
 [BUILDING.md](BUILDING.md) contains Windows, Linux and macOS build commands. C++20, CMake and platform SDKs are required. macOS command-line builds need Apple's Command Line Tools, not the complete Xcode application.
 
 A successful cross-build, source review or Linux run does not establish a native Windows/macOS result. Release notes must state which packaged platforms were actually validated. Packaging is separate from compilation: check runtime dependencies, writable save directories, file dialogs, Unicode paths, display scaling and audio on the target platform.

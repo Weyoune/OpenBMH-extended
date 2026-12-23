@@ -1,0 +1,23 @@
+# Wöchentliche Berechnungen
+
+**Deutsch** · [English](WEEKLY_SERVICES.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+`process_weekly_services` veröffentlicht die komplette wöchentliche Sequenz als eine Transaktion: Managerangebote/-einrichtungen/Werbung, Auktions-Countdown/-Abrechnung, neue globale Gebote, Spieler-Wiederherstellung/-Verletzungen, Manager-Abrechnung, Vertrautheitsverfall und menschliches Training. Es aggregiert die tatsächlichen Ziehungszahlen aus jeder Phase. Ein abgesagter Moderator, ein fehlgeschlagener späterer Phase oder ein externer Eigentümerwechsel verwirft die gesamte inszenierte Woche, einschließlich früher akzeptierter Entscheidungen und Transfers.
+
+Der anrufer besitzt weiterhin den quellwochentag, aktuelle wettbewerbsbeziehungen, aktiven globalen manager, interaktive präsentanten und jeden folgenden monatswechsel. Der Wrapper kann kein Datum vorziehen, die monatliche Abrechnung ersetzen oder allgemeines gespeichertes Ereigniseigentum implementieren. Alle Präsentationsoptionen bleiben explizit.
+
+Der längere Integrationsvergleich fand einen Transfer-News-Bug: Die Interessierte-Manager-Routine leitete Ligen aus temporären lokalen Teamzahlen ab. Typisierte Workspaces vergleichen nun das tatsächliche Land und die Division von Manager, Verkäufer und Käufer. Unabhängige internationale Überweisungen sickern nicht mehr in die Mailboxen der inländischen Manager. Gewöhnliche Legacy-Lookups behalten ihr bestehendes Verhalten.
+
+`renew_monthly_market` liefert den neu auflistenden Teil von `month_change`: Allokation nach aktueller Belegung / Free-Pool-Zahlen, berechtigte kostenlose Agenten in physischer Reihenfolge, wechselnde Clubauswahl und Source-Positionsquoten, Bewertung / Prozentsätze, erste kostenlose reguläre Slots und übereinstimmende Suchprofilnachrichten. Es wird nicht umgestaltet Saison Mitgliedschaften oder bewegen Spieler. Bestehende Angebote, Gebote, Poollöcher und der Marktparitätsschalter bleiben intakt.
+
+Alle aktuellen 1,2 Kaderkapazitäten sind24, einschließlich internationaler Clubs. Die Listing-Routine verwendet daher die Source Large-Squad-Grenze für die komplette Club-Sammlung, wobei der Fallback mit Small-Request und seine unterschiedlichen gewünschten Positionszählungen erhalten bleiben. Ein fremdes land allein macht a24-slot-club nicht zu einem kleinen kader oder fügt eine kleine club-bewertungsprämie hinzu.
+
+Nationaler Schutz wird als expliziter Global Player IDs bereitgestellt. Bestehende ausgeliehene oder gelistete Spieler sind ausgeschlossen. Wenn eine Reservierte-Rückgabe-Zählung die Auswahl an einen leeren physischen Ort führt, wird kein Player0FFF-Datensatz gelesen; dieser Ort ist nicht verfügbar und ein nicht darstellbarer endgültiger Quellversuch lehnt die inszenierte Phase ab. Menschliche Clubs werden nicht automatisch aufgeführt. Die Suchnachrichten verwenden den freigegebenen Core-Matcher und werden in der persistenten Mailbox gespeichert. Beide Helfer behalten die bestehenden world18/äußeren S9-Schemata bei und lehnen späte Zustandsänderungen vor der Veröffentlichung ab.
+
+Die Validierung umfasst einen Determinismus von einer ganzen Woche, ein Rollback nach einem früheren Vorfall, aber eine fehlgeschlagene Auktionsbestätigung, späte Rückrufänderungen, Wide-ID / Holly-Free-Pools, monatliche Listing-Invarianten, Snapshots, Schutz-Kontext-Validierung und die Regression von nicht verwandten Transfer-Nachrichten.
+
+Der kontrollierte Vergleich der Ist-Daten führt acht unabhängige Acht-Pass-Sequenzen aus: 64 vollständige Core-Transaktionen mit wöchentlichem Training passen zum Spielerstatus, alle Vereinspläne, vollständige menschliche Konten / Boards / Karrierestatus, Post, aggregierte Ziehungen und gespeicherte Snapshots. Termine und Wettbewerbskontext werden in diesen Service-Fixes bewusst festgelegt: Dies sind nicht64 gespielte Wochen oder komplette Karrieren. Zwölf monatliche Listenvergleiche generieren96 Einträge mit vollen, holzigen und knappen kostenlosen Pools; Themen, Eigentümer, Zitate, Parität, Suchnachrichten, RNG und Snapshots Übereinstimmung. Twenty-four frozen-baseline/current legacy economic-week outputs remain byteidentical. Es wird keine neue Original DOS-Aufnahme beansprucht.
+
+Monatliche Dienstleistungen, einschließlich Werbeablauf, Kreditrückgaben, Manager-Abrechnung / Verträge und Fonds / Kredite, werden jetzt durch das separate Atom [monthly service transaction](MONTHLY_SERVICES.de.md) zusammengesetzt. Allgemeine gespeicherte Ereignisse/tägliche Progression und GUI-Bindung bleiben offen. Ein Playable1.2-Release muss diese Pfade in der eigentlichen Anwendung nachweisen.

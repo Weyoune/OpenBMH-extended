@@ -1,5 +1,7 @@
 # Tables and information windows
 
+[Deutsch](05-information.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Information windows expose league tables, fixtures, strengths, player cards, honours, other competitions, calendars and statistics. Choose a league or competition using the current view's options; avoid assuming that all editions have the same names or tournament structure.
 
 A club's master identity and current runtime position differ. Use the identity returned for the intended action rather than reusing a row from another table. Sorting, range and home/away filters affect the current view; they do not rewrite the competition's saved result history.

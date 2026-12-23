@@ -1,5 +1,7 @@
 # National presentation flags
 
+[Deutsch](NATIONAL_STATISTICS_FLAGS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Unreleased schema42 extends the existing optional national `view_preferences`
 payload with `statistics_flags`: null, or an object with independent nullable
 `statistics` and `player_statistics` byte values. These own Original Flags0/2

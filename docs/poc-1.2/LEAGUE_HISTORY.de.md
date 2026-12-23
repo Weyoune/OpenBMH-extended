@@ -1,0 +1,13 @@
+# Ligageschichte
+
+**Deutsch** · [English](LEAGUE_HISTORY.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+Jede engagierte gewöhnliche Ligarunde veröffentlicht nun das jährliche Ligapositionsbyte des echten Managers und die bekannte 38-Einstiegsstärke / Rangreihe, bevor sie ihr Datum abgibt. Die Tagestransaktion schreibt zuerst die komplette kanonische Ergebnischarge, berechnet die tatsächliche Quellenwertung mit Punktabzügen und durchquert dann die physischen Clubs jeder abgeschlossenen Liga in Ticketbestellung. Es ruft die vorhandenen Core `store_season_position` und `store_strength_history` Writer in ihrer ursprünglichen Reihenfolge für jeden teilnehmenden menschlichen Manager auf.
+
+Ein begrenzter Ein-Club-Arbeitsbereich enthält nur die tatsächlichen 24-Listenplätze, echte Spielerattribute, Teammoral, kanonischen Rang nach der Runde und die gespeicherte Geschichte des Managers. Es gibt keine zufällige Berechnung, Lineup-Automatisierung, simulierte Punktzahl oder Kalendervorschuss in diesem Adapter. Es kopiert nur die bekannte 150-Byte-Saisongeschichte und die bekannten Stärke / Rang-Arrays und Zählung. Andere Managerdaten, alte Cup / europäische Geschichte und unabhängige Manager bleiben im Besitz ihrer bestehenden Transaktionen. Fehlende ältere Geschichte bleibt unbekannt. Die 38-Eintrittsverschiebung von Source und der aktuelle Slot49 für lange Karrieren bleiben unverändert; Der jährliche Fensterrollover hat einen separaten Eigentümer.
+
+Deutsche Parallel Regionalligen teilen sich die 18-Positionen-History-Band. English visible tiers use actual20-position bands0/20/40/60. Der geerbte rohe FLTD-Caller enthält nach seinem vierten physischen Tier-Start immer noch die deutsche Literal18-Anpassung; das Alias für englische Divisionen. Die getippte englische Kodierung korrigiert absichtlich diesen engen Fall, während das Legacy-Verhalten erhalten bleibt. Ein bestehender interner 10-Club-Manager, der in einem älteren Entwicklungs-Snapshot vorhanden ist, zeichnet seinen tatsächlichen Rang in der 80er-Band auf; Dies macht diese interne Liga nicht wählbar oder erfindet einen Manager oder eine gespielte Geschichtsreihe.
+
+Synthetische Native Vergleiche üben deutsche und englische Post-Runde Verarbeitung, volle Manager-Geschichte, 38-Einstieg Rollover, Saison 50, die explizite englische Kodierung Korrektur, gepaart regionale Ligen, spärliche kanonische Sitze und tatsächliche interne Liga-Eigentümer. Tagsveröffentlichung, Wiederholungs-/Revisionsverweigerung, unbekannte Aufbewahrung und vollständiges Speichern/Reloaden werden überprüft. Es gibt keine Änderungen am RNG-Stream.

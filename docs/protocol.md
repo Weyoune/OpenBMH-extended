@@ -1,5 +1,7 @@
 # JSON Lines request protocol
 
+[Deutsch](protocol.de.md) · **English** · [Documentation index](INDEX.md)
+
 `openbmh_cli` without `--console` offers a small JSON request adapter for a single `app::CareerSession`. It reads one JSON object per line and writes one response per line. `--text` is an interactive shorthand for this adapter. The broader window-oriented console and its `--json` output are a separate interface; use the [console reference](CLI_CONCEPT/README.md) for interactive questions, live matches and multiple manager clients.
 
 ```sh

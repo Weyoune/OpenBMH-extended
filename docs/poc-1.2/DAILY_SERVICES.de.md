@@ -1,0 +1,15 @@
+# Tägliche Berechnungen
+
+**Deutsch** · [English](DAILY_SERVICES.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+`process_daily_services` komponiert Finance und die Source `DayStepRest`-Sequenz für ein Datum, das der Anrufer bereits fortgeschritten ist. Es erfordert das genaue vorherige Datum, die Saison, die verifizierte installierte Kalenderepoche und eine explizite Veranstaltungs- / Klartagsrichtlinie. Stale Uhren scheitern vor der Verarbeitung. Der vollständige Kandidat, die Konten und beide zufälligen Streams werden zusammen veröffentlicht; ein späterer wöchentlicher / monatlicher Fehler führt auch zu einer Zurücknahme der früheren täglichen Zins- oder Aktienaktualisierung.
+
+Plain-Day-Eintrag führt seine Bestandsaktualisierung und Zinsen durch. Event-Eintrag führt Interesse aus. Am vorherigen Wochentag wird dann das Training ausgewählt; die wöchentliche Phase am Donnerstag behandelt auch Angebote, Auktionen, Gebote, Spieleraktualisierungen und Konten vor dem Training. Ein geänderter Monat folgt dem Training mit der kompletten monatlichen Transaktion. Aktuelle Wettbewerbsbeziehungen und menschliche Entscheidungsmoderatoren bleiben Caller-Besitz.
+
+Die Source `next_event`-Schleife führt nach dem `DayStepRest` eines Ereignisses eine zusätzliche Bestandsaktualisierung durch, bevor der Kalender überprüft wird. Dies ist getrennt von den oben genannten Dienstleistungen. `post_event_stock_pending` identifiziert diese Grenze; `update_daily_stock_market` implementiert den Tick, ohne Interesse oder Training zu wiederholen. Wenn das neue Datum ruhig ist, hat der folgende Schritt einen eigenen Aktienhaken. Umgekehrt kehrt der Saisonendschalter vor dem zusätzlichen Tick zurück.
+
+Der Helfer macht keinen Vormarsch, bereitet kein Spiel vor, sucht die nächste Veranstaltung, öffnet einen Schreibtisch, gibt einen Nationaltrainer zurück oder gibt jährliche Auszeichnungen aus. Der zukünftige gespeicherte Progressionsbesitzer muss diese Aktionen atomar mit diesen Diensten zusammenstellen; er darf Termine nicht überspringen. Es ist kein GUI Day-Advance Fallback aktiviert.
+
+Synthetische Überprüfungen folgen 35 datierten Serviceschritten über Trainings-, Wochen- und Monatsgrenzen hinweg, behalten Snapshots, erzwingen den separaten Tick nach dem Event, stoppen diesen Tick am Saisonende und überprüfen den Rollback nach täglichen Finanzen, aber veralteten wöchentlichen Fakten. Siebzig Full-Core-Service-Vergleiche gehen über zwei separate 35-Tage-Fixes vor, indem Spieler, alle Dienstpläne, vollständige menschliche Boards / Accounts / Karrierestatus, Post, Aktien, Gesamtziehungen und gespeicherte Snapshots überprüft werden. Originale Club-Play-Flags sind explizit für dieses Orakel installiert. Die Fondsbeteiligungen sind in den datierten Fixtings Null; Die Dividendenkorrektur pro Inhaber erfolgt über separate monatliche Vergleiche. Matches und Kalendertermine werden in diesen Service-Fixes bewusst nicht gespielt. Es sind nicht zwei gespielte Monate oder eine qualifizierte spielbare Veröffentlichung.

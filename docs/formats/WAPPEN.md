@@ -1,5 +1,7 @@
 # IFF crest templates: `WAPPEN.LBM`
 
+[Deutsch](WAPPEN.de.md) · **English** · [Documentation index](../INDEX.md)
+
 OpenBMH does not load this file. Its crest renderer uses indexed [VGA](VGA.md) sheets. No authorship or redistribution permission for templates found alongside a game installation is implied by their filename.
 
 An IFF `FORM` of type `PBM ` can contain a `BMHD` bitmap header, an eight-bit RGB `CMAP`, optional application chunks and a `BODY` with chunky pixel indices. IFF lengths and header integers are big endian; chunks are padded to even boundaries.

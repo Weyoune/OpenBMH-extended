@@ -1,5 +1,7 @@
 # Monthly loan returns
 
+[Deutsch](LOAN_RETURNS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `return_monthly_loans` runs the shared monthly return kernel in canonical club
 order and physical roster order. It stages players, rosters, owner tactics-board
 snapshots, accounts, transfer history, messages and both random streams together.

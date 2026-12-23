@@ -1,5 +1,7 @@
 # Initial fixture positions and transfer market
 
+[Deutsch](INITIAL_MARKET.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `initialize_first_season_market` follows initial competition and manager-service preparation. It publishes the Source league-position shuffle, initial market, list parity, negotiation game-seed checkpoint, final W seed and one revision together. It does not advance the first day or attach a graphical desktop.
 
 Club/player identity and previously allocated cup/title identities stay fixed. Each league membership vector receives the Original random-swap sequence, including its repeated draw when the byte-sized position is unchanged. Actual fixtures then use those new positions. Global cup participants and holders continue to refer to the same clubs.

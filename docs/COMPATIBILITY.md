@@ -1,5 +1,7 @@
 # Compatibility decisions
 
+[Deutsch](COMPATIBILITY.de.md) · **English** · [Documentation index](INDEX.md)
+
 OpenBMH aims to preserve the familiar game while handling malformed input and unsafe edge cases explicitly. A reconstruction can remain faithful without reproducing a crash or pretending to implement an unknown path.
 
 - Names, text, graphics and compatible data tables come from the user's installation. The common gameplay implementation follows the documented Diamond 3.7 engine policy; original programme instructions are not executed or selected as separate engines.

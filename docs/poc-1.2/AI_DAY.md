@@ -1,5 +1,7 @@
 # Atomic AI league-day owner
 
+[Deutsch](AI_DAY.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `src/app/world12_ai_day.*` connects actual Original-derived AI scoring and after-match settlement to the typed calendar/results coordinator. It is a bounded league-only transaction, not the application's complete daily career transaction.
 
 ## Inputs and publication

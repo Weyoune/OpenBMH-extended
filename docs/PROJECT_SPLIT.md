@@ -1,5 +1,7 @@
 # Classic and Extended project split
 
+[Deutsch](PROJECT_SPLIT.de.md) · **English** · [Documentation index](INDEX.md)
+
 | Project | Repository | Version line |
 | --- | --- | --- |
 | OpenBMH Classic | [Weyoune/openbmh](https://github.com/Weyoune/openbmh) | 1.0.x, original-game reconstruction |

@@ -1,5 +1,7 @@
 # Original advertising contracts and spending
 
+[Deutsch](ADVERTISING.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed career opens the Original advertising screen for its active club
 manager. Boards, shirt sponsorship, television rights and the three spending
 controls use the existing Core offer, budget and merchandise functions. Native

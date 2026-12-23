@@ -1,5 +1,7 @@
 # Typed human-manager state
 
+[Deutsch](MANAGER_STATE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The first persistent human-manager state is the verified financial slice. It is separate from the still-pending tactical/live-match/complete-career adapter. Adding a financial state does not cause human clubs to be simulated as AI.
 
 ## Financial fields and Original behavior

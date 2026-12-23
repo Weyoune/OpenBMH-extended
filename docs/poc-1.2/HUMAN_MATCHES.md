@@ -1,5 +1,7 @@
 # Human league match calculation and day transaction
 
+[Deutsch](HUMAN_MATCHES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 World schema 9 stores optional human match policy/statistics: Source settings, tax/win bonuses, crowd pressure, goal-notice/deduction flags, staff ratings/history, streak/timing counters, recent fixtures/results, head-to-head results and designated takers. Historical club/player references are global IDs. Earlier worlds retain a missing state instead of being treated as initialized humans.
 
 The legacy career and typed initial-manager phase share the Source team-settings initializer. The match-state bridge reads/writes only verified fields, resolves references before writing, respects equal-ID history terminators and preserves head-to-head history outside a bounded workspace. Other manager/record bytes remain untouched.

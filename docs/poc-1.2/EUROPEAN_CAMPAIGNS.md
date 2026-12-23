@@ -1,5 +1,7 @@
 # Shared European club campaigns
 
+[Deutsch](EUROPEAN_CAMPAIGNS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The European campaign owner uses an independent `EuropeanCompetition` identity.
 European dates never masquerade as a country's `DomesticCup`, indoor tournament
 or national-team appointment. Germany and England share one campaign for each

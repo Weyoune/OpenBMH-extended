@@ -1,5 +1,7 @@
 # Interpreting saved game state
 
+[Deutsch](STATE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The [FBM container](FBM.md) contains fixed-order state blocks rather than a self-describing object graph. `src/formats/savestate.cpp` defines the physical layout; `src/game/state.hpp` and `state.cpp` provide semantic accessors. Keep those implementations as the single source of truth when adding a field.
 
 ## Manager records

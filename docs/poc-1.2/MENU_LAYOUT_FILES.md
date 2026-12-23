@@ -1,5 +1,7 @@
 # Original MEN layout files
 
+[Deutsch](MENU_LAYOUT_FILES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed desktop's final quickbar cell now opens the Original layout file
 chooser: left click saves, right click loads. Files remain exact 864-byte MEN
 payloads containing the active manager's 54 layout records. They are distinct

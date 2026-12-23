@@ -1,5 +1,7 @@
 # Scheduled manager desks
 
+[Deutsch](SCHEDULED_DESKS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The Session can now open a saved, prepared league or domestic-cup appointment
 as a manager desktop loop in all three game modes. Modes II/III prepare later-day
 unsolicited offers using current standings, loan/squad counts, retained bidder

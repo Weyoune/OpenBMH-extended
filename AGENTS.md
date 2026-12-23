@@ -1,6 +1,8 @@
 # Working on OpenBMH
 
-Start with [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture.md](docs/architecture.md). Use [docs/CONSOLE_CLIENTS.md](docs/CONSOLE_CLIENTS.md) when writing clients that operate the game.
+[Deutsch](AGENTS.de.md) · **English** · [Documentation index](docs/INDEX.md)
+
+Start with [README.md](README.en.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture.md](docs/architecture.md). Use [docs/CONSOLE_CLIENTS.md](docs/CONSOLE_CLIENTS.md) when writing clients that operate the game.
 
 ## Boundaries
 

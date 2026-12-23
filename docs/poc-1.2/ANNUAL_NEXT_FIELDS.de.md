@@ -1,0 +1,19 @@
+# Vorbereitung der nächsten Saison
+
+**Deutsch** · [English](ANNUAL_NEXT_FIELDS.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+`stage_annual_fields` installiert die tatsächlichen Qualifikationsquittungen für die nächste europäische Teilnehmer / Felder / Inhaber, abgeschlossene Ländertitel und echte frische europäische Programme. Es wird nicht wiederholt Jahr-Null-Auswahl. Inländische Cup-Felder verwenden die tatsächlichen Post-Exchange-Source-Slots / Ergebnisse und ausstehende Sanktionen. Der Super-Cup eines Landes wird nur für sein bekanntes tatsächliches Liga- / Hauptcup-Doppel ausgelassen. Die Teilnahmehistorie des Managers wird aus diesen realen Feldern aktualisiert.
+
+Die Fixture-Order verwendet den Shared Source Positions-Swap-Kernel und den Watcom-Stream. Ordentlicher Umfang behält `simulation_leagues`; behaltene inaktive Ursprungsligen nehmen nur teil, wenn ihre tatsächlichen physischen Aufzeichnungen im Besitz sind. Ihre Rang-/Ordnungsänderungen bleiben in `national_origins` und erzeugen keine aktiven Armaturen. Die alte Positionsgeschichte des Recruitments wird vom jährlichen Player-Lineage-Adapter separat beibehalten; eine neue Fixture-Order ist kein neuer Finaltisch.
+
+Der äußere Eigentümer behält abgeschlossene alte Kampagnenbelege für den physischen Namensraum vor dem Austausch. Es verwendet dann einen ruhigen, unveröffentlichten Arbeitsbereich und installiert nach dem Zurücksetzen des Spielers / Ergebnisses echte neue Indoor- / Regional- / Kalenderbesitzer. Gespeicherte Kampagnenvalidatoren werden nicht geschwächt, um nicht übereinstimmende alte Namensräume zu ermöglichen.
+
+`stage_annual_opening_services` behandelt die Tage von Source vom 1. Juli bis zum ersten Mittwoch nach dem realen History / Highscore / Längen-Handling. Es läuft direkte tägliche Interesse ohne Aktienkurs-Updates, echte menschliche Vertrautheit / Training auf seiner Quelle Wochentag Grenze, dann die echte neue Transferlisten-Zuweisung. Eine gültige Schleife vom ersten Mittwoch stoppt vor Mittwoch bis Donnerstag und bleibt innerhalb des 1...7.Juli, so dass sie keine weitere wöchentliche oder monatliche Grenze überschreiten kann. Eine abgeschlossene Karriere geht nicht in diesen Pass ein.
+
+Beide Outputs bleiben unveröffentlicht. Der endgültige Anwendungsbesitz umfasst weiterhin echte nationale Draw-Carry- / Coach-Arbeiten, abgeschlossene Titel-Archiv-Anhänge, externe Highscore-Update-Order, Kalender-Reset und Schließen / Öffnen von Schreibtischen, die sowohl mit zufälligen Streams als auch mit einem Umfang / Revisionsübergang veröffentlicht wurden. Autorisierte Komponententests sind keine gespielte Kalendersaison oder ein Beta-Release-Gate.
+
+`make_annual_calendar` liest die tatsächlichen deutsch-englischen Terminarrays, löscht Source Runtime Opening/Friendly/Replay Zellen und richtet ihre verifizierten Quellwochentage auf den realen ersten Mittwoch aus. Es füllt nie fehlende Daten oder produziert Übereinstimmungen. Beide Full League Kalender bleiben validiert.
+
+`make_annual_indoor_season` behält die tatsächlichen vorhergehenden Masters (oder seinen bekannten vorherigen Inhaber, als die Saison unterdrückt wurde), die tatsächlichen neuen amtierenden Ländertitel und die gespeicherte Quellkratzerlinie. Es schafft einen ungezeichneten Besitzer ohne alte Noten oder Trophäen. Echte Kratzreferenzen außerhalb des regulären Source-Namespace bleiben im Besitz von Club IDs; First-Draw-Arbeitsbereiche behalten diese Referenzen. Die abgeschlossene alte Kampagne verbleibt im äußeren Jahreseingang. Kalender-/Hall-Komponententests führen ein urheberrechtlich verfasstes Quellprogramm durch all30-Pässe, überprüfen dann den tatsächlichen Masters/Scratch-Transport, das Zurücksetzen von No-Templates, die Ablehnung von fehlenden Besitzern und die Codec-Retention. Sie beanspruchen keine abgeschlossene Kalendersaison.

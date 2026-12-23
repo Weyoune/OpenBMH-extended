@@ -1,5 +1,7 @@
 # Building OpenBMH
 
+[Deutsch](BUILDING.de.md) · **English** · [Documentation index](INDEX.md)
+
 Requirements: a C++20 compiler, CMake 3.24 or newer, Git and a supported build tool such as Ninja. The CMake project fetches pinned SDL2, miniz, 7-Zip C decoder and nativefiledialog-extended sources. Network access is needed on the first configure unless these dependencies are supplied locally. Nuked OPL3 is included in the source tree.
 
 ```sh

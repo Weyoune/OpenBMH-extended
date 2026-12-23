@@ -1,5 +1,7 @@
 # OpenBMH-Extended start artwork
 
+[Deutsch](START_SCREEN.de.md) · **English** · [Documentation index](INDEX.md)
+
 The project maintainer supplied this new start-screen artwork for use and
 repository distribution with this application. It is not extracted game content.
 The repository license applies to project artwork; original game assets remain

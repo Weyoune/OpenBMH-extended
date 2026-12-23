@@ -1,5 +1,7 @@
 # Pure saved competition views
 
+[Deutsch](COMPETITION_VIEWS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `ui::world12_cup_draw_notice` projects an already captured real domestic
 `CupDrawNotice` to the existing Original `CupDrawProjection`. It validates the
 saved stage, round and exact ordered fixtures, retains Source headers/eligibility/

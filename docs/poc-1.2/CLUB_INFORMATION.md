@@ -1,5 +1,7 @@
 # Owned club roster inspection
 
+[Deutsch](CLUB_INFORMATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Clicking a visible club in the typed “Other games” overview opens the existing
 Original `ClubInfoScreen`, with its Data A/Data B control and right-button exit.
 The overview retains its competition, round, participant window and display mode.

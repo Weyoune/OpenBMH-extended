@@ -1,5 +1,7 @@
 # Extended 1.0 Beta 2 milestone
 
+[Deutsch](CHANGES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 The three management features deferred in Beta 1 now use the existing Classic
 screens and shared saved transactions:
 

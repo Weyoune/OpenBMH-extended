@@ -1,5 +1,7 @@
 # Typed career initialization
 
+[Deutsch](INITIALIZATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 World schema 8 introduced the marker that records whether the fresh player pool has been initialized. It also retains an optional initial account baseline (starting capital and account flags). Older worlds leave these initialization fields absent/defaulted; they are not silently regenerated once managers or played records exist.
 
 ## Player pool

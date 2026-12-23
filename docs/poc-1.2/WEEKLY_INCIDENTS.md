@@ -1,5 +1,7 @@
 # Owned weekly offers, facilities and advertising
 
+[Deutsch](WEEKLY_INCIDENTS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `begin_weekly_managers` implements the first part of the shared weekly sequence:
 manager offers, facility ageing, facility damage and every-third-week advertising.
 It does not replace the following market, player, settlement, training and monthly

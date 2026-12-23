@@ -1,5 +1,7 @@
 # Owned statistics display flags
 
+[Deutsch](STATISTICS_FLAGS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Schema41's reserved `ManagerCareerState.statistics_flags` JSON slot now contains
 independent optional `statistics` and `player_statistics` bytes. They represent
 Source Flags offsets0 and2 respectively. A null/missing slot retains both as

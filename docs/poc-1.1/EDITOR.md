@@ -1,5 +1,7 @@
 # obdeddi 0.1.0
 
+[Deutsch](EDITOR.de.md) · **English** · [Documentation index](../INDEX.md)
+
 A small native Windows data editor for the standalone OpenBMH 1.1 COMMUNITY.OBD format. It uses Win32/common controls, not SDL, RmlUI or a browser. The model and archive-writing tests build on all supported platforms; the graphical editor is Windows x64 only.
 
 ## Use

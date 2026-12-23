@@ -1,5 +1,7 @@
 # Classic 1.0 backport audit
 
+[Deutsch](BACKPORTS.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 Baseline: v0.1.2. The release branch keeps the existing public history; the baseline restoration is an ordinary commit, not a force reset of main.
 
 | Later change | Decision |

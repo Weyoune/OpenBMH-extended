@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.12
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This release makes the buttons of the dialogs behave like the original: a button
 without a lasting state is drawn pressed while the mouse button is held. It also
 carries everything of [1.0.11](../1.0.11/RELEASE_NOTES.md) (the game from asset

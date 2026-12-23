@@ -1,5 +1,7 @@
 # Measurement against Diamond 3.7: matchdays, weekly processing, month change, season end
 
+[Deutsch](MEASUREMENT_3_7.de.md) · **English** · [Documentation index](INDEX.md)
+
 OpenBMH Classic follows the game and match engine of BMH 2026-27 DIAMOND Edition 3.7. Besides the routine-by-routine
 comparisons (see the 1.0.9 release notes) the engine is checked against **recordings of the real 3.7** running in an
 emulator (DOSBox-X). A recorder reads the emulator's memory without touching the game: at every match minute, at every

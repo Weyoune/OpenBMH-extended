@@ -1,5 +1,7 @@
 # OpenBMH-Extended 1.0 Beta status
 
+[Deutsch](STATUS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The current milestone is `1.0.0-beta.4`: the shared world on the code base of
 OpenBMH Classic 1.0.13. A version string alone is not a published release.
 The old `world12` and `dual-classic-2` names identify the shared data model,

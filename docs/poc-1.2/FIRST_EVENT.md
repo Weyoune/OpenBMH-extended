@@ -1,5 +1,7 @@
 # First owned event and Original desktop
 
+[Deutsch](FIRST_EVENT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed startup controller now stages final manager confirmation, all existing initial-season services, the initial empty calendar event and an explicit Original desktop attachment. The normal legacy entry remains separate; `--world12-dev` selects this unfinished integration path. It is not yet a playable release.
 
 ## Event ownership

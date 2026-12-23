@@ -1,5 +1,7 @@
 # Persistent Original desktop actions
 
+[Deutsch](DESKTOP_ACTIONS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed desktop accepts its existing Source move, drawer, folder, automation
 and admission-price requests. Native and typed sessions share layout validation,
 formation selection and Boolean/price writes. The application still owns the

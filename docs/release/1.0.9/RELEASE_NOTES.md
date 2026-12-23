@@ -1,5 +1,7 @@
 # OpenBMH Classic 1.0.9
 
+[Deutsch](RELEASE_NOTES.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 This release aligns the engine's hard-coded rules with BMH 2026-27 DIAMOND
 Edition 3.7. It requires the player's own game installation. Extended
 development remains separate in

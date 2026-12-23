@@ -1,5 +1,7 @@
 # Legacy installation configuration
 
+[Deutsch](CONFIG.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `SOUND.CFG` and `PFAD.MAN` belong to the DOS installation. OpenBMH uses host SDL audio and its data-directory configuration instead of DOS ports, IRQs, DMA channels or path-prefix files.
 
 ## `SOUND.CFG`

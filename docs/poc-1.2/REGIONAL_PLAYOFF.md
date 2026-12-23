@@ -1,5 +1,7 @@
 # German regional promotion playoff
 
+[Deutsch](REGIONAL_PLAYOFF.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The schema40 `regional_playoff` owner preserves the actual Source campaign:
 CupTable entry35, competition13, four clubs, six double group rounds, twelve
 scores and two qualification fields. Source flags and the six German `0x4004`

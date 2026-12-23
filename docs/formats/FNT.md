@@ -1,5 +1,7 @@
 # Bitmap fonts: `.FNT`
 
+[Deutsch](FNT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `src/formats/font.cpp` loads a 28-byte little-endian header followed by a bitmap and glyph tables. The layout resembles an Amiga TextFont with pointer slots stored as placeholders.
 
 | Offset | Type | Meaning |

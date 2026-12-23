@@ -1,5 +1,7 @@
 # Owned Toto coupons and settlement
 
+[Deutsch](TOTO.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed desktop opens the Original Toto screen, including team ratings,
 crosses, the stake calculator, its timed Present phases and the previous result.
 The saved appointment supplies its existing global fixture selection; no scores

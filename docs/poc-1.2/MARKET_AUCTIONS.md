@@ -1,5 +1,7 @@
 # Regular listing countdown and settlement
 
+[Deutsch](MARKET_AUCTIONS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `process_market_auctions` stages the existing Core `transfer_list_countdown` /
 `decide_bids` / settlement path for every occupied regular row, in physical order.
 It supports normal countdown, expiry without bids, season-end settlement,

@@ -1,0 +1,44 @@
+# Taktik und Verträge beim Start
+
+**Deutsch** · [English](MANAGER_TACTICS.md) · [Dokumentation](../INDEX.de.md)
+
+> Maschinell übersetzt. Für technische Einzelheiten gilt das englische Original.
+
+World Schema Version 6 führte optional `Manager::tactics` ein; Version 7 fügt vollständige numerische Board-Backing, explizite Global Player-Referenzen, Formationstabellen / Masken, verbleibende Automatisierungsbytes und das gespeicherte Indoor-Lineup-Bit des Clubs hinzu. Die Versionen 1-5 bleiben lesbar und lassen Taktiken explizit uninitialisiert; Version 6 behält seine Skalarfelder bei, ohne die Unterstützung zu erfinden. Der managerfrei importierte Master braucht keine Änderungen. Snapshot Framing bleibt `OBMH12S8` (S4–S7 bleiben ohne erfundenen neueren Zustand lesbar); taktische Werte sind Teil der eingebetteten versionierten Welt JSON.
+
+## Verifizierte Felder
+
+Jede der 24 taktischen Reihen behält ihre vier ORDER-Anweisungsbytes (Original-Zeilenversätze +2..+5), den Zeilenpartner-Selektor (+0x3f), die Tiefe (+0x41) und die Spur (+0x42). Automatische Gewichte (+0x288) und der automatische Formationswähler (`manager_options[seat*5]`, 0 = manuell, 1-8 = ausgewählte Formation) bleiben ebenfalls bestehen. Row-Partner-Referenzen sind begrenzte Zeilenindizes oder 255, nicht Spieleridentitäten. Startpositionen verwenden die verifizierten 0-19 Tiefe / 0-8 Spur Grenzen. Reserve-Zeilenkoordinaten und rohe Befehlsbytes bleiben erhalten, ohne normierte Standardwerte zu erfinden; tatsächliche Edits verwenden die Original-Clamp.
+
+Der vollständige 0x58-Byte-Zeilenzustand behält numerische Spieler- / Vertrags- / Statistikfelder (einschließlich Gehalt und Ablösesumme) bei. Die beiden Man-Marking-Spielerwörter (+0x44/+0x46) werden aus dieser Nutzlast entfernt und als überprüfte globale `PlayerId`-Referenzen gespeichert. Separat benannte Orders/Positionen/Partnerbytes sind ebenfalls Null in der Nutzlast, wodurch mehrdeutige doppelte Codierungen verhindert werden. Gast-Pointer und lokaler gepackter Spieler IDs werden nicht fortgesetzt. Der Skalarextraktor `manager_tactics_from_legacy` bleibt verfügbar. `manager_full_tactics_from_legacy` erfordert eine explizite lokale-globale Zuordnung und überprüfte vollständige Formationen; es weist ungelöste Referenzen zurück. Der Skalarextraktor liest nur diese bekannten Felder von einem explizit bereitgestellten initialisierten Legacy-Manager. Es stellt nicht fest, dass Manager Eigentum in einer typisierten Welt und ist kein Save / Karriere-Konverter.
+
+## Unterstützte Maßnahmen
+
+`calculate_manager_tactical_action` erstellt einen begrenzten temporären Arbeitsbereich für einen einzelnen menschlichen Club. Stabile 32-Bit-Player IDs werden mit der beobachteten Roster-Reihe überprüft und nur innerhalb dieses Arbeitsbereichs auf lokale IDs abgebildet. Nur bekannte taktische Felder werden zurückgelesen. Folgende bestehende Kernfunktionen führen die tatsächlichen Änderungen aus:
+
+- `set_player_order_source`: vier individuelle Anweisungen, Original-Clamp 2–40; ein Nicht-Starter kann nicht als Starter bearbeitet werden.
+- `move_pitch_player_source`: Platzierungs- und Besetzungspositionsaustausch, Ablehnung von Außenangrenzen, Verknüpfung/Clearing von Innenpartnern, Verletzungsüberprüfungen und Umschalten erfolgreicher Bewegungen in den manuellen Modus.
+- `set_pitch_automatic_weight_source`: Originales Zwei-Bit-Cycling mit Modus- und Erwartungswert-alt/neu-Wert-Prüfungen.
+- `swap_pitch_roster_rows_source`: vorbereiteter Pre-Match-Lineup-Austausch, der mit dem bestehenden GUI-Besitzer geteilt wird. Roster-Rollenbits und Tonhöhenkoordinaten bleiben beim Slot; Spieleridentität, Hilfsbit und taktischer Einstiegszug. Die ursprüngliche nicht verfügbare Bit-Clearing, Kartenzeilensynchronisation für jede markierte Zeile und Wechsel in den manuellen Modus bleiben erhalten.
+
+Formation Anwendung, Speichern von benutzerdefinierten Slots 4-7 und Lineup Vorbereitung jetzt wiederverwenden die Original Optimierer / Einstiegshelfer, wenn vollständige Unterstützung vorhanden ist. Formationen, aktivierte Masken und alle betroffenen Roster/Karte/Board Felder veröffentlichen gemeinsam. Numerische Status- und externe Markierungsreferenzen bewegen sich mit dem Spieler bei Swaps. Quelltabellenlesungen für Bankdetails können sich dreizehn Bytes über den Formationsblock eines Managers hinaus erstrecken; der begrenzte Adapter behält diese bereitgestellten Kompatibilitätsbytes explizit, anstatt das Cross-Manager-Speicheraliasing wiederherzustellen. Nur skalare Zustände lehnen Bildung / Eintrittsaktionen immer noch ab. Designierte Set-Stücke und menschliche Match-Simulation erfordern eigene Adapter. Indoor-Placement-Unterstützung beansprucht keine vollständige Indoor-Match- oder Lineup-Unterstützung.
+
+`TacticalPolicy` (Modus, Indoor- und Freezend-State) ist eine maßgebliche Sitzungsrichtlinie, keine von Frontends kontrollierte Methode, um Regeln zu umgehen. Frozen State lehnt jegliche Bearbeitung ab. Ein fehlender initialisierter taktischer Zustand ist ein expliziter Fehler.
+
+## Eigentum und Veröffentlichung
+
+`apply_manager_tactical_action` verwendet das `ManagerActionOwner` der Sitzung wieder: Sparse Manager-Sitz, Stable Club, ungleich Null-Scope und Revision müssen zustimmen. Der beobachtete Spieler und die Anweisung oder die Position/Gewichtswerte müssen noch übereinstimmen. Nur veränderte taktische Felder erhöhen die Eigentümerrevision. Ablehnungen und akzeptierte eingeklemmte No-Ops bewahren Welt und Revision. Taktische Zuordnung ist nicht-werfen; nicht verwandte Finanzen, Dienstplan, Spielerattribute / Karten und andere Manager bleiben unverändert.
+
+Die Swap-Anfrage überprüft sowohl die beobachteten Global Player als auch ihre kompletten getippten Roster-Slots. Der Rechner bildet das Ergebnis zurück zu globalen Dienstplan-Identitäten/Karten; die Anwendungsstufen und validiert Dienstplan, taktische Felder und alle betroffenen Kartenwörter zusammen vor einer nicht-werfenden Weltpublikation. Eine unterbrochene/fehlgeschlagene Berechnung kann keinen halben Swap veröffentlichen. Verletzungs- und Cross-Starter- / Bank-Austausch unter der aktivierten Fremdspieler-Regel bleiben blockiert, bis ihr expliziter Bestätigungsbesitzer existiert und der aktuellen alten GUI-Beschränkung entspricht. `foreign_rule_enabled` ist eine vertrauenswürdige Sitzungsrichtlinie. Es werden keine In-Match-Ersatzzähler oder gespielte Flaggen hergestellt; Live-Ersatzteile benötigen einen separaten Besitzer.
+
+Diese Zeilen folgen der aktuellen Roster-Reihe des Managers. Ein zukünftiger Transferbesitzer muss die taktischen Daten des Spielers und die Koordinaten des Slots synchronisieren; er kann den getippten Kader nicht einfach neu ordnen und ein veraltetes Brett hinterlassen. Die bestehende AI-Projektion beinhaltet Taktiken bei Manager-Eigentumskontrollen und lehnt menschliche Teilnehmer immer noch ab. Dieses Paket ermöglicht keine menschlichen Clubs als AI-Spiele oder verbindet das Legacy-GUI mit der typisierten Karriere.
+
+## Kontrollen
+
+Synthetische Tests vergleichen unterstützte Aktionen direkt mit den Original-Helfern in einem separat abgebildeten nativen Arbeitsbereich (Managersitz 3, Club 72, umgekehrter lokaler Spieler IDs), während die getippte Welt globales IDs über 65.535 verwendet. Tests üben deutschen und englischen Besitz, alle vier Anweisungen, Klemmen, Starter gegen Bank, Outdoor / Indoor besetzt und angrenzende Ziele, Verletzung, Modus-abhängiges Gewicht Radfahren, abgestandene Umfang / Club / Spieler / Werte, Wiederholung, eingefrorene Edits, No-Ops und Persistenz. Ältere Version-5-Managerstaaten behalten die Finanzen, haben aber keine erratenen Taktiken.
+
+Ein optionaler privater Test liest ein mitgeliefertes Original-Save, extrahiert die bekannten taktischen Skalarfelder, überprüft deren getippte Rundreise und vergleicht zwölf ORDER-Editierungen direkt mit dem Manager des Quell-Saves. Der Quellenspeicher bleibt schreibgeschützt; es wird keine vollständige Umwandlung der Legacy-Karriere beansprucht.
+
+## Überprüfung der vollständigen Rückdeckung
+
+156 weitere Fälle vergleichen Formationsanwendung, benutzerdefinierte Formationsspeicherung, Einstiegsvorbereitung und Full-Record-Swap direkt mit unabhängig indexierten nativen Workspaces auf den Ebenen 0/6/9 für beide Länder und Outdoor-/Indoor-Richtlinien. Sie decken eine externe Mann-Markierung Referenz über den alten ID Grenzen, Vollbord / Formation Persistenz, numerische Nutzlast Referenz Ablehnung und fehlende Rückwärts Ablehnung. Source-backed Extraction behält auch jede numerische Zeile und Referenz im mitgelieferten Original speichern. Die bestehenden 340 skalaren und 40 Swap-Fälle bleiben erfolgreich. Alle 18 gezielten Linux-Regressionen, der Anwendungsaufbau und der private 685-Match-AI-Day-Sonde gehen mit Schema 7 durch.

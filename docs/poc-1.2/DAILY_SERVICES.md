@@ -1,5 +1,7 @@
 # Ordered daily services
 
+[Deutsch](DAILY_SERVICES.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `process_daily_services` composes finance and the Source `DayStepRest` sequence
 for a date the caller has already advanced. It requires the exact previous date,
 season, verified installed calendar epoch and an explicit event/plain-day policy.

@@ -1,5 +1,7 @@
 # Shared human league clock
 
+[Deutsch](HUMAN_LEAGUE_CLOCK.de.md) · **English** · [Documentation index](../INDEX.md)
+
 A scheduled day now calculates all human-involved league rounds together on one
 Original `MatchEngine` minute clock. The batch contains one to four complete
 leagues in ticket order, with at most 80 rostered clubs and 1,920 roster players.

@@ -1,5 +1,7 @@
 # Indexed bitmap: `.VGA`
 
+[Deutsch](VGA.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `src/formats/vga.cpp` decodes eight-bit palette indices from a continuous run-length stream. Coordinates use a top-left origin.
 
 | Offset | Type | Meaning |

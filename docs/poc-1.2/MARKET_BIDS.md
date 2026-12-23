@@ -1,5 +1,7 @@
 # Global computer bids
 
+[Deutsch](MARKET_BIDS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `add_computer_market_bid` and `generate_weekly_market_bids` implement computer
 bidding for the forty regular market rows. The weekly phase belongs **after**
 countdown/settlement. It does not expire listings, move players, replace human

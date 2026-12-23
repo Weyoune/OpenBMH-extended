@@ -1,5 +1,7 @@
 # 1.2 match integration
 
+[Deutsch](MATCH_INTEGRATION.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The typed world now invokes the existing ported `MatchEngine` for actual AI league scoring phases. It no longer needs a supplied result for this bounded operation. A separate [post-match adapter](AFTER_MATCH.md) now handles AI records, morale and development, including complete league groups. This is not yet a complete matchday or playable career adapter.
 
 ## Identity and country context

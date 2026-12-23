@@ -1,5 +1,7 @@
 # National campaign backend
 
+[Deutsch](NATIONAL_CAMPAIGNS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 World schema39 adds optional `NationalCampaignHistory`. It records each owned
 season's field, exact Source programme, round/leg scores, cursor, winner and any
 known runner-up. The twenty latest World-Cup podiums follow the Core

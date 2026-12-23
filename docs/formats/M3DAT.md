@@ -1,5 +1,7 @@
 # Formation coordinates: `M3.DAT`
 
+[Deutsch](M3DAT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The file is a 1,408-byte raw block containing four 352-byte manager slots. Each slot contains an outdoor and indoor set, each with eight 22-byte formation records.
 
 A record stores eleven horizontal coordinates followed by eleven vertical coordinates. For a formation `f` and player slot `p`, the horizontal coordinate is at `set_base + f * 22 + p`; the vertical coordinate is eleven bytes later. The indoor set begins 176 bytes into the manager slot.

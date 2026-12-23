@@ -1,5 +1,7 @@
 # National-only inactive club setup
 
+[Deutsch](INACTIVE_CLUB_STATE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Schema42 `inactive_club_state` retains numerical club setup fields separately
 from actual NationalCampaigns. It has no played club games, scores, completed
 standings, active cup owners, finances or hidden human club assignment.

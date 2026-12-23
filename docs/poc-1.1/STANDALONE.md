@@ -1,5 +1,7 @@
 # Standalone community data
 
+[Deutsch](STANDALONE.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The 1.1 community edition can start from `COMMUNITY.OBD` without an installed DOS game. The stable main line and loose Classic installation support remain separate.
 
 `COMMUNITY.OBD` is a compressed read-only resource bundle. It contains the master database, text, palette, formations, desktop layout, fonts, indexed pictures/crests and audio containers required by OpenBMH. These are game content, not application code. Saves, highscores and user layouts remain normal writable files outside the bundle.

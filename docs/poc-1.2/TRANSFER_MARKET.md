@@ -1,5 +1,7 @@
 # Owned transfer market
 
+[Deutsch](TRANSFER_MARKET.de.md) · **English** · [Documentation index](../INDEX.md)
+
 Original desktop menu 17 opens the existing market roster/listing renderer and
 its outgoing offer editor through the typed Session. Actual clubs, players,
 prices, four physical bid slots, contract terms and bonuses come from the shared

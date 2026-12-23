@@ -1,5 +1,7 @@
 # Small console examples
 
+[Deutsch](12-beispiele.de.md) · **English** · [Documentation index](../INDEX.md)
+
 These fragments illustrate the console syntax. They are not a recorded game session. Run each only in the indicated context and inspect the actual response before submitting a dependent block.
 
 ## Discover commands

@@ -1,5 +1,7 @@
 # Three-feature milestone validation
 
+[Deutsch](QA.de.md) · **English** · [Documentation index](../../INDEX.md)
+
 Linux x64 Release build; full affected rebuild completed and Ninja reported no
 remaining work. The configured regression suite reported **212 passed, 95
 skipped, 0 failed** (307 registered tests, 102.78 seconds). Skips are recorded

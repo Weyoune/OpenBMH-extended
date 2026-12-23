@@ -1,5 +1,7 @@
 # Random generators
 
+[Deutsch](RNG.de.md) · **English** · [Documentation index](INDEX.md)
+
 OpenBMH uses two explicit stateful generators in `src/game/random.hpp`. Frontends do not create gameplay randomness. Save and rollback operations must preserve the relevant generator state and call order.
 
 ## General generator

@@ -1,5 +1,7 @@
 # Optional long-career statistics and title archive
 
+[Deutsch](LONG_CAREER.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The existing `OBMHEXT1` container can contain block `0x4f424c43` (OpenBMH-owned,
 not a guest memory address). Original state blocks and all four name pools retain
 their sizes and ordering. No extension is emitted until an archive is needed.

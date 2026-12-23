@@ -1,5 +1,7 @@
 # Included license texts
 
+[Deutsch](README.de.md) · **English** · [Documentation index](../INDEX.md)
+
 These files preserve upstream license and attribution wording. They are not a grant covering original game content. OpenBMH's GPL-3.0-only notice and the full GPLv3 text are in the root [README](../../README.md) and [LICENSE](../../LICENSE).
 
 - [SDL2](SDL2.txt): SDL 2.32.10 `LICENSE.txt`.

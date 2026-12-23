@@ -1,5 +1,7 @@
 # Unpublished annual active-player renewal
 
+[Deutsch](ANNUAL_PLAYERS.de.md) · **English** · [Documentation index](../INDEX.md)
+
 `stage_annual_player_renewal` executes the shared Source annual pass on actual
 active club rosters and free-pool references. It first resets every human board
 and advertisement/sponsor state, including the physical loan-owner boards and

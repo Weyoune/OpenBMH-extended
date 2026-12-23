@@ -1,5 +1,7 @@
 # Typed environment budgets
 
+[Deutsch](ENVIRONMENT.de.md) · **English** · [Documentation index](../INDEX.md)
+
 The Original environment screen now opens for the typed active club manager.
 Youth teams, the co-trainer, doctor and physio retain their existing six monthly
 budget controls. The verified Core environment rules are installed from the
