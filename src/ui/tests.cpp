@@ -30,6 +30,9 @@ int main(int argc, char** argv) {
             check(changed>100 && countries.options().country_selection,"four-country controls missing");
             check(countries.click(65,214).changed && !countries.options().germany && countries.options().england,"Germany is not independently selectable");
             check(countries.click(124,214).changed && !countries.options().league && countries.options().world,"International-only selection unavailable");
+            check(!countries.press(30,130) && !countries.click(30,130).changed &&
+                  !countries.press(260,130) && !countries.click(260,130).changed,
+                  "both manager arrows are disabled in international-only play");
             check(!countries.click(183,214).changed && countries.options().world,"last active game scope can be disabled");
             check(countries.render().pixels!=country_image.pixels,"disabled country controls are not crossed out");
             countries.click(65,214);countries.click(183,214);
@@ -49,11 +52,19 @@ int main(int argc, char** argv) {
             check(!probe.press(5, 5) && !probe.press(130, 214), "no pressed look outside the buttons");
             check(probe.press(30, 30) && probe.render().pixels != raised.pixels, "minus shows the pressed look");
             check(!probe.press(30, 30), "an unchanged press does not redraw");
-            check(probe.press(260, 30) && probe.render().pixels != raised.pixels, "plus shows the pressed look");
-            probe.click(5, 5);   // released elsewhere: the button is raised again and nothing is changed
-            check(probe.render().pixels == raised.pixels && probe.options() == SetupOptions{}, "the release ends the pressed look");
-            probe.press(260, 30);
-            check(probe.click(260, 30).changed, "the release redraws even when the value cannot change");
+            probe.click(5, 5);
+            check(probe.render().pixels == raised.pixels && probe.options() == SetupOptions{}, "release restores button");
+            for (int y : {30, 85, 130, 170}) {
+                for (int x : {260, 30}) {
+                    for (int i=0; i<10; ++i) probe.click(x,y);
+                    const auto disabled = probe.render();
+                    check(!probe.press(x,y) && !probe.click(x,y).changed &&
+                          probe.render().pixels == disabled.pixels, "disabled arrow ignores press and click");
+                    const int opposite = x == 30 ? 260 : 30;
+                    check(probe.press(opposite,y) && probe.click(opposite,y).changed, "opposite arrow changes value");
+                    check(probe.press(x,y) && probe.click(x,y).changed, "arrow reactivates");
+                }
+            }
         }
         check(!screen.click(-1, 30).changed && !screen.click(320, 239, true).changed, "outside viewport");
         check(screen.click(130, 214).request == SetupRequest::none, "gap between controls");

@@ -15,6 +15,24 @@ namespace bmh::ui {
 namespace {
 constexpr std::array<int,4> country_button_x={46,105,164,223};
 
+bool can_step(const SetupOptions& options, int button, bool joining,
+              const std::array<int,4>& minimum, const std::array<int,4>& maximum) {
+    const int values[] = {options.duration, options.difficulty, options.managers, options.mode};
+    const int field = button % 4;
+    const int limit = field == 2 && !joining && !options.league ? 1 : maximum[field];
+    return button < 4 ? values[field] > minimum[field] : values[field] < limit;
+}
+
+// Map the original blue bevel and face to grey, preserving the shadow and background.
+void grey_button(Image& image, int x, int y) {
+    constexpr uint8_t shades[] = {96, 93, 92, 90, 89, 88, 87, 86, 86, 85, 85, 84, 84, 83, 83, 82};
+    for (int dy = 0; dy < 38; ++dy)
+        for (int dx = 0; dx < 38; ++dx) {
+            auto& pixel = image.at(x + dx, y + dy);
+            if (pixel >= 48 && pixel <= 63) pixel = shades[pixel - 48];
+        }
+}
+
 std::string folded(std::string s) {
     for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
     return s;
@@ -98,7 +116,8 @@ int SetupScreen::button_at(int x, int y) const {
         if (joining_ && (!joining_arrow_permission_[b] ||
                          (difficulty_arrows_locked_ && (b == 1 || b == 5))))
             continue;
-        if (x >= button_x_[b] && x <= button_x_[b] + 0x33 && y >= button_y_[b] && y <= button_y_[b] + 0x28) return b;
+        if (x >= button_x_[b] && x <= button_x_[b] + 0x33 && y >= button_y_[b] && y <= button_y_[b] + 0x28)
+            return can_step(options_, b, joining_, minimum_, maximum_) ? b : -1;
     }
     return -1;
 }
@@ -113,7 +132,7 @@ bool SetupScreen::press(int x, int y) {
 }
 
 SetupResult SetupScreen::click(int x, int y, bool right) {
-    // the release ends the pressed look, which needs a redraw even when the value stays (a button at its limit)
+    // the release ends the pressed look, which needs a redraw even when the value stays
     const bool was_pressed = pressed_button_ >= 0;
     pressed_button_ = -1;
     SetupResult result = handle_click(x, y, right);
@@ -150,20 +169,10 @@ SetupResult SetupScreen::handle_click(int x, int y, bool right) {
         }
     }
     int* values[] = {&options_.duration, &options_.difficulty, &options_.managers, &options_.mode};
-    for (int b = 0; b < 8; ++b) {
-        if (joining_ && (!joining_arrow_permission_[b] ||
-                         (difficulty_arrows_locked_ && (b == 1 || b == 5))))
-            continue;
-        if (x >= button_x_[b] && x <= button_x_[b] + 0x33 &&
-            y >= button_y_[b] && y <= button_y_[b] + 0x28) {
-            const int field = b % 4, old = *values[field];
-            // SetupRuntimeField changes to 1 when league play is switched off.
-            const int limit = field == 2 && !joining_ && !options_.league ? 1 : maximum_[field];
-            *values[field] = std::clamp(old + (b < 4 ? -1 : 1), minimum_[field], limit);
-            return {old != *values[field], SetupRequest::none};
-        }
-    }
-    return {};
+    const int button = button_at(x, y);
+    if (button < 0) return {};
+    *values[button % 4] += button < 4 ? -1 : 1;
+    return {true, SetupRequest::none};
 }
 
 Image SetupScreen::render() const {
@@ -180,6 +189,8 @@ Image SetupScreen::render() const {
         else
             copy_rect(out, atlas_, 0x36 + (b > 3 ? 0x26 : 0), button_source_y_,
                       button_x_[b], button_y_[b], 0x26, 0x26);
+        if (!can_step(options_, b, joining_, minimum_, maximum_))
+            grey_button(out, button_x_[b], button_y_[b]);
     }
     const int values[] = {options_.duration, options_.difficulty, options_.managers, options_.mode};
     for (int i = 0; i < 4; ++i) {

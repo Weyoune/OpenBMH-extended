@@ -10,6 +10,14 @@ Use that repository for the original league structures and original-game communi
 maintenance. Extended development, its native data editor and future Beta releases
 live here. See [the project split](docs/PROJECT_SPLIT.md).
 
+## Changes on main since Beta 6
+
+On the start screen, the minus button turns grey at the minimum and the
+plus button turns grey at the maximum for Spieldauer, Schwierigkeit,
+Mitspieler and Modus. Grey buttons ignore clicks and return to blue as
+soon as that direction is available again. In international-only play,
+both Mitspieler buttons stay grey because only one manager can play.
+
 ## Scope and current state
 
 OpenBMH-Extended retains the Classic SDL2 interface and shared match calculations,
