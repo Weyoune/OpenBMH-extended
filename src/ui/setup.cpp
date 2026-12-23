@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Implementation of SetupScreen (setup.hpp): layout tables read from the executable, shared render and hit-testing, and the limits between managers and league/world options.
 #include "formats/executable_layout.hpp"
+#include "game/difficulty.hpp"
 #include "formats/resource_bundle.hpp"
 #include "ui/setup.hpp"
+#include "formats/display_currency.hpp"
+#include "formats/text_encoding.hpp"
 #include "formats/data_profile.hpp"
 #include "ui/setup_country_symbol.hpp"
 
@@ -66,7 +69,8 @@ std::filesystem::path asset_path(const std::filesystem::path& directory, const s
 }
 
 SetupScreen::SetupScreen(const std::filesystem::path& data,SetupLeagueSymbol symbol)
-    : background_(load_vga(asset_path(data / "KB", "134.VGA"))),
+    : hint_font_(load_font(asset_path(data / "F", "BMH3.FNT"))),
+      background_(load_vga(asset_path(data / "KB", "134.VGA"))),
       atlas_(load_vga(asset_path(data / "KB", "20.VGA"))) {
     if (background_.width != 320 || background_.height != 240)
         throw FormatError("setup: expected original 320x240 background");
@@ -120,6 +124,17 @@ int SetupScreen::button_at(int x, int y) const {
             return can_step(options_, b, joining_, minimum_, maximum_) ? b : -1;
     }
     return -1;
+}
+
+bool SetupScreen::move(int x, int y) {
+    int next = -1;
+    if (!joining_ && x >= button_x_[1] && x < button_x_[5] + 52 && x < 320) {
+        for (int row : {1, 3})
+            if (y >= button_y_[row] - 6 && y < button_y_[row] + 39) next = row;
+    }
+    if (hint_row_ == next) return false;
+    hint_row_ = next;
+    return true;
 }
 
 // Mouse DOWN on a minus or plus button: it is drawn pressed until the release (click()). Returns true when the
@@ -241,6 +256,42 @@ Image SetupScreen::render() const {
             copy_rect(out, atlas_, toggle_source_x_[i], toggle_source_y_[i * 2 + int(active)],
                       toggle_x_[i], 199, 0x33, 0x28);
         }
+    if (hint_row_ >= 0) {
+        std::string title, detail, extra;
+        if (hint_row_ == 1) {
+            const int d = options_.difficulty;
+            title = "Stufe " + std::to_string(d + 1) + "/10";
+            if (options_.league) {
+                auto amount = std::to_string(club_starting_capital(d));
+                for (int i = int(amount.size()) - 3; i > 0; i -= 3) amount.insert(i, ".");
+                title += "   Startkapital " + amount + " " + char(euro_glyph);
+                detail = "Dauerkartenverkauf " + std::to_string(season_ticket_percent(d)) + "% des Basiswerts";
+                if (d == 0) extra = "Normale Buchungen lassen den Kontostand gleich.";
+                else if (d < 4) extra = utf8_to_original("Ab Stufe 5 zählt auch die Lieblingsposition.");
+                else if (d < 8) extra = utf8_to_original("Passende Positionen stärken deine Feldspieler.");
+                else extra = "Deine Spieler erhalten einen Bewertungsabzug.";
+            } else {
+                detail = "Startkapital und Dauerkarten gelten nur im Verein.";
+            }
+        } else {
+            switch (options_.mode) {
+                case 1: title = "Modus I   Einfach";
+                    detail = "Ohne Trainingsplanung und Freundschaftsspiele.";
+                    extra = "Keine Verletzungen im Training."; break;
+                case 2: title = "Modus II   Training selbst planen";
+                    detail = utf8_to_original("Verletzungen im Training sind jetzt möglich.");
+                    extra = "Freundschaftsspiele erst in Modus III."; break;
+                case 3: title = "Modus III   Mit Freundschaftsspielen";
+                    detail = "Training selbst planen und Testspiele vereinbaren.";
+                    if (options_.league) extra = utf8_to_original("Im Verein kannst du Teamprämien festlegen."); break;
+            }
+        }
+        for (int y = 199; y < 240; ++y)
+            for (int x = 0; x < 320; ++x) out.at(x,y) = y == 199 ? 0x46 : 0x43;
+        hint_font_.draw(out, (320-hint_font_.text_width(title))/2, 205, title, 0x5f);
+        hint_font_.draw(out, (320-hint_font_.text_width(detail))/2, 217, detail, 0x5f);
+        if (!extra.empty()) hint_font_.draw(out, (320-hint_font_.text_width(extra))/2, 228, extra, 0x5f);
+    }
     return out;
 }
 

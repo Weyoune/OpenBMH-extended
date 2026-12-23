@@ -23,6 +23,14 @@ int main(int argc, char** argv) {
         if(bmh::resource_exists(std::filesystem::path(argv[1])/"KB"/"SETUP12.VGA")) {
             SetupScreen countries(argv[1],SetupLeagueSymbol::country_selection);
             const auto source_image=screen.render(),country_image=countries.render();
+            const auto initial = countries.options();
+            for (int y : {85, 170}) {
+                check(countries.move(150,y), "setup hint appears");
+                const auto hint = countries.render();
+                check(hint.pixels != country_image.pixels && !countries.move(260,y), "hint also covers plus");
+                check(countries.move(5,5) && countries.render().pixels == country_image.pixels, "setup hint clears");
+            }
+            check(countries.options()==initial,"hover does not change setup");
             int changed=0;
             for(int y=0;y<240;++y)for(int x=0;x<320;++x)if(source_image.pixels[size_t(y)*320+x]!=country_image.pixels[size_t(y)*320+x]) {
                 check(x>=46 && x<274 && y>=199,"country controls changed another setup row");++changed;

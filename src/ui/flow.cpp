@@ -57,6 +57,7 @@ FlowResult StartupFlow::move_action(int x, int y) {
     if (desktop_ && screen_name() == "desktop") return {desktop_->pointer_move(x,y)};
     // Remaining screens as one conditional chain: manager join, contracts (unless a player card covers them),
     // read-only views and results (no hover), preparation sub-menus, and finally the setup / manager screens.
+    if (!joining_ && !manager_ && !desktop_ && screen_name() == "setup") return {setup_.move(x,y)};
     const bool changed = joining_
         ? manager_ && !join_options_pending_ && !join_choice_pending_ && manager_->move(x, y)
         : contracts_ && !player_card_ ? contracts_->move(x, y)

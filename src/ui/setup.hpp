@@ -10,6 +10,7 @@
 #include <string>
 
 #include "formats/le.hpp"
+#include "formats/font.hpp"
 #include "formats/vga.hpp"
 #include "game/world12/scope.hpp"
 
@@ -47,6 +48,7 @@ public:
     const SetupOptions& options() const { return options_; }
     SetupResult click(int x, int y, bool right_button = false);
     // Mouse DOWN on a minus or plus button: drawn pressed until the release (click()). True when the picture changed.
+    bool move(int x, int y);
     bool press(int x, int y);
     Image render() const;
 
@@ -55,6 +57,8 @@ private:
     SetupResult handle_click(int x, int y, bool right);
     int pressed_button_ = -1;   // minus/plus button held down by the mouse
     SetupOptions options_;
+    Font hint_font_;
+    int hint_row_ = -1;
     Image background_, atlas_;
     std::array<std::array<Image,2>,4> country_controls_;
     std::array<int, 8> button_x_{}, button_y_{};

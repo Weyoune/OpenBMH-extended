@@ -7,6 +7,7 @@
 // reseeding done by stir_random and the mood reset.
 // Interface in career.hpp; the season-wide steps follow in season.cpp.
 #include "formats/executable_layout.hpp"
+#include "game/difficulty.hpp"
 #include "game/career.hpp"
 #include "game/lineup.hpp"
 
@@ -487,7 +488,7 @@ void initialize_career_manager_formations(GameState& g,int manager) {
 void initialize_career_manager_funds(GameState& g,int manager,int difficulty,int league) {
     if(manager<0||manager>3||difficulty<0||difficulty>9||league<0||league>2||g.manager_records.size()<size_t(manager+1)*kRecord)
         throw std::invalid_argument("career: invalid initial manager financial context");
-    const auto rec=size_t(manager)*kRecord;const uint32_t money=difficulty==0?50000000u:3000000u-uint32_t(difficulty)*200000u;  // Diamond 3.7: 3 million start capital step base (4 million before)
+    const auto rec=size_t(manager)*kRecord;const uint32_t money=club_starting_capital(difficulty);  // Diamond 3.7: 3 million start capital step base (4 million before)
    
     put32(g.manager_records,rec+0x314,money);put32(g.manager_records,rec+0x324,money);
     // CareerAddManager enables the four supplied outdoor and indoor presets.

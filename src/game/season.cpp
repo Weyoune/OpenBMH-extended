@@ -5,6 +5,7 @@
 // Reads and writes most of GameState (memory, players, squad_slots, manager records).
 // Draws from WatcomRandom and GameRandom (see the calls below). Interface in season.hpp.
 #include "formats/executable_layout.hpp"
+#include "game/difficulty.hpp"
 #include "game/environment.hpp"
 #include "game/season.hpp"
 #include "game/season_awards.hpp"
@@ -481,7 +482,7 @@ void season_tickets(GameState& g, int m, WatcomRandom& rand, const ClubAttractio
     const int pop = club_popularity(g, m, team, true,relations);
     const int low = std::max(pop - kBase[league], 0);
     const int r = rand.range(low, low + 10);
-    const int sold = ((100 - g.level * 5) * (kTickets[league] + r * 300)) / 100;
+    const int sold = (season_ticket_percent(g.level) * (kTickets[league] + r * 300)) / 100;
     g.manager_records.at(size_t(m) * 0xB0C + 0x2ac) = uint8_t(sold);
     g.manager_records.at(size_t(m) * 0xB0C + 0x2ad) = uint8_t(sold >> 8);
     const int32_t income = int32_t(kPrice[league]) * int16_t(sold);
