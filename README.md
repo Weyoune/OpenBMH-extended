@@ -1,5 +1,26 @@
 # OpenBMH-Extended
 
+**[Neue Features](docs/NEUE_FEATURES.md)**  ·  [Downloads](https://github.com/Weyoune/OpenBMH-extended/releases)  ·  [Installation](#running-the-game)  ·  [Release notes](docs/release/extended-1.0/RELEASE_NOTES.md)
+
+## Was ist neu gegenüber Bundesliga Manager Hattrick von 1994?
+
+**Heute in Deutschland aufsteigen, nächste Saison in England trainieren.** In OpenBMH-Extended spielen bis zu vier Manager im selben Spielstand. Ihr könnt Vereine in beiden Ländern führen und euch im Europapokal begegnen.
+
+[![Beispiel für einen Vereinswechsel von Deutschland nach England](docs/karriere.svg)](docs/NEUE_FEATURES.md#karriere)
+
+| Neue Features | Was du im Spiel damit machen kannst |
+| --- | --- |
+| [Almanach und Wechsel](docs/NEUE_FEATURES.md#karriere) | Frühere Tabellen, Torjäger und Titel nachschlagen oder zum Saisonbeginn ein Jobangebot annehmen. |
+| [Spielstart](docs/NEUE_FEATURES.md#spielstart) | Land, Verein, Kaderstärke und Liga direkt auswählen. Graue Tasten zeigen die Grenzen an. |
+| [Einstellungen](docs/NEUE_FEATURES.md#einstellungen) | Schalter nach Namen und Thema finden, Spieltempo einstellen und die eingebaute Hilfe aufrufen. |
+| [Finanzen](docs/NEUE_FEATURES.md#finanzen) | Eurobeträge und Vertragslaufzeiten leichter lesen. Ein alter Fehler bei den Aktienkursen ist behoben. |
+
+**[Alle Neuerungen mit Beispielen ansehen →](docs/NEUE_FEATURES.md)**
+
+Die Übersicht zeigt den Stand auf `main`. Einige Verbesserungen am Startbildschirm sind neuer als Beta 6.
+
+## OpenBMH-Extended in English
+
 **1.0 Beta 6.** The Classic interface and match calculations with a shared
 German/English world for one to four managers. See the
 [release notes](docs/release/extended-1.0/RELEASE_NOTES.md) for installation,
